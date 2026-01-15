@@ -27,6 +27,8 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.littletonrobotics.junction.AutoLogOutput;
+
 
 public class DriveTrain extends SubsystemBase {
 
@@ -70,7 +72,7 @@ public class DriveTrain extends SubsystemBase {
   
   // The gyro sensor
   private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI, 100);
-
+@AutoLogOutput
   // Odometry class for tracking robot pose
   SwerveDriveOdometry m_odometry = new SwerveDriveOdometry(
       DriveConstants.kDriveKinematics,
@@ -101,8 +103,9 @@ public class DriveTrain extends SubsystemBase {
                     new Pose2d(),
                     stateStdDevs,
                     visionStdDevs);
-  }
-
+ 
+                  }
+  @AutoLogOutput
   @Override
   public void periodic() {
     // Update the odometry in the periodic block
@@ -118,13 +121,14 @@ public class DriveTrain extends SubsystemBase {
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getGyroYaw(), getModulePositions());
 
+
       /** Log various drivetrain values to the dashboard. */
-      // String table = "Drive/";
-      // Pose2d pose = getPose();
-      // SmartDashboard.putNumber(table + "X", pose.getX());
-      // SmartDashboard.putNumber(table + "Y", pose.getY());
-      // SmartDashboard.putNumber(table + "Heading", pose.getRotation().getDegrees());
-      // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.;
+     String table = "Drive/";
+      Pose2d pose = getPose();
+      SmartDashboard.putNumber(table + "X", pose.getX());
+      SmartDashboard.putNumber(table + "Y", pose.getY());
+      SmartDashboard.putNumber(table + "Heading", pose.getRotation().getDegrees());
+      // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.toChassisSpeeds(null);
       // SmartDashboard.putNumber(table + "VX", chassisSpeeds.vxMetersPerSecond);
       // SmartDashboard.putNumber(table + "VY", chassisSpeeds.vyMetersPerSecond);
       // SmartDashboard.putNumber(
@@ -134,7 +138,7 @@ public class DriveTrain extends SubsystemBase {
       // SmartDashboard.putNumber(
       //         table + "Target Omega Degrees", Math.toDegrees(targetChassisSpeeds.omegaRadiansPerSecond));
   }
-
+@AutoLogOutput
   /**
    * Returns the currently-estimated pose of the robot.
    *
@@ -160,7 +164,7 @@ public class DriveTrain extends SubsystemBase {
         },
         pose);
   }
-
+@AutoLogOutput
   /**
    * Method to drive the robot using joystick info.
    *
@@ -212,7 +216,7 @@ public class DriveTrain extends SubsystemBase {
     m_rearLeft.setDesiredState(desiredStates[2]);
     m_rearRight.setDesiredState(desiredStates[3]);
   }
-
+@AutoLogOutput
   public SwerveModulePosition[] getModulePositions() {
     return new SwerveModulePosition[] {
       m_frontLeft.getPosition(),
@@ -234,12 +238,12 @@ public class DriveTrain extends SubsystemBase {
     m_frontRight.resetEncoders();
     m_rearRight.resetEncoders();
   }
-
+@AutoLogOutput
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double)}. */
     public void addVisionMeasurement(Pose2d visionMeasurement, double timestampSeconds) {
     poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
     }
-
+@AutoLogOutput
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double, Matrix)}. */
     public void addVisionMeasurement(
     Pose2d visionMeasurement, double timestampSeconds, Matrix<N3, N1> stdDevs) {
@@ -250,7 +254,7 @@ public class DriveTrain extends SubsystemBase {
   public void zeroHeading() {
     m_gyro.reset();
   }
-
+@AutoLogOutput
   /**
    * Returns the heading of the robot.
    *
@@ -259,7 +263,7 @@ public class DriveTrain extends SubsystemBase {
   public double getHeading() {
     return Rotation2d.fromDegrees(-m_gyro.getAngle()).getDegrees();
   }
-
+@AutoLogOutput
   /**
    * Returns the turn rate of the robot.
    *

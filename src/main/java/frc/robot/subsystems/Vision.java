@@ -26,9 +26,11 @@ package frc.robot.subsystems;
 
 import static frc.robot.Constants.Vision.*;
 
+import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
@@ -37,15 +39,32 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Robot;
 
+import org.littletonrobotics.junction.AutoLog;
+import org.littletonrobotics.junction.LogFileUtil;
+import org.littletonrobotics.junction.LoggedRobot;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGReader;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
+import org.littletonrobotics.junction.AutoLogOutput;
+
 import java.util.List;
 import java.util.Optional;
+
+import javax.naming.spi.DirStateFactory.Result;
+
 import org.photonvision.EstimatedRobotPose;
 import org.photonvision.PhotonCamera;
 import org.photonvision.PhotonPoseEstimator;
+import org.photonvision.PhotonPoseEstimator.PoseStrategy;
+import org.photonvision.PhotonUtils;
+import org.photonvision.estimation.TargetModel;
 import org.photonvision.simulation.PhotonCameraSim;
 import org.photonvision.simulation.SimCameraProperties;
 import org.photonvision.simulation.VisionSystemSim;
+import org.photonvision.targeting.PhotonPipelineResult;
 import org.photonvision.targeting.PhotonTrackedTarget;
+import org.photonvision.targeting.TargetCorner;
 
 public class Vision extends SubsystemBase {
         // creates a singleton for the AprilTagOdometry subsystem
@@ -72,6 +91,7 @@ public class Vision extends SubsystemBase {
      *     edu.wpi.first.math.estimator.SwerveDrivePoseEstimator}
      */
     public Vision(EstimateConsumer estConsumer) {
+        
         this.estConsumer = estConsumer;
         camera = new PhotonCamera("FrontCam");
         photonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToCam);
@@ -99,12 +119,50 @@ public class Vision extends SubsystemBase {
         }
     }
 
+    public Optional<EstimatedRobotPose> estimateCoprocMultiTagPose(
+            PhotonPipelineResult cameraResult) {
+        if (//cameraResult.getMultiTagResult().isEmpty() ||
+         !(cameraResult.getTimestampSeconds() < 0) ||
+          cameraResult.hasTargets()){
+            return Optional.empty();
+          }
+
+        var best_tf = cameraResult.getMultiTagResult().get().estimatedPose.best;
+        var best =
+                Pose3d.kZero
+                        .plus(best_tf) // field-to-camera
+                        .relativeTo(photonEstimator.getFieldTags().getOrigin())
+                        .plus(photonEstimator.getRobotToCameraTransform().inverse()); // field-to-robot
+        return Optional.of(
+                new EstimatedRobotPose(
+                        best,
+                        cameraResult.getTimestampSeconds(),
+                        cameraResult.getTargets(),
+                        PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR));
+    }
+
+   String table = "Vision/";
+@AutoLogOutput
     public void periodic() {
         Optional<EstimatedRobotPose> visionEst = Optional.empty();
-        for (var result : camera.getAllUnreadResults()) {
-            visionEst = photonEstimator.estimateCoprocMultiTagPose(result);
+        
+        
+        List<PhotonPipelineResult> results = camera.getAllUnreadResults();
+SmartDashboard.putNumber(table + "listlength", results.size());
+if (results.size() > 0) {
+    // SmartDashboard.putNumber(table + "area", results.get(0).getBestTarget().area);
+}
+
+SmartDashboard.putBoolean(table + "is connected", camera.isConnected());
+        for (var result : results) {
+            visionEst =  estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst", visionEst.isEmpty());
+            
             if (visionEst.isEmpty()) {
                 visionEst = photonEstimator.estimateLowestAmbiguityPose(result);
+            } else{
+                SmartDashboard.putNumber(table + "X", visionEst.get().estimatedPose.getX());
+                SmartDashboard.putNumber(table + "Y", visionEst.get().estimatedPose.getY());
             }
             updateEstimationStdDevs(visionEst, result.getTargets());
 
@@ -117,6 +175,7 @@ public class Vision extends SubsystemBase {
                         () -> {
                             getSimDebugField().getObject("VisionEstimation").setPoses();
                         });
+                       
             }
 
             visionEst.ifPresent(
@@ -127,8 +186,9 @@ public class Vision extends SubsystemBase {
                         estConsumer.accept(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
                     });
         }
+         return;
     }
-
+    @AutoLogOutput
     /**
      * Calculates new standard deviations This algorithm is a heuristic that creates dynamic standard
      * deviations based on number of tags, estimation strategy, and distance from the tags.
@@ -177,7 +237,7 @@ public class Vision extends SubsystemBase {
             }
         }
     }
-
+    @AutoLogOutput
     /**
      * Returns the latest standard deviations of the estimated pose from {@link
      * #getEstimatedGlobalPose()}, for use with {@link
@@ -204,7 +264,7 @@ public class Vision extends SubsystemBase {
         if (!Robot.isSimulation()) return null;
         return visionSim.getDebugField();
     }
-
+      
     @FunctionalInterface
     public static interface EstimateConsumer {
         public void accept(Pose2d pose, double timestamp, Matrix<N3, N1> estimationStdDevs);
