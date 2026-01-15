@@ -18,6 +18,8 @@ import edu.wpi.first.wpilibj.PS4Controller.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Vision;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -36,6 +38,7 @@ import java.util.List;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
+  private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_Vision = Vision.getInstance(m_robotDrive::addVisionMeasurement);
 
   // The driver's controller
@@ -72,15 +75,19 @@ public class RobotContainer {
    * {@link JoystickButton}.
    */
   private void configureButtonBindings() {
-    new JoystickButton(m_driverController, Button.kR1.value)
-        .whileTrue(new RunCommand(
-            () -> m_robotDrive.setX(),
-            m_robotDrive));
 
     new JoystickButton(m_driverController, XboxController.Button.kStart.value)
         .onTrue(new InstantCommand(
             () -> m_robotDrive.zeroHeading(),
             m_robotDrive));
+
+                    // Set precision mode - drive right bumper and left bumper
+        new JoystickButton(m_controlsSubsystem.operateController, Button.kR1.value).whileTrue(
+        (new PrecisionModeCommand())
+    );
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kL1.value).whileTrue(
+        (new PrecisionModeCommand())
+    );
   }
 
   /**
