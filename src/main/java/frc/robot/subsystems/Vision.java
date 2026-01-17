@@ -77,23 +77,24 @@ public class Vision extends SubsystemBase {
         return instance;
     }
 
-    private final PhotonCamera camera;
-    private final PhotonPoseEstimator photonEstimator;
-    private Matrix<N3, N1> curStdDevs;
-    private final EstimateConsumer estConsumer;
-
-    // Simulation
-    private PhotonCameraSim cameraSim;
-    private VisionSystemSim visionSim;
-
-    /**
-     * @param estConsumer Lamba that will accept a pose estimate and pass it to your desired {@link
-     *     edu.wpi.first.math.estimator.SwerveDrivePoseEstimator}
-     */
-    public Vision(EstimateConsumer estConsumer) {
-        
-        this.estConsumer = estConsumer;
-        camera = new PhotonCamera("FrontCam");
+    private PhotonCamera camera;
+        private final PhotonPoseEstimator photonEstimator;
+        private Matrix<N3, N1> curStdDevs;
+        private final EstimateConsumer estConsumer;
+    
+        // Simulation
+        private PhotonCameraSim cameraSim;
+        private VisionSystemSim visionSim;
+    
+        /**
+         * @param estConsumer Lamba that will accept a pose estimate and pass it to your desired {@link
+         *     edu.wpi.first.math.estimator.SwerveDrivePoseEstimator}
+         */
+        public Vision(EstimateConsumer estConsumer) {
+            
+            this.estConsumer = estConsumer;
+            camera = new PhotonCamera("FrontCam");
+            
         photonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToCam);
 
         // ----- Simulation
@@ -121,9 +122,10 @@ public class Vision extends SubsystemBase {
 
     public Optional<EstimatedRobotPose> estimateCoprocMultiTagPose(
             PhotonPipelineResult cameraResult) {
-        if (//cameraResult.getMultiTagResult().isEmpty() ||
-         !(cameraResult.getTimestampSeconds() < 0) ||
-          cameraResult.hasTargets()){
+        if (cameraResult.getMultiTagResult().isEmpty() ||
+         (cameraResult.getTimestampSeconds() < 0) ||
+          !cameraResult.hasTargets()){
+
             return Optional.empty();
           }
 
@@ -142,7 +144,7 @@ public class Vision extends SubsystemBase {
     }
 
    String table = "Vision/";
-@AutoLogOutput
+
     public void periodic() {
         Optional<EstimatedRobotPose> visionEst = Optional.empty();
         
@@ -182,13 +184,12 @@ SmartDashboard.putBoolean(table + "is connected", camera.isConnected());
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
                         var estStdDevs = getEstimationStdDevs();
-
-                        estConsumer.accept(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
                     });
         }
          return;
     }
-    @AutoLogOutput
+
     /**
      * Calculates new standard deviations This algorithm is a heuristic that creates dynamic standard
      * deviations based on number of tags, estimation strategy, and distance from the tags.

@@ -22,6 +22,7 @@ import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Vision;
+import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
@@ -39,8 +40,7 @@ public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
-  private final Vision m_Vision = Vision.getInstance(m_robotDrive::addVisionMeasurement);
-
+  private final Vision m_vision = new Vision(null);
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
 
