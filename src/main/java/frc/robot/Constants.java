@@ -82,7 +82,7 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 3;
     public static final int kRearRightTurningCanId = 4;
 
-    public static final double precisionModeSpeed = 0.15;
+    public static final double precisionModeSpeed = 0.5;
 
     public static final boolean kGyroReversed = true;
   }
