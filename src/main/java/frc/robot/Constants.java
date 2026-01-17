@@ -4,6 +4,10 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Meters;
+
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
@@ -103,5 +107,7 @@ public final class Constants {
   public static final class TurretConstants {
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
+    public static final Pose2d hubPosRed = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(Math.PI));
+    public static final Pose2d hubPosBlue = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(0)); //TODO find the actual position of these
   }
 }

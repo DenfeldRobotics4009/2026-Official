@@ -23,6 +23,16 @@ import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class DriveTrain extends SubsystemBase {
+
+   private static DriveTrain instance;
+
+    public static  DriveTrain getInstance() {
+        if (instance == null) {
+          instance = new DriveTrain();
+        }
+        return instance;
+  }
+
   // Create MAXSwerveModules
   private final MAXSwerveModule m_frontLeft = new MAXSwerveModule(
       DriveConstants.kFrontLeftDrivingCanId,

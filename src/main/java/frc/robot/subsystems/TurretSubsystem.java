@@ -1,8 +1,11 @@
 package frc.robot.subsystems;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import frc.robot.RobotContainer;
 
 public class TurretSubsystem extends SubsystemBase{
 
@@ -17,11 +20,13 @@ public class TurretSubsystem extends SubsystemBase{
 
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
-    private double xDistance = 2;
-    private double yDistance = 2;
+    private Pose2d robotPose2d = DriveTrain.getInstance().getPose();
+    private Pose2d hubLocation;
+    private double xDistance = 1;
+    private double yDistance = 1;
 
     public TurretSubsystem() {
-         SmartDashboard.putNumber("xDistance", hypotenuseDistance);
+        SmartDashboard.putNumber("xDistance", hypotenuseDistance);
     }
 
 
@@ -32,6 +37,7 @@ public class TurretSubsystem extends SubsystemBase{
         final double topOfFraction = Math.pow(exitVelocity, 2) + insidesqrt;
         final double bottomOfFraction = Constants.TurretConstants.gravity * hypotenuseDistance;
         final double insideArcTan = topOfFraction / bottomOfFraction;
+        // math is hard
 
         return Math.toDegrees(Math.atan(insideArcTan));
     }
@@ -58,6 +64,22 @@ public class TurretSubsystem extends SubsystemBase{
         hypotenuseDistance = Math.sqrt(xDisSqr+yDisSqr);
     }
 
+    private void getHubLocation() {
+        if (RobotContainer.currentAlliance == Alliance.Red) {
+            hubLocation = Constants.TurretConstants.hubPosRed;
+
+        } else if (RobotContainer.currentAlliance == Alliance.Blue) {
+            hubLocation = Constants.TurretConstants.hubPosBlue;
+        } else {
+            System.err.println("No alliance");
+        }
+    }
+
+    public void getDistances() {
+        Pose2d distancePose2d = hubLocation.relativeTo(robotPose2d);
+        xDistance = distancePose2d.getX();
+        yDistance = distancePose2d.getY();
+    }
 
     @Override
     public void periodic() {
@@ -67,5 +89,7 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("XAngle", getXAngle());
         changePower();
         calculateHypotenuse();
+        getHubLocation();
+        getDistances();
     }
 }
