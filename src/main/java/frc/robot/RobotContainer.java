@@ -14,11 +14,17 @@ import edu.wpi.first.math.trajectory.Trajectory;
 import edu.wpi.first.math.trajectory.TrajectoryConfig;
 import edu.wpi.first.math.trajectory.TrajectoryGenerator;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.PS4Controller.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.Vision;
+import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
@@ -34,15 +40,19 @@ import java.util.List;
  */
 public class RobotContainer {
   // The robot's subsystems
-  private final DriveTrain m_robotDrive = new DriveTrain();
-
+  private final DriveTrain m_robotDrive = DriveTrain.getInstance();
+  private final Controls m_controlsSubsystem = new Controls();
+  private final Vision m_vision = new Vision(null);
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+  private final Field2d m_field = new Field2d();
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
+SmartDashboard.putData("Field", m_field);
+
     // Configure the button bindings
     configureButtonBindings();
 
@@ -69,15 +79,13 @@ public class RobotContainer {
    * {@link JoystickButton}.
    */
   private void configureButtonBindings() {
-    new JoystickButton(m_driverController, Button.kR1.value)
-        .whileTrue(new RunCommand(
-            () -> m_robotDrive.setX(),
-            m_robotDrive));
-
-    new JoystickButton(m_driverController, XboxController.Button.kStart.value)
-        .onTrue(new InstantCommand(
-            () -> m_robotDrive.zeroHeading(),
-            m_robotDrive));
+                    // Set precision mode - drive right bumper and left bumper
+        new JoystickButton(m_controlsSubsystem.operateController, Button.kR1.value).whileTrue(
+        (new PrecisionModeCommand())
+    );
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kL1.value).whileTrue(
+        (new PrecisionModeCommand())
+    );
   }
 
   /**

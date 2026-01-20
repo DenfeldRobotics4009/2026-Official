@@ -10,6 +10,9 @@ import edu.wpi.first.hal.FRCNetComm.tResourceType;
 import com.studica.frc.AHRS;
 
 import edu.wpi.first.hal.HAL;
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -17,12 +20,33 @@ import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj.ADIS16470_IMU;
-import edu.wpi.first.wpilibj.ADIS16470_IMU.IMUAxis;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
+import edu.wpi.first.util.sendable.Sendable;
+import edu.wpi.first.wpilibj.simulation.ADXRS450_GyroSim;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.littletonrobotics.junction.AutoLogOutput;
+
 
 public class DriveTrain extends SubsystemBase {
+
+    private static DriveTrain instance;
+  
+  /**
+   * Returns the Scheduler instance.
+   *
+   * @return the instance
+   */
+  public static DriveTrain getInstance() {
+    if (instance == null) {
+      instance = new DriveTrain();
+    }
+    return instance;
+  }
+
   // Create MAXSwerveModules
   private final MAXSwerveModule m_frontLeft = new MAXSwerveModule(
       DriveConstants.kFrontLeftDrivingCanId,
@@ -44,6 +68,11 @@ public class DriveTrain extends SubsystemBase {
       DriveConstants.kRearRightTurningCanId,
       DriveConstants.kBackRightChassisAngularOffset);
 
+   boolean precisionMode;
+
+  // The robot pose estimator for tracking swerve odometry and applying vision corrections.
+  private final SwerveDrivePoseEstimator poseEstimator;
+  
   // The gyro sensor
   private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI, 100);
 
@@ -62,7 +91,23 @@ public class DriveTrain extends SubsystemBase {
   public DriveTrain() {
     // Usage reporting for MAXSwerve template
     HAL.report(tResourceType.kResourceType_RobotDrive, tInstances.kRobotDriveSwerve_MaxSwerve);
-  }
+
+    // Define the standard deviations for the pose estimator, which determine how fast the pose
+    // estimate converges to the vision measurement. This should depend on the vision measurement
+    // noise
+    // and how many or how frequently vision measurements are applied to the pose estimator.
+    var stateStdDevs = VecBuilder.fill(0.1, 0.1, 0.1);
+    var visionStdDevs = VecBuilder.fill(1, 1, 1);
+    poseEstimator =
+            new SwerveDrivePoseEstimator(
+                    Constants.DriveConstants.kDriveKinematics,
+                    getGyroYaw(),
+                    getModulePositions(),
+                    new Pose2d(),
+                    stateStdDevs,
+                    visionStdDevs);
+ 
+                  }
 
   @Override
   public void periodic() {
@@ -75,6 +120,26 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
+
+      // Update the odometry of the swerve drive using the wheel encoders and gyro.
+      poseEstimator.update(getGyroYaw(), getModulePositions());
+
+
+      /** Log various drivetrain values to the dashboard. */
+     String table = "Drive/";
+      Pose2d pose = getPose();
+      SmartDashboard.putNumber(table + "X", pose.getX());
+      SmartDashboard.putNumber(table + "Y", pose.getY());
+      SmartDashboard.putNumber(table + "Heading", pose.getRotation().getDegrees());
+      // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.toChassisSpeeds(null);
+      // SmartDashboard.putNumber(table + "VX", chassisSpeeds.vxMetersPerSecond);
+      // SmartDashboard.putNumber(table + "VY", chassisSpeeds.vyMetersPerSecond);
+      // SmartDashboard.putNumber(
+      //         table + "Omega Degrees", Math.toDegrees(chassisSpeeds.omegaRadiansPerSecond));
+      // SmartDashboard.putNumber(table + "Target VX", targetChassisSpeeds.vxMetersPerSecond);
+      // SmartDashboard.putNumber(table + "Target VY", targetChassisSpeeds.vyMetersPerSecond);
+      // SmartDashboard.putNumber(
+      //         table + "Target Omega Degrees", Math.toDegrees(targetChassisSpeeds.omegaRadiansPerSecond));
   }
 
   /**
@@ -82,9 +147,9 @@ public class DriveTrain extends SubsystemBase {
    *
    * @return The pose.
    */
-  public Pose2d getPose() {
-    return m_odometry.getPoseMeters();
-  }
+    public Pose2d getPose() {
+        return poseEstimator.getEstimatedPosition();
+    }
 
   /**
    * Resets the odometry to the specified pose.
@@ -113,6 +178,12 @@ public class DriveTrain extends SubsystemBase {
    *                      field.
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
+
+   if (precisionMode) {
+      xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
+      ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;
+    }
+
     // Convert the commanded speeds into the correct units for the drivetrain
     double xSpeedDelivered = xSpeed * DriveConstants.kMaxSpeedMetersPerSecond;
     double ySpeedDelivered = ySpeed * DriveConstants.kMaxSpeedMetersPerSecond;
@@ -132,16 +203,6 @@ public class DriveTrain extends SubsystemBase {
   }
 
   /**
-   * Sets the wheels into an X formation to prevent movement.
-   */
-  public void setX() {
-    m_frontLeft.setDesiredState(new SwerveModuleState(0, Rotation2d.fromDegrees(45)));
-    m_frontRight.setDesiredState(new SwerveModuleState(0, Rotation2d.fromDegrees(-45)));
-    m_rearLeft.setDesiredState(new SwerveModuleState(0, Rotation2d.fromDegrees(-45)));
-    m_rearRight.setDesiredState(new SwerveModuleState(0, Rotation2d.fromDegrees(45)));
-  }
-
-  /**
    * Sets the swerve ModuleStates.
    *
    * @param desiredStates The desired SwerveModule states.
@@ -155,6 +216,20 @@ public class DriveTrain extends SubsystemBase {
     m_rearRight.setDesiredState(desiredStates[3]);
   }
 
+  public SwerveModulePosition[] getModulePositions() {
+    return new SwerveModulePosition[] {
+      m_frontLeft.getPosition(),
+      m_frontRight.getPosition(),
+      m_rearLeft.getPosition(),
+      m_rearRight.getPosition()
+      };
+    }
+
+    /** Raw gyro yaw (this may not match the field heading!). */
+    public Rotation2d getGyroYaw() {
+        return m_gyro.getRotation2d().times(-1);
+    }
+
   /** Resets the drive encoders to currently read a position of 0. */
   public void resetEncoders() {
     m_frontLeft.resetEncoders();
@@ -163,6 +238,17 @@ public class DriveTrain extends SubsystemBase {
     m_rearRight.resetEncoders();
   }
 
+    /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double)}. */
+    public void addVisionMeasurement(Pose2d visionMeasurement, double timestampSeconds) {
+    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
+    }
+
+    /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double, Matrix)}. */
+    public void addVisionMeasurement(
+    Pose2d visionMeasurement, double timestampSeconds, Matrix<N3, N1> stdDevs) {
+    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds, stdDevs);
+    }
+    
   /** Zeroes the heading of the robot. */
   public void zeroHeading() {
     m_gyro.reset();
@@ -184,5 +270,10 @@ public class DriveTrain extends SubsystemBase {
    */
   public double getTurnRate() {
     return -m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
+  }
+
+    public boolean setPrecisionMode(boolean precisionMode) {
+    this.precisionMode = precisionMode;
+    return precisionMode;
   }
 }
