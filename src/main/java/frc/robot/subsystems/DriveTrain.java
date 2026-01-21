@@ -9,6 +9,7 @@ import edu.wpi.first.hal.FRCNetComm.tResourceType;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
+import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.studica.frc.AHRS;
 
@@ -111,17 +112,20 @@ public class DriveTrain extends SubsystemBase {
                     stateStdDevs,
                     visionStdDevs);
 
+    RobotConfig config;
+    try{
+      config = RobotConfig.fromGUISettings();
       // Configure AutoBuilder last
-    AutoBuilder.configure(
+      AutoBuilder.configure(
             this::getPose, // Robot pose supplier
-            this::resetOdometry, // Method to reset odometry (will be called if your auto has a starting pose)
+            this::setPosition, // Method to reset odometry (will be called if your auto has a starting pose)
             this::getRobotRelativeSpeeds, // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
             (speeds, feedforwards) -> driveRobotRelative(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
             new PPHolonomicDriveController( // PPHolonomicController is the built in path following controller for holonomic drive trains
-                    new PIDConstants(5.0, 0.0, 0.0), // Translation PID constants
-                    new PIDConstants(5.0, 0.0, 0.0) // Rotation PID constants
+                    new PIDConstants(2, 0.0, 0.1), // Translation PID constants
+                    new PIDConstants(.01, 0.0, 0) // Rotation PID constants
             ),
-            Constants.AutoConstants.config, // The robot configuration
+            config, // The robot configuration
             () -> {
               // Boolean supplier that controls when the path will be mirrored for the red alliance
               // This will flip the path being followed to the red side of the field.
@@ -134,7 +138,13 @@ public class DriveTrain extends SubsystemBase {
               return false;
             },
             this // Reference to this subsystem to set requirements
-    );
+          );
+    } catch (Exception e) {
+      // Handle exception as needed
+      e.printStackTrace();
+    }
+
+
   }
 
   @Override
@@ -172,8 +182,7 @@ public class DriveTrain extends SubsystemBase {
 
 public void driveRobotRelative(ChassisSpeeds speed) {
     var swerveModuleStates = DriveConstants.kDriveKinematics.toSwerveModuleStates(speed);
-    SwerveDriveKinematics.desaturateWheelSpeeds(
-    swerveModuleStates, DriveConstants.kMaxSpeedMetersPerSecond);
+    SwerveDriveKinematics.desaturateWheelSpeeds(swerveModuleStates, DriveConstants.kMaxSpeedMetersPerSecond);
     m_frontLeft.setDesiredState(swerveModuleStates[0]);
     m_frontRight.setDesiredState(swerveModuleStates[1]);
     m_rearLeft.setDesiredState(swerveModuleStates[2]);
@@ -202,8 +211,8 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    *
    * @param pose The pose to which to set the odometry.
    */
-  public void resetOdometry(Pose2d pose) {
-    m_odometry.resetPosition(
+  public void setPosition(Pose2d pose) {
+    poseEstimator.resetPosition(
         Rotation2d.fromDegrees(-m_gyro.getAngle()),
         new SwerveModulePosition[] {
             m_frontLeft.getPosition(),
@@ -211,8 +220,9 @@ public void driveRobotRelative(ChassisSpeeds speed) {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         },
-        pose);
+    pose);
   }
+
 
   /**
    * Method to drive the robot using joystick info.

@@ -126,15 +126,6 @@ public final class Constants {
         kMaxAngularSpeedRadiansPerSecond, kMaxAngularSpeedRadiansPerSecondSquared);
       // Load the RobotConfig from the GUI settings. You should probably
     // store this in your Constants file
-
-    public static RobotConfig config; {
-    try{
-      config = RobotConfig.fromGUISettings();
-    } catch (Exception e) {
-      // Handle exception as needed
-      e.printStackTrace();
-    }
-  }
 }
 
   public static final class NeoMotorConstants {

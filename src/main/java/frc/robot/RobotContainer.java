@@ -82,21 +82,12 @@ SmartDashboard.putData("Field", m_field);
         SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
-  /**
-   * Use this method to define your button->command mappings. Buttons can be
-   * created by
-   * instantiating a {@link edu.wpi.first.wpilibj.GenericHID} or one of its
-   * subclasses ({@link
-   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then calling
-   * passing it to a
-   * {@link JoystickButton}.
-   */
   private void configureButtonBindings() {
-                    // Set precision mode - drive right bumper and left bumper
-        new JoystickButton(m_controlsSubsystem.operateController, Button.kR1.value).whileTrue(
+        // Set precision mode - drive right bumper and left bumper
+        new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
         (new PrecisionModeCommand())
     );
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kL1.value).whileTrue(
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
         (new PrecisionModeCommand())
     );
   }
