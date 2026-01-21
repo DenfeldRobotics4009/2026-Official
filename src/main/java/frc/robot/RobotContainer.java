@@ -20,6 +20,7 @@ import edu.wpi.first.wpilibj.PS4Controller.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.TurretSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -27,6 +28,9 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.turretCommand;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -43,7 +47,9 @@ public class RobotContainer {
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
 
-  TurretSubsystem _TurretSubsystem = TurretSubsystem.getInstance();
+  TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+  Controls m_controlsSubsystem = new Controls();
+
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -65,25 +71,11 @@ public class RobotContainer {
             m_robotDrive));
   }
 
-  /**
-   * Use this method to define your button->command mappings. Buttons can be
-   * created by
-   * instantiating a {@link edu.wpi.first.wpilibj.GenericHID} or one of its
-   * subclasses ({@link
-   * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then calling
-   * passing it to a
-   * {@link JoystickButton}.
-   */
-  private void configureButtonBindings() {
-    new JoystickButton(m_driverController, Button.kR1.value)
-        .whileTrue(new RunCommand(
-            () -> m_robotDrive.setX(),
-            m_robotDrive));
 
-    new JoystickButton(m_driverController, XboxController.Button.kStart.value)
-        .onTrue(new InstantCommand(
-            () -> m_robotDrive.zeroHeading(),
-            m_robotDrive));
+  private void configureButtonBindings() {
+         new Trigger(() -> {return m_controlsSubsystem.operateController.getLeftTriggerAxis() < 0.2 && m_controlsSubsystem.operateController.getLeftTriggerAxis() >= 0.05;}).whileTrue(
+      (new turretCommand(m_turretSubsystem, -0.02))
+     );
   }
 
   /**

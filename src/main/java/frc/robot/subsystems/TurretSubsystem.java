@@ -1,5 +1,9 @@
 package frc.robot.subsystems;
 
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -8,7 +12,7 @@ import frc.robot.Constants;
 import frc.robot.RobotContainer;
 
 public class TurretSubsystem extends SubsystemBase{
-
+     private SparkFlex turretMotor;
      private static TurretSubsystem instance;
 
     public static  TurretSubsystem getInstance() {
@@ -18,15 +22,34 @@ public class TurretSubsystem extends SubsystemBase{
         return instance;
     }
 
+
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
-    private Pose2d robotPose2d = DriveTrain.getInstance().getPose();
+ 
     private Pose2d hubLocation;
     private double xDistance = 1;
     private double yDistance = 1;
 
     public TurretSubsystem() {
         SmartDashboard.putNumber("xDistance", hypotenuseDistance);
+                this.turretMotor = new SparkFlex(
+            Constants.TurretConstants.turretID, MotorType.kBrushless);
+    }
+    public void setTurretSpeed(double speed){
+        turretMotor.set(speed);
+    }
+    @Override
+        public void periodic() {
+        double currentOutput = turretMotor.getAppliedOutput();
+        SmartDashboard.putNumber("Output", currentOutput);
+                hypotenuseDistance = SmartDashboard.getNumber("hypotenuseDistance", hypotenuseDistance);
+        SmartDashboard.putNumber("YAngle", getYAngle());
+        SmartDashboard.putNumber("eVel", exitVelocity);
+        SmartDashboard.putNumber("XAngle", getXAngle());
+        changePower();
+        calculateHypotenuse();
+        getHubLocation();
+        
     }
 
 
@@ -75,21 +98,6 @@ public class TurretSubsystem extends SubsystemBase{
         }
     }
 
-    public void getDistances() {
-        Pose2d distancePose2d = hubLocation.relativeTo(robotPose2d);
-        xDistance = distancePose2d.getX();
-        yDistance = distancePose2d.getY();
-    }
 
-    @Override
-    public void periodic() {
-        hypotenuseDistance = SmartDashboard.getNumber("hypotenuseDistance", hypotenuseDistance);
-        SmartDashboard.putNumber("YAngle", getYAngle());
-        SmartDashboard.putNumber("eVel", exitVelocity);
-        SmartDashboard.putNumber("XAngle", getXAngle());
-        changePower();
-        calculateHypotenuse();
-        getHubLocation();
-        getDistances();
-    }
+
 }
