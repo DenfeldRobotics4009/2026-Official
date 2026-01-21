@@ -105,7 +105,7 @@ public final class Constants {
   }
 
   public static final class TurretConstants {
-      public static final int turretID  = 11;
+    public static final int turretID = 11;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     public static final Pose2d hubPosRed = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(Math.PI));

@@ -43,12 +43,13 @@ import java.util.Optional;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = new DriveTrain();
+  private final TurretSubsystem m_turretSubystem = TurretSubsystem.getInstance();
+  Controls m_controlsSubsystem = new Controls();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
 
-  TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
-  Controls m_controlsSubsystem = new Controls();
+
 
 
   /**
@@ -73,9 +74,7 @@ public class RobotContainer {
 
 
   private void configureButtonBindings() {
-         new Trigger(() -> {return m_controlsSubsystem.operateController.getLeftTriggerAxis() < 0.2 && m_controlsSubsystem.operateController.getLeftTriggerAxis() >= 0.05;}).whileTrue(
-      (new turretCommand(m_turretSubsystem, -0.02))
-     );
+    new Trigger(() -> {return m_controlsSubsystem.operateController.getAButtonPressed();}).whileTrue((new turretCommand(m_turretSubystem, 0.75)));
   }
 
   /**
