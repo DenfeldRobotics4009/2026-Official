@@ -15,11 +15,11 @@ public class turretCommand extends Command {
     }
     @Override
     public void end(boolean interrupted) {
-        m_turretSubsystem.setTurretSpeed(0);
+        m_turretSubsystem.setSpeed(0);
     }
     @Override
     public void execute() {
-        m_turretSubsystem.setTurretSpeed(-0.75);
+        m_turretSubsystem.setSpeed(-0.75);
     }
 
     @Override

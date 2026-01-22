@@ -15,6 +15,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
+import frc.robot.commands.turretCommand;
 
 public class TurretSubsystem extends SubsystemBase{
      private SparkFlex flywheelMotor;
@@ -27,7 +28,7 @@ public class TurretSubsystem extends SubsystemBase{
         return instance;
     }
 
-
+    private double speed = 0.0;
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
 
@@ -42,9 +43,15 @@ public class TurretSubsystem extends SubsystemBase{
                 this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
     }
-    public void setTurretSpeed(double speed){
-        flywheelMotor.set(flywheelPID.calculate(speed));
+   
+    public double getSpeed(){
+        return speed;
     }
+
+    public void setSpeed(double newSpeed){
+        speed = newSpeed;
+    }
+
     @Override
         public void periodic() {
         double currentOutput = flywheelMotor.getAppliedOutput();
@@ -60,7 +67,7 @@ public class TurretSubsystem extends SubsystemBase{
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
         SmartDashboard.putNumber("Target RPM", 5088);
-        
+        flywheelMotor.set(flywheelPID.calculate(speed));
     }
 
 
