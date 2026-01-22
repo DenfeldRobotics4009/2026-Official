@@ -10,16 +10,16 @@ public class turretCommand extends Command {
     private double speed;
     public turretCommand(TurretSubsystem turretSubsystem, double speed) {
         this.m_turretSubsystem = turretSubsystem;
-        this.speed = speed;
+    //    this.speed = speed;
         addRequirements(m_turretSubsystem);
     }
     @Override
     public void end(boolean interrupted) {
-        m_turretSubsystem.setTurretSpeed(0.75);
+        m_turretSubsystem.setTurretSpeed(0);
     }
     @Override
     public void execute() {
-        m_turretSubsystem.setTurretSpeed(speed);
+        m_turretSubsystem.setTurretSpeed(-0.75);
     }
 
     @Override

@@ -1,9 +1,14 @@
 package frc.robot.subsystems;
 
+import com.revrobotics.AbsoluteEncoder;
+import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.AbsoluteEncoderConfig;
+import com.revrobotics.spark.config.EncoderConfig;
 import com.revrobotics.spark.SparkMax;
 
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -12,7 +17,7 @@ import frc.robot.Constants;
 import frc.robot.RobotContainer;
 
 public class TurretSubsystem extends SubsystemBase{
-     private SparkFlex turretMotor;
+     private SparkFlex flywheelMotor;
      private static TurretSubsystem instance;
 
     public static  TurretSubsystem getInstance() {
@@ -25,6 +30,8 @@ public class TurretSubsystem extends SubsystemBase{
 
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
+
+    private PIDController flywheelPID = new PIDController(1.07, 0, 0.02);
  
     private Pose2d hubLocation;
     private double xDistance = 1;
@@ -32,15 +39,15 @@ public class TurretSubsystem extends SubsystemBase{
 
     public TurretSubsystem() {
         SmartDashboard.putNumber("xDistance", hypotenuseDistance);
-                this.turretMotor = new SparkFlex(
+                this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
     }
     public void setTurretSpeed(double speed){
-        turretMotor.set(speed);
+        flywheelMotor.set(flywheelPID.calculate(speed));
     }
     @Override
         public void periodic() {
-        double currentOutput = turretMotor.getAppliedOutput();
+        double currentOutput = flywheelMotor.getAppliedOutput();
         SmartDashboard.putNumber("Output", currentOutput);
                 hypotenuseDistance = SmartDashboard.getNumber("hypotenuseDistance", hypotenuseDistance);
         SmartDashboard.putNumber("YAngle", getYAngle());
@@ -49,6 +56,10 @@ public class TurretSubsystem extends SubsystemBase{
         changePower();
         calculateHypotenuse();
         getHubLocation();
+
+        double currentVelocity = flywheelMotor.getEncoder().getVelocity();
+        SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
+        SmartDashboard.putNumber("Target RPM", 5088);
         
     }
 

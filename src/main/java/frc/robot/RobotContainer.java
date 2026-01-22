@@ -16,7 +16,7 @@ import edu.wpi.first.math.trajectory.TrajectoryGenerator;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
-import edu.wpi.first.wpilibj.PS4Controller.Button;
+import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
@@ -73,9 +73,9 @@ public class RobotContainer {
 
 
   private void configureButtonBindings() {
-         new Trigger(() -> {return m_controlsSubsystem.operateController.getLeftTriggerAxis() < 0.2 && m_controlsSubsystem.operateController.getLeftTriggerAxis() >= 0.05;}).whileTrue(
-      (new turretCommand(m_turretSubsystem, -0.02))
-     );
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
+      new turretCommand(m_turretSubsystem, -0.75)
+    );
   }
 
   /**
