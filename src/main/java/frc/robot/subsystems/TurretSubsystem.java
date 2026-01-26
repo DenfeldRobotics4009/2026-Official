@@ -15,10 +15,11 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
-import frc.robot.commands.turretCommand;
+import frc.robot.commands.turretShooterCommand;
 
 public class TurretSubsystem extends SubsystemBase{
      private SparkFlex flywheelMotor;
+     private SparkFlex turretMotor;
      private static TurretSubsystem instance;
 
     public static  TurretSubsystem getInstance() {
@@ -41,6 +42,9 @@ public class TurretSubsystem extends SubsystemBase{
     public TurretSubsystem() {
         SmartDashboard.putNumber("xDistance", hypotenuseDistance);
                 this.flywheelMotor = new SparkFlex(
+            Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
+
+                this.turretMotor = new SparkFlex(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
     }
    
@@ -48,8 +52,14 @@ public class TurretSubsystem extends SubsystemBase{
         return speed;
     }
 
-    public void setSpeed(double newSpeed){
+    public void setFlywheelSpeed(double newSpeed){
         speed = newSpeed;
+    }
+
+    public void setTurretSpeed(double newspeed){
+        if (turretMotor.getEncoder().getPosition() < 2 && turretMotor.getEncoder().getPosition() < 2) {
+            speed = newspeed;
+        }
     }
 
     @Override

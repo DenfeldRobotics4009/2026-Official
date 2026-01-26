@@ -30,6 +30,7 @@ import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.turretCommand;
+import frc.robot.commands.turretShooterCommand;
 
 import java.util.List;
 import java.util.Optional;
@@ -74,8 +75,17 @@ public class RobotContainer {
 
   private void configureButtonBindings() {
     new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
-      new turretCommand(m_turretSubsystem, -0.75)
+      new turretShooterCommand(m_turretSubsystem, -0.75)
     );
+
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
+        new turretCommand(m_turretSubsystem, 0.02)
+    );
+
+        new JoystickButton(m_controlsSubsystem.operateController, Button.kX.value).whileTrue(
+        new turretCommand(m_turretSubsystem, -0.02)
+    );
+    
   }
 
   /**
