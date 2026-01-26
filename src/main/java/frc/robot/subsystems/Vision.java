@@ -77,10 +77,12 @@ public class Vision extends SubsystemBase {
         return instance;
     }
 
-    private PhotonCamera camera;
+    private PhotonCamera camera1;
         private final PhotonPoseEstimator photonEstimator;
         private Matrix<N3, N1> curStdDevs;
         private final EstimateConsumer estConsumer;
+
+    private PhotonCamera camera2;
     
         // Simulation
         private PhotonCameraSim cameraSim;
@@ -93,8 +95,8 @@ public class Vision extends SubsystemBase {
         public Vision(EstimateConsumer estConsumer) {
             
             this.estConsumer = estConsumer;
-            camera = new PhotonCamera("FrontCam");
-            
+            camera1 = new PhotonCamera("camera1");
+            camera2 = new PhotonCamera("camera2");
         photonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToCam);
 
         // ----- Simulation
@@ -112,14 +114,14 @@ public class Vision extends SubsystemBase {
             cameraProp.setLatencyStdDevMs(15);
             // Create a PhotonCameraSim which will update the linked PhotonCamera's values with visible
             // targets.
-            cameraSim = new PhotonCameraSim(camera, cameraProp);
+            cameraSim = new PhotonCameraSim(camera1, cameraProp);
             // Add the simulated camera to view the targets on this simulated field.
             visionSim.addCamera(cameraSim, kRobotToCam);
 
             cameraSim.enableDrawWireframe(true);
         }
     }
-
+@AutoLogOutput
     public Optional<EstimatedRobotPose> estimateCoprocMultiTagPose(
             PhotonPipelineResult cameraResult) {
         if (cameraResult.getMultiTagResult().isEmpty() ||
@@ -149,13 +151,13 @@ public class Vision extends SubsystemBase {
         Optional<EstimatedRobotPose> visionEst = Optional.empty();
         
         
-        List<PhotonPipelineResult> results = camera.getAllUnreadResults();
+        List<PhotonPipelineResult> results = camera1.getAllUnreadResults();
 SmartDashboard.putNumber(table + "listlength", results.size());
 if (results.size() > 0) {
     // SmartDashboard.putNumber(table + "area", results.get(0).getBestTarget().area);
 }
 
-SmartDashboard.putBoolean(table + "is connected", camera.isConnected());
+SmartDashboard.putBoolean(table + "is connected", camera1.isConnected());
         for (var result : results) {
             visionEst =  estimateCoprocMultiTagPose(result);
             SmartDashboard.putBoolean(table + "hasVisionEst", visionEst.isEmpty());
