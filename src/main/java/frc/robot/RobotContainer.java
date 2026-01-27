@@ -79,11 +79,11 @@ public class RobotContainer {
     );
 
     new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
-        new turretCommand(m_turretSubsystem, 0.02)
+        new turretCommand(m_turretSubsystem, 0.07)
     );
 
         new JoystickButton(m_controlsSubsystem.operateController, Button.kX.value).whileTrue(
-        new turretCommand(m_turretSubsystem, -0.02)
+        new turretCommand(m_turretSubsystem, -0.07)
     );
     
   }

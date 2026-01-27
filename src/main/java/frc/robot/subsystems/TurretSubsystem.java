@@ -1,27 +1,33 @@
 package frc.robot.subsystems;
 
-import com.revrobotics.AbsoluteEncoder;
-import com.revrobotics.spark.SparkAbsoluteEncoder;
+import org.photonvision.PhotonCamera;
+import org.photonvision.targeting.PhotonPipelineResult;
+
+import com.revrobotics.PersistMode;
+import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.AbsoluteEncoderConfig;
-import com.revrobotics.spark.config.EncoderConfig;
-import com.revrobotics.spark.SparkMax;
-
+import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Configs;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
-import frc.robot.commands.turretShooterCommand;
 
 public class TurretSubsystem extends SubsystemBase{
-     private SparkFlex flywheelMotor;
-     private SparkFlex turretMotor;
-     private static TurretSubsystem instance;
+    private SparkFlex flywheelMotor;
+    private final SparkClosedLoopController flywheelClosedLoopController;
 
+    private SparkFlex turretMotor;
+    private final SparkClosedLoopController turretMotorClosedLoopController;
+
+    private static TurretSubsystem instance;
+
+    private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
+    
     public static  TurretSubsystem getInstance() {
         if (instance == null) {
           instance = new TurretSubsystem();
@@ -30,10 +36,9 @@ public class TurretSubsystem extends SubsystemBase{
     }
 
     private double speed = 0.0;
+    private double turretSpeed = 0.0;
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
-
-    private PIDController flywheelPID = new PIDController(1.07, 0, 0.02);
  
     private Pose2d hubLocation;
     private double xDistance = 1;
@@ -41,11 +46,26 @@ public class TurretSubsystem extends SubsystemBase{
 
     public TurretSubsystem() {
         SmartDashboard.putNumber("xDistance", hypotenuseDistance);
-                this.flywheelMotor = new SparkFlex(
-            Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
 
-                this.turretMotor = new SparkFlex(
+        this.flywheelMotor = new SparkFlex(
+            Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
+        this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
+        flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+
+        this.turretMotor = new SparkFlex(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
+        this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
+        turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
+
+    public double getDesiredTurretAngle() {
+        PhotonPipelineResult result = aimCamera.getLatestResult();
+        return result.getBestTarget().getSkew();
+    }
+
+    public int getBestTargetTagID () {
+        PhotonPipelineResult result = aimCamera.getLatestResult();
+        return result.getBestTarget().getFiducialId();
     }
    
     public double getSpeed(){
@@ -57,9 +77,7 @@ public class TurretSubsystem extends SubsystemBase{
     }
 
     public void setTurretSpeed(double newspeed){
-        if (turretMotor.getEncoder().getPosition() < 2 && turretMotor.getEncoder().getPosition() < 2) {
-            speed = newspeed;
-        }
+        turretSpeed = newspeed;
     }
 
     @Override
@@ -77,7 +95,12 @@ public class TurretSubsystem extends SubsystemBase{
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
         SmartDashboard.putNumber("Target RPM", 5088);
-        flywheelMotor.set(flywheelPID.calculate(speed));
+        flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
+
+        // Only set target angle if the apriltag target is on the hub
+        if (getBestTargetTagID() == 9) {
+            turretMotorClosedLoopController.setSetpoint(getDesiredTurretAngle(), ControlType.kPosition);
+        }
     }
 
 

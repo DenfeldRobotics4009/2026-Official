@@ -10,7 +10,7 @@ public class turretCommand extends Command {
 
     public turretCommand(TurretSubsystem turretSubsystem, double speed) {
         this.m_turretSubsystem = turretSubsystem;
-    //    this.speed = speed;
+        this.speed = speed;
         addRequirements(m_turretSubsystem);
     }
 
