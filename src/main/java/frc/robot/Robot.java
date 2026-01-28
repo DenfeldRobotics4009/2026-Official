@@ -32,7 +32,6 @@ public class Robot extends TimedRobot {
 
   private RobotContainer m_robotContainer;
   private final Field2d m_field = new Field2d();
-
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
