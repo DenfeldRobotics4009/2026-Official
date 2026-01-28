@@ -84,10 +84,10 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
         // Set precision mode - drive right bumper and left bumper
-        new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
+        new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kLeftBumper.value).whileTrue(
         (new PrecisionModeCommand())
     );
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
+    new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kRightBumper.value).whileTrue(
         (new PrecisionModeCommand())
     );
   }
