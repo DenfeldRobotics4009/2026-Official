@@ -77,10 +77,12 @@ public class Vision extends SubsystemBase {
         return instance;
     }
 
-    private PhotonCamera camera;
+    private PhotonCamera camera1;
         private final PhotonPoseEstimator photonEstimator;
         private Matrix<N3, N1> curStdDevs;
         private final EstimateConsumer estConsumer;
+
+    private PhotonCamera camera2;
     
         // Simulation
         private PhotonCameraSim cameraSim;
@@ -93,8 +95,8 @@ public class Vision extends SubsystemBase {
         public Vision(EstimateConsumer estConsumer) {
             
             this.estConsumer = estConsumer;
-            camera = new PhotonCamera("FrontCam");
-            
+            camera1 = new PhotonCamera("camera1");
+            camera2 = new PhotonCamera("camera2");
         photonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToCam);
 
         // ----- Simulation
@@ -112,14 +114,14 @@ public class Vision extends SubsystemBase {
             cameraProp.setLatencyStdDevMs(15);
             // Create a PhotonCameraSim which will update the linked PhotonCamera's values with visible
             // targets.
-            cameraSim = new PhotonCameraSim(camera, cameraProp);
+            cameraSim = new PhotonCameraSim(camera1, cameraProp);
             // Add the simulated camera to view the targets on this simulated field.
             visionSim.addCamera(cameraSim, kRobotToCam);
 
             cameraSim.enableDrawWireframe(true);
         }
     }
-
+@AutoLogOutput
     public Optional<EstimatedRobotPose> estimateCoprocMultiTagPose(
             PhotonPipelineResult cameraResult) {
         if (cameraResult.getMultiTagResult().isEmpty() ||
@@ -143,26 +145,61 @@ public class Vision extends SubsystemBase {
                         PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR));
     }
 
-   String table = "Vision/";
+    String table = "Vision/";
 
     public void periodic() {
-        Optional<EstimatedRobotPose> visionEst = Optional.empty();
-        
-        
-        List<PhotonPipelineResult> results = camera.getAllUnreadResults();
-SmartDashboard.putNumber(table + "listlength", results.size());
-if (results.size() > 0) {
-    // SmartDashboard.putNumber(table + "area", results.get(0).getBestTarget().area);
-}
+        Optional<EstimatedRobotPose> visionEst = Optional.empty();  
+        List<PhotonPipelineResult> cam1Results = camera1.getAllUnreadResults();
+        List<PhotonPipelineResult> cam2Results = camera2.getAllUnreadResults();
+        SmartDashboard.putNumber(table + "list1length", cam1Results.size());
+        SmartDashboard.putNumber(table + "list2length", cam2Results.size());
+        if (cam1Results.size() > 0) {
+            // SmartDashboard.putNumber(table + "area", results.get(0).getBestTarget().area);
+        }
 
-SmartDashboard.putBoolean(table + "is connected", camera.isConnected());
-        for (var result : results) {
+// SmartDashboard.putBoolean(table + "is connected", camera1.isConnected());
+
+        // add vision measurement for cam1Results
+        for (var result : cam1Results) {
             visionEst =  estimateCoprocMultiTagPose(result);
             SmartDashboard.putBoolean(table + "hasVisionEst", visionEst.isEmpty());
             
             if (visionEst.isEmpty()) {
                 visionEst = photonEstimator.estimateLowestAmbiguityPose(result);
-            } else{
+            } else {
+                // SmartDashboard.putNumber(table + "X", visionEst.get().estimatedPose.getX());
+                // SmartDashboard.putNumber(table + "Y", visionEst.get().estimatedPose.getY());
+            }
+            updateEstimationStdDevs(visionEst, result.getTargets());
+
+            if (Robot.isSimulation()) {
+                visionEst.ifPresentOrElse(
+                        est ->
+                                getSimDebugField()
+                                        .getObject("VisionEstimation")
+                                        .setPose(est.estimatedPose.toPose2d()),
+                        () -> {
+                            getSimDebugField().getObject("VisionEstimation").setPoses();
+                        });
+                       
+            }
+
+            visionEst.ifPresent(
+                    est -> {
+                        // Change our trust in the measurement based on the tags we can see
+                        var estStdDevs = getEstimationStdDevs();
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
+                    });
+        }
+
+        // add vision measurement for cam2Results
+        for (var result : cam2Results) {
+            visionEst =  estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst2", visionEst.isEmpty());
+            
+            if (visionEst.isEmpty()) {
+                visionEst = photonEstimator.estimateLowestAmbiguityPose(result);
+            } else {
                 SmartDashboard.putNumber(table + "X", visionEst.get().estimatedPose.getX());
                 SmartDashboard.putNumber(table + "Y", visionEst.get().estimatedPose.getY());
             }
@@ -187,7 +224,8 @@ SmartDashboard.putBoolean(table + "is connected", camera.isConnected());
                         DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
                     });
         }
-         return;
+
+        return;
     }
 
     /**
