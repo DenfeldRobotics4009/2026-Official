@@ -41,11 +41,11 @@ public class Climber extends SubsystemBase {
         return climberMotor.getEncoder().getPosition();
     }
 
-    public enum climberSetpoint {
+    public enum ClimberSetpoint {
         DOWN(Constants.ClimberConstants.enumClimberDOWN),
         UP(Constants.ClimberConstants.enumClimberUP);
         double climberEncoderValue;
-        climberSetpoint(double val) {
+        ClimberSetpoint(double val) {
             this.climberEncoderValue = val;
         }
         public double getEncoderValue() {
@@ -53,8 +53,8 @@ public class Climber extends SubsystemBase {
         }
     }
 
-    public static climberSetpoint climberTarget;
-    public void setclimberTarget(climberSetpoint var){
+    public static ClimberSetpoint climberTarget;
+    public void setClimberTarget(ClimberSetpoint var){
     // Sets our climber target by adding offset to the current encoder value.
     climberClosedLoopController.setSetpoint(offset+var.climberEncoderValue, ControlType.kPosition);
     climberTarget = var;
