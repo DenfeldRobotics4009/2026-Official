@@ -132,8 +132,12 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 5676;
   }
   public static final class HopperConstants {
-    public static final int HopperRotationMotorID=10;
+    public static final int HopperRotationMotorID = 10;
     
-    
+    public static final double enumIntakeIN = 0;
+    public static final double enumIntakeOUT = 0; // TODO: tune
+
+    public static final double maxExtension = 0;
+    public static final double maxSpeed = 0;
   }
 }

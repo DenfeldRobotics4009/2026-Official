@@ -1,32 +1,66 @@
 package frc.robot.subsystems;
+import frc.robot.Configs;
 import frc.robot.Constants;
+
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkMaxConfig;
 
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Hopper extends SubsystemBase {
     private SparkMax hopperMotor;
-    private PIDController hopperpid;
     private static Hopper instance;
-    private static Hopper getInstance() {
-        if(instance==null){
-            instance= new Hopper();
-     
-        } return instance;
+    private SparkClosedLoopController hopperClosedLoopController;
 
+    // private double hopperSpeed = 0;
+    private double offset = 0;
+
+    SlewRateLimiter hopperRampRate = new SlewRateLimiter(2);
+
+    public static Hopper getInstance() {
+        if(instance == null){
+            instance = new Hopper();
+        }
+        return instance;
     }  
-    public Hopper(){
-        this.hopperMotor=new SparkMax(
+
+    public Hopper() {
+        this.hopperMotor = new SparkMax(
             Constants.HopperConstants.HopperRotationMotorID, MotorType.kBrushless);
-            hopperpid=new PIDController(0, 0, 0);
+        this.hopperClosedLoopController = hopperMotor.getClosedLoopController();
+        hopperMotor.configure(Configs.Hopper.hopperConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
     }
-    public void setHopperSpeed(double speed){
-        hopperMotor.set(speed);
+
+    public double getHopperEncoderValue() {
+        return hopperMotor.getEncoder().getPosition();
     }
-    public void periodic(){
-        double hopperSpeed = hopperpid.calculate(0);
-        setHopperSpeed(0);
+
+    public enum HopperSetpoint {
+        IN(Constants.HopperConstants.enumIntakeIN),
+        OUT(Constants.HopperConstants.enumIntakeOUT);
+        double hopperEncoderValue;
+        HopperSetpoint(double val) {
+            this.hopperEncoderValue = val;
+        }
+        public double getEncoderValue() {
+            return hopperEncoderValue;
+        }
     }
+
+    public static HopperSetpoint hopperTarget;
+    public void setHopperTarget(HopperSetpoint var){
+    // Sets our hopper target by adding offset to the current encoder value.
+    hopperClosedLoopController.setSetpoint(offset+var.hopperEncoderValue, ControlType.kPosition);
+    hopperTarget = var;
+    }
+
+    // public void periodic(){
+    // }
 }       
