@@ -11,6 +11,7 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
@@ -20,6 +21,7 @@ import frc.robot.RobotContainer;
 public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
     private final SparkClosedLoopController flywheelClosedLoopController;
+    private Encoder turretEncoder;
 
     private SparkFlex turretMotor;
     private final SparkClosedLoopController turretMotorClosedLoopController;
@@ -27,7 +29,7 @@ public class TurretSubsystem extends SubsystemBase{
     private static TurretSubsystem instance;
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
-    
+
     public static  TurretSubsystem getInstance() {
         if (instance == null) {
           instance = new TurretSubsystem();
@@ -39,7 +41,7 @@ public class TurretSubsystem extends SubsystemBase{
     private double turretSpeed = 0.0;
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
- 
+
     private Pose2d hubLocation;
     private double xDistance = 1;
     private double yDistance = 1;
@@ -56,6 +58,8 @@ public class TurretSubsystem extends SubsystemBase{
             Constants.TurretConstants.turretID, MotorType.kBrushless);
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
         turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+
+        turretEncoder = new Encoder(0, 1, false, Encoder.EncodingType.k2X);
     }
 
     public double getDesiredTurretAngle() {
@@ -65,9 +69,20 @@ public class TurretSubsystem extends SubsystemBase{
 
     public int getBestTargetTagID () {
         PhotonPipelineResult result = aimCamera.getLatestResult();
-        return result.getBestTarget().getFiducialId();
+        if (result.hasTargets()) {
+            System.out.println(result.getBestTarget().getFiducialId());
+            return result.getBestTarget().getFiducialId();
+        } else {
+            System.out.println("No targets");
+            return 0;
+        }
+        
     }
-   
+
+    public double getTurretEncoderValue() {
+        return turretEncoder.get();
+    }
+
     public double getSpeed(){
         return speed;
     }
@@ -98,8 +113,11 @@ public class TurretSubsystem extends SubsystemBase{
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
 
         // Only set target angle if the apriltag target is on the hub
-        if (getBestTargetTagID() == 9) {
-            turretMotorClosedLoopController.setSetpoint(getDesiredTurretAngle(), ControlType.kPosition);
+        if (getBestTargetTagID() == 10) {
+            // TODO: change to be actual values for 180 degrees
+            if (getTurretEncoderValue() > 180 || getTurretEncoderValue() < 180) {
+                turretMotorClosedLoopController.setSetpoint(getDesiredTurretAngle(), ControlType.kPosition);
+            }
         }
     }
 
@@ -125,7 +143,7 @@ public class TurretSubsystem extends SubsystemBase{
             exitVelocity = 7.2;
         } else {
             exitVelocity = 6.75;
-        } 
+        }
     }
 
     private double getXAngle() {
