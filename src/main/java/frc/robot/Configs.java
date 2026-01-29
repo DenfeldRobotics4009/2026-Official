@@ -68,4 +68,13 @@ public final class Configs {
                         .pid(0, 0, 0);
                 }
         }
+
+        public static final class Climber {
+                public static final SparkMaxConfig climberConfig = new SparkMaxConfig();
+
+                static {
+                        climberConfig.closedLoop
+                        .pid(0, 0, 0);
+                }
+        }
 }

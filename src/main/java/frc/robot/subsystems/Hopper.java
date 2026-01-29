@@ -19,7 +19,6 @@ public class Hopper extends SubsystemBase {
     private static Hopper instance;
     private SparkClosedLoopController hopperClosedLoopController;
 
-    // private double hopperSpeed = 0;
     private double offset = 0;
 
     SlewRateLimiter hopperRampRate = new SlewRateLimiter(2);
@@ -33,7 +32,7 @@ public class Hopper extends SubsystemBase {
 
     public Hopper() {
         this.hopperMotor = new SparkMax(
-            Constants.HopperConstants.HopperRotationMotorID, MotorType.kBrushless);
+            Constants.HopperConstants.HopperMotorID, MotorType.kBrushless);
         this.hopperClosedLoopController = hopperMotor.getClosedLoopController();
         hopperMotor.configure(Configs.Hopper.hopperConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
     }
