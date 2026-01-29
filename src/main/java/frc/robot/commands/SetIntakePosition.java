@@ -1,19 +1,18 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants;
-import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Intake.IntakeAngle;
 
 public class SetIntakePosition extends Command{
-    boolean intakeUp = true;
+    private boolean intakeUp = true;
+    private boolean isDone = false;
 
     public SetIntakePosition(){
     }
 
     @Override
-    public void initialize() {
+    public void execute () {
         // If the intake is currently up, set intake target to down.
         if (intakeUp) {
             intakeUp = false;
@@ -23,6 +22,7 @@ public class SetIntakePosition extends Command{
             intakeUp = true;
             Intake.getInstance().setIntakeTarget(IntakeAngle.UP);
         }
+        isDone = true;
     }
 
     @Override
