@@ -7,6 +7,7 @@ import com.revrobotics.PersistMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -23,7 +24,7 @@ public class TurretSubsystem extends SubsystemBase{
     private final SparkClosedLoopController flywheelClosedLoopController;
     private Encoder turretEncoder;
 
-    private SparkFlex turretMotor;
+    private SparkMax turretMotor;
     private final SparkClosedLoopController turretMotorClosedLoopController;
 
     private static TurretSubsystem instance;
@@ -54,7 +55,7 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
-        this.turretMotor = new SparkFlex(
+        this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
         turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
