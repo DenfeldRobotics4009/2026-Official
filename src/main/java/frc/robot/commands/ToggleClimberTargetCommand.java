@@ -4,11 +4,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.ClimberSubsystem;
 import frc.robot.subsystems.ClimberSubsystem.ClimberSetpoint;
 
-public class SetClimberTarget extends Command{
+public class ToggleClimberTargetCommand extends Command{
     private boolean climberDown = true;
     private boolean isDone = false;
 
-    public SetClimberTarget(){
+    public ToggleClimberTargetCommand(){
     }
 
     @Override

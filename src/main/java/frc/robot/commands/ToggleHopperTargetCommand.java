@@ -4,11 +4,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.HopperSubsystem.HopperSetpoint;
 import frc.robot.subsystems.HopperSubsystem;
 
-public class SetHopperTarget extends Command{
+public class ToggleHopperTargetCommand extends Command{
     private boolean hopperIn = true;
     private boolean isDone = false;
 
-    public SetHopperTarget(){
+    public ToggleHopperTargetCommand(){
     }
 
     @Override

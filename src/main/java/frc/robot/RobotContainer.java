@@ -22,6 +22,8 @@ import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.ToggleClimberTargetCommand;
+import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Vision;
@@ -34,6 +36,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import java.util.List;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -57,6 +60,9 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
+
+    NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
+    NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
 
 
     // Configure the button bindings
