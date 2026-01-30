@@ -1,35 +1,43 @@
-// package frc.robot.commands;
+package frc.robot.commands;
 
 
-// import frc.robot.subsystems.TurretSubsystem;
-// import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.TurretSubsystem;
 
-// public class AutoAimTurret extends Command {
-//     private TurretSubsystem m_turretSubsystem;
+import com.revrobotics.spark.SparkBase.ControlType;
 
-//     public AutoAimTurret(TurretSubsystem turretSubsystem) {
-//         this.m_turretSubsystem = turretSubsystem;
-//     //    this.speed = speed;
-//         addRequirements(m_turretSubsystem);
-//     }
+import edu.wpi.first.wpilibj2.command.Command;
 
-//     @Override
-//     public void end(boolean interrupted) {
-//         m_turretSubsystem.setTurretSpeed(0);
-//     }
+public class AutoAimTurret extends Command {
+    private TurretSubsystem m_turretSubsystem;
 
-//     @Override
-//     public void execute() {
-//         m_turretSubsystem.setDesiredTurretAngle();
-//     }
+    public AutoAimTurret(TurretSubsystem turretSubsystem) {
+        this.m_turretSubsystem = turretSubsystem;
+        addRequirements(m_turretSubsystem);
+    }
 
-//     @Override
-//     public void initialize() {
-//         super.initialize();
-//     }
+    @Override
+    public void end(boolean interrupted) {
+        m_turretSubsystem.setTurretSpeed(0);
+    }
 
-//     @Override
-//     public boolean isFinished() {
-//         return false;
-//     }
-// }
+    @Override
+    public void execute() {
+        // Only set target angle if the apriltag target is on the hub
+        if (m_turretSubsystem.getBestTargetTagID() == 10) {
+            // TODO: change to be actual values for 180 degrees
+            if (m_turretSubsystem.getTurretEncoderValue() > 180 || m_turretSubsystem.getTurretEncoderValue() < 180) {
+                m_turretSubsystem.turretMotorClosedLoopController.setSetpoint(m_turretSubsystem.getDesiredTurretAngle(), ControlType.kPosition);
+            }
+        }
+    }
+
+    @Override
+    public void initialize() {
+        super.initialize();
+    }
+
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
+}

@@ -25,7 +25,7 @@ public class TurretSubsystem extends SubsystemBase{
     private Encoder turretEncoder;
 
     private SparkMax turretMotor;
-    private final SparkClosedLoopController turretMotorClosedLoopController;
+    public final SparkClosedLoopController turretMotorClosedLoopController;
 
     private static TurretSubsystem instance;
 
@@ -63,16 +63,15 @@ public class TurretSubsystem extends SubsystemBase{
         turretEncoder = new Encoder(0, 1, false, Encoder.EncodingType.k2X);
     }
 
+    PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
     public double getDesiredTurretAngle() {
-        PhotonPipelineResult result = aimCamera.getLatestResult();
-        return result.getBestTarget().getSkew();
+        return aimCameraResult.getBestTarget().getSkew();
     }
 
     public int getBestTargetTagID () {
-        PhotonPipelineResult result = aimCamera.getLatestResult();
-        if (result.hasTargets()) {
-            System.out.println(result.getBestTarget().getFiducialId());
-            return result.getBestTarget().getFiducialId();
+        if (aimCameraResult.hasTargets()) {
+            System.out.println(aimCameraResult.getBestTarget().getFiducialId());
+            return aimCameraResult.getBestTarget().getFiducialId();
         } else {
             System.out.println("No targets");
             return 0;
@@ -96,6 +95,11 @@ public class TurretSubsystem extends SubsystemBase{
         turretSpeed = newspeed;
     }
 
+    double robotAngle = DriveTrain.getInstance().getHeading();
+    public void setTurretSetpoint(double setpoint) {
+        turretMotorClosedLoopController.setSetpoint(setpoint - robotAngle, ControlType.kPosition);
+    }
+
     @Override
         public void periodic() {
         double currentOutput = flywheelMotor.getAppliedOutput();
@@ -113,12 +117,9 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Target RPM", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
 
-        // Only set target angle if the apriltag target is on the hub
-        if (getBestTargetTagID() == 10) {
-            // TODO: change to be actual values for 180 degrees
-            if (getTurretEncoderValue() > 180 || getTurretEncoderValue() < 180) {
-                turretMotorClosedLoopController.setSetpoint(getDesiredTurretAngle(), ControlType.kPosition);
-            }
+        // Turret angle can't exceed 360 degrees
+        if (getTurretEncoderValue() >= 360) {
+            turretMotorClosedLoopController.setSetpoint(0, ControlType.kPosition);
         }
     }
 
