@@ -1,25 +1,33 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.Climber;
-import frc.robot.subsystems.Climber.ClimberSetpoint;
+import frc.robot.subsystems.ClimberSubsystem;
+import frc.robot.subsystems.ClimberSubsystem.ClimberSetpoint;
 
 public class SetClimberTarget extends Command{
-    private final Climber m_climber;
-    private final ClimberSetpoint m_setTarget;
+    private boolean climberDown = true;
+    private boolean isDone = false;
 
-    public SetClimberTarget(Climber climber, ClimberSetpoint setTarget){
-        m_climber = climber;
-        m_setTarget = setTarget;
+    public SetClimberTarget(){
     }
 
     @Override
-    public void initialize() {
-        m_climber.setClimberTarget(m_setTarget);
+    public void execute () {
+        // If the intake is currently down, set intake target to up.
+        if (climberDown) {
+            climberDown = false;
+            ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.UP);
+        // If the intake is currently up, set intake target to down.
+        } else {
+            climberDown = true;
+            ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.DOWN);
+        }
+        isDone = true;
     }
 
     @Override
     public boolean isFinished() {
-        return true;
+        return isDone;
     }
+    
 }

@@ -14,23 +14,23 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class Hopper extends SubsystemBase {
+public class HopperSubsystem extends SubsystemBase {
     private SparkMax hopperMotor;
-    private static Hopper instance;
+    private static HopperSubsystem instance;
     private SparkClosedLoopController hopperClosedLoopController;
 
     private double offset = 0;
 
     SlewRateLimiter hopperRampRate = new SlewRateLimiter(2);
 
-    public static Hopper getInstance() {
+    public static HopperSubsystem getInstance() {
         if(instance == null){
-            instance = new Hopper();
+            instance = new HopperSubsystem();
         }
         return instance;
     }  
 
-    public Hopper() {
+    public HopperSubsystem() {
         this.hopperMotor = new SparkMax(
             Constants.HopperConstants.HopperMotorID, MotorType.kBrushless);
         this.hopperClosedLoopController = hopperMotor.getClosedLoopController();

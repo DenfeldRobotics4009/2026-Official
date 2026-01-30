@@ -1,25 +1,33 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.Hopper;
-import frc.robot.subsystems.Hopper.HopperSetpoint;
+import frc.robot.subsystems.HopperSubsystem.HopperSetpoint;
+import frc.robot.subsystems.HopperSubsystem;
 
 public class SetHopperTarget extends Command{
-    private final Hopper m_hopper;
-    private final HopperSetpoint m_setTarget;
+    private boolean hopperIn = true;
+    private boolean isDone = false;
 
-    public SetHopperTarget(Hopper hopper, HopperSetpoint setTarget){
-        m_hopper = hopper;
-        m_setTarget = setTarget;
+    public SetHopperTarget(){
     }
 
     @Override
-    public void initialize() {
-        m_hopper.setHopperTarget(m_setTarget);
+    public void execute () {
+        // If the hopper is currently in, set hopper target to out.
+        if (hopperIn) {
+            hopperIn = false;
+            HopperSubsystem.getInstance().setHopperTarget(HopperSetpoint.OUT);
+        // If the hopper is currently out, set hopper target to in.
+        } else {
+            hopperIn = true;
+            HopperSubsystem.getInstance().setHopperTarget(HopperSetpoint.IN);
+        }
+        isDone = true;
     }
 
     @Override
     public boolean isFinished() {
-        return true;
+        return isDone;
     }
+    
 }

@@ -14,23 +14,23 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class Climber extends SubsystemBase {
+public class ClimberSubsystem extends SubsystemBase {
     private SparkMax climberMotor;
-    private static Climber instance;
+    private static ClimberSubsystem instance;
     private SparkClosedLoopController climberClosedLoopController;
 
     private double offset = 0;
 
     SlewRateLimiter climberRampRate = new SlewRateLimiter(2);
 
-    public static Climber getInstance() {
+    public static ClimberSubsystem getInstance() {
         if(instance == null){
-            instance = new Climber();
+            instance = new ClimberSubsystem();
         }
         return instance;
     }  
 
-    public Climber() {
+    public ClimberSubsystem() {
         this.climberMotor = new SparkMax(
             Constants.ClimberConstants.ClimberMotorID, MotorType.kBrushless);
         this.climberClosedLoopController = climberMotor.getClosedLoopController();
