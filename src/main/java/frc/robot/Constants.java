@@ -113,4 +113,9 @@ public final class Constants {
     public static final Pose2d hubPosBlue = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(0)); //TODO find the actual position of these
   }
 
+  public static final class AgitatorConstants{
+    public static final int feederID = 13;
+    public static final int agitatorID = 14;
+  }
+
 }

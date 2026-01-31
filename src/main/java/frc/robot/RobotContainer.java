@@ -31,8 +31,10 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.AutoAimTurret;
 import frc.robot.commands.SetTurretAngle;
+import frc.robot.commands.feederCommand;
 import frc.robot.commands.turretCommand;
 import frc.robot.commands.turretShooterCommand;
+import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.util.List;
 import java.util.Optional;
@@ -52,6 +54,7 @@ public class RobotContainer {
 
   TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
   Controls m_controlsSubsystem = new Controls();
+  AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
 
 
   /**
@@ -93,6 +96,9 @@ public class RobotContainer {
         new turretCommand(m_turretSubsystem, -0.07)
     );
 
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
+      new feederCommand(m_agitatorSubsystem, 0.05)
+    );
     
   }
 
