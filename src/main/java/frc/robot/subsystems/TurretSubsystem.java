@@ -97,7 +97,12 @@ public class TurretSubsystem extends SubsystemBase{
 
     double robotAngle = DriveTrain.getInstance().getHeading();
     public void setTurretSetpoint(double setpoint) {
-        turretMotorClosedLoopController.setSetpoint(setpoint - robotAngle, ControlType.kPosition);
+    turretMotorClosedLoopController.setSetpoint(setpoint - robotAngle, ControlType.kPosition);
+
+        // Turret angle cannot exceed 270 degrees. If the setpoint exceeds this limit, set it back to 90.
+        if (turretMotorClosedLoopController.getSetpoint() >= 270) {
+           turretMotorClosedLoopController.setSetpoint(90 - robotAngle, ControlType.kPosition); 
+        }
     }
 
     @Override
@@ -116,11 +121,6 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
         SmartDashboard.putNumber("Target RPM", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
-
-        // Turret angle can't exceed 360 degrees
-        if (getTurretEncoderValue() >= 360) {
-            turretMotorClosedLoopController.setSetpoint(0, ControlType.kPosition);
-        }
     }
 
 
