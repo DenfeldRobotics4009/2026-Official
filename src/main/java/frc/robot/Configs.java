@@ -3,6 +3,7 @@ package frc.robot;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.AbsoluteEncoderConfig;
+import com.revrobotics.spark.config.AlternateEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
@@ -16,7 +17,17 @@ public final class Configs {
                         shooterFlywheelConfig.closedLoop
                                 .pid(1.07, 0, 0.02);
                         turretRotationConfig.closedLoop
-                                .pid(0, 0, 0);
+                        //Delete .feedbacksensor if not using absolute encoder
+                                .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
+                                .pid(0.0028, 0, 0);
+                        turretRotationConfig.inverted(true);
+                        turretRotationConfig.alternateEncoder
+                                .countsPerRevolution(8192)
+                                .inverted(true)
+                                .positionConversionFactor(360 / 10) // degrees
+                                .velocityConversionFactor((360 / 10) / 60.0) // degrees per second
+                                // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                                .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
                 }
         }
         public static final class MAXSwerveModule {

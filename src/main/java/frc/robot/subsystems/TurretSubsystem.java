@@ -18,11 +18,11 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
+import frc.robot.Constants.TurretConstants;
 
 public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
     private final SparkClosedLoopController flywheelClosedLoopController;
-    private Encoder turretEncoder;
 
     private SparkMax turretMotor;
     public final SparkClosedLoopController turretMotorClosedLoopController;
@@ -60,49 +60,70 @@ public class TurretSubsystem extends SubsystemBase{
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
         turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
-        turretEncoder = new Encoder(0, 1, false, Encoder.EncodingType.k2X);
     }
 
-    PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
+
     public double getDesiredTurretAngle() {
-        return aimCameraResult.getBestTarget().getSkew();
+        PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
+        return aimCameraResult.getBestTarget().getBestCameraToTarget().getRotation().getAngle();
     }
 
     public int getBestTargetTagID () {
+        PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
         if (aimCameraResult.hasTargets()) {
-            System.out.println(aimCameraResult.getBestTarget().getFiducialId());
+            // System.out.println(aimCameraResult.getBestTarget().getFiducialId());
             return aimCameraResult.getBestTarget().getFiducialId();
         } else {
-            System.out.println("No targets");
+            // System.out.println("No targets");
             return 0;
         }
         
     }
 
     public double getTurretEncoderValue() {
-        return turretEncoder.get();
+        return turretMotor.getAlternateEncoder().getPosition();
     }
 
     public double getSpeed(){
         return speed;
     }
 
+
     public void setFlywheelSpeed(double newSpeed){
         speed = newSpeed;
     }
 
     public void setTurretSpeed(double newspeed){
-        turretSpeed = newspeed;
+        turretMotor.set(newspeed);
     }
 
-    double robotAngle = DriveTrain.getInstance().getHeading();
-    public void setTurretSetpoint(double setpoint) {
-    turretMotorClosedLoopController.setSetpoint(setpoint - robotAngle, ControlType.kPosition);
-
-        // Turret angle cannot exceed 270 degrees. If the setpoint exceeds this limit, set it back to 90.
-        if (turretMotorClosedLoopController.getSetpoint() >= 270) {
-           turretMotorClosedLoopController.setSetpoint(90 - robotAngle, ControlType.kPosition); 
+    @SuppressWarnings("unused")
+    public double validateDegrees(double desiredrotation) {
+        if(TurretConstants.maxTurretAngleDegrees - TurretConstants.minTurretAngleDegrees <= 360) {
+            // System.out.println("Invalid Min and Max turret angles");
+            return 0;
         }
+        while(desiredrotation > TurretConstants.maxTurretAngleDegrees || desiredrotation < TurretConstants.minTurretAngleDegrees) {
+            if (desiredrotation > TurretConstants.maxTurretAngleDegrees) {
+                desiredrotation = desiredrotation - 360;
+            } else if(desiredrotation < TurretConstants.minTurretAngleDegrees) {
+                desiredrotation = desiredrotation + 360;
+            }
+        }
+        return desiredrotation;
+    }
+
+    public void setTurretRobotRelativeSetpoint(double setpoint) {
+        double setSetpoint = setpoint;
+        double validDegrees = validateDegrees(setSetpoint);
+        turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
+    }
+
+        public void setTurretFieldRelativeSetpoint(double setpoint) {
+        double robotAngle = DriveTrain.getInstance().getHeading();
+        double setSetpoint = setpoint + robotAngle;
+        double validDegrees = validateDegrees(setSetpoint);
+        turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
     }
 
     @Override
@@ -121,6 +142,8 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
         SmartDashboard.putNumber("Target RPM", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
+        SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
+        System.out.println(getTurretEncoderValue());
     }
 
 

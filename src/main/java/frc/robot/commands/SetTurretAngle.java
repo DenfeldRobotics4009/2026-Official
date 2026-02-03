@@ -19,17 +19,17 @@ public class SetTurretAngle extends Command {
 
     @Override
     public void end(boolean interrupted) {
-        m_turretSubsystem.setTurretSpeed(0);
+
     }
 
     @Override
     public void execute() {
-            m_turretSubsystem.setTurretSetpoint(setpoint);
+            m_turretSubsystem.setTurretFieldRelativeSetpoint(setpoint);
     }
 
     @Override
     public void initialize() {
-        super.initialize();
+        m_turretSubsystem.setTurretFieldRelativeSetpoint(setpoint);
     }
 
     @Override
