@@ -1,35 +1,35 @@
 package frc.robot.commands;
 
 
+import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.TurretSubsystem;
-
-import com.revrobotics.spark.SparkBase.ControlType;
-
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj2.command.Command;
 
-public class SetTurretAngle extends Command {
+public class ManualTurretCommand extends Command {
     private TurretSubsystem m_turretSubsystem;
-    private double setpoint;
+    private double speed;
 
-    public SetTurretAngle(TurretSubsystem turretSubsystem, double setpoint) {
+
+    public ManualTurretCommand(TurretSubsystem turretSubsystem, double speed) {
         this.m_turretSubsystem = turretSubsystem;
-        this.setpoint = setpoint;
+        this.speed = speed;
+        
         addRequirements(m_turretSubsystem);
     }
 
     @Override
     public void end(boolean interrupted) {
-
+        m_turretSubsystem.setTurretSpeed(0);
     }
-
     @Override
     public void execute() {
-            m_turretSubsystem.setTurretFieldRelativeSetpoint(setpoint);
+        m_turretSubsystem.setTurretSpeed(speed);
     }
 
     @Override
     public void initialize() {
-        m_turretSubsystem.setTurretFieldRelativeSetpoint(setpoint);
+        super.initialize();
     }
 
     @Override

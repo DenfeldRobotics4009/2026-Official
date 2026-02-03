@@ -19,12 +19,15 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.ADIS16470_IMU;
 import edu.wpi.first.wpilibj.ADIS16470_IMU.IMUAxis;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class DriveTrain extends SubsystemBase {
 
-   private static DriveTrain instance;
+  public Field2d m_field = new Field2d(); 
+  private static DriveTrain instance;
 
     public static  DriveTrain getInstance() {
         if (instance == null) {
@@ -85,6 +88,8 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
+    SmartDashboard.putData("Field", m_field);
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), Rotation2d.fromDegrees(getHeading()));
   }
 
   /**

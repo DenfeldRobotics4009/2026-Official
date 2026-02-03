@@ -11,6 +11,9 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -30,6 +33,7 @@ public class TurretSubsystem extends SubsystemBase{
     private static TurretSubsystem instance;
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
+    
 
     public static  TurretSubsystem getInstance() {
         if (instance == null) {
@@ -65,8 +69,14 @@ public class TurretSubsystem extends SubsystemBase{
 
     public double getDesiredTurretAngle() {
         PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
-        return aimCameraResult.getBestTarget().getBestCameraToTarget().getRotation().getAngle();
+        if (aimCameraResult.hasTargets()) {
+            return aimCameraResult.getBestTarget().getBestCameraToTarget().getRotation().getAngle();
+        } else {
+            return 0;
+        }
     }
+
+
 
     public int getBestTargetTagID () {
         PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
@@ -113,17 +123,27 @@ public class TurretSubsystem extends SubsystemBase{
         return desiredrotation;
     }
 
-    public void setTurretRobotRelativeSetpoint(double setpoint) {
+    public void setTurretOdometryRelativeSetpoint(double setpoint) {
         double setSetpoint = setpoint;
         double validDegrees = validateDegrees(setSetpoint);
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
     }
 
-        public void setTurretFieldRelativeSetpoint(double setpoint) {
+        public void setTurretTurretRelativeSetpoint(double setpoint) {
         double robotAngle = DriveTrain.getInstance().getHeading();
         double setSetpoint = setpoint + robotAngle;
         double validDegrees = validateDegrees(setSetpoint);
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
+    }
+
+    // only use hub tags
+    public Transform3d getTurretToTargetTransform3d() {
+        PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
+    if (aimCameraResult.hasTargets()) {
+        return aimCameraResult.getBestTarget().getBestCameraToTarget();
+    } else {
+        return null;
+    }
     }
 
     @Override
@@ -191,7 +211,5 @@ public class TurretSubsystem extends SubsystemBase{
             System.err.println("No alliance");
         }
     }
-
-
 
 }

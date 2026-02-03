@@ -29,12 +29,11 @@ import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.commands.AutoAimTurret;
 import frc.robot.commands.FeedShooterCommand;
-import frc.robot.commands.SetTurretAngle;
-import frc.robot.commands.turretAutoAimAtAprilTag;
-import frc.robot.commands.turretCommand;
-import frc.robot.commands.turretShooterCommand;
+import frc.robot.commands.ManualTurretCommand;
+import frc.robot.commands.SetTurretAngleOdometryRelative;
+import frc.robot.commands.SetTurretAngleTurretRelative;
+
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.util.List;
@@ -80,15 +79,14 @@ public class RobotContainer {
 
 
   private void configureButtonBindings() {
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
-    .whileTrue(
-      new AutoAimTurret(m_turretSubsystem)
-    );
 
-    // Set turret angle to 0
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value)
-    .whileTrue(
-      new SetTurretAngle(m_turretSubsystem, 180)
+    // Set turret to target blue hub pose using odometry
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, new Pose2d())
+    );
+    // Set turret to apriltag pose using turret camera
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
+      new SetTurretAngleTurretRelative(m_turretSubsystem)
     );
 
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
@@ -96,25 +94,12 @@ public class RobotContainer {
     //   new SetTurretAngle(m_turretSubsystem, 0)
     // );
 
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value)
-    .whileTrue(
-      new SetTurretAngle(m_turretSubsystem, 90)
-    );
-
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kX.value)
-    .whileTrue(
-      new SetTurretAngle(m_turretSubsystem, 270)
-    );
+    // manually adjust turret using bumpers
     new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
-        new turretCommand(m_turretSubsystem, 0.07)
+        new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
-
-        new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
-        new turretCommand(m_turretSubsystem, -0.07)
-    );
-
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
-      new turretAutoAimAtAprilTag(m_turretSubsystem, 90)
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, -0.07)
     );
     
   }
