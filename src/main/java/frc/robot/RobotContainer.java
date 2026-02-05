@@ -29,6 +29,7 @@ import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.AimToAprilTag;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
@@ -101,7 +102,10 @@ public class RobotContainer {
     new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
       new ManualTurretCommand(m_turretSubsystem, -0.07)
     );
-    
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
+      new AimToAprilTag(m_turretSubsystem)
+    );
+
   }
 
   /**

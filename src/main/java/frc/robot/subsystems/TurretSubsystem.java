@@ -3,19 +3,25 @@ package frc.robot.subsystems;
 import org.photonvision.PhotonCamera;
 import org.photonvision.targeting.PhotonPipelineResult;
 
+
 import com.revrobotics.PersistMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
+
+import edu.wpi.first.apriltag.AprilTag;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
+import edu.wpi.first.util.RuntimeDetector;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Encoder;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
@@ -33,6 +39,16 @@ public class TurretSubsystem extends SubsystemBase{
     private static TurretSubsystem instance;
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
+
+    double kP = .002;
+    double error = 0;
+    double lastError = 0;
+    double goalX = 0; //offset
+    double angleTolerance = 0.4;
+    double kD = 0.0001;
+    double curTime = 0;
+    double lastTime = 0;
+    double rotate;
     
 
     public static  TurretSubsystem getInstance() {
@@ -134,6 +150,30 @@ public class TurretSubsystem extends SubsystemBase{
         double setSetpoint = setpoint + robotAngle;
         double validDegrees = validateDegrees(setSetpoint);
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
+    }
+
+    public double aimToTag(double rotate) {
+
+        if(getBestTargetTagID() != 12) {
+            
+        if(Math.abs(error) > angleTolerance) {
+           rotate = 0;
+        } else {
+            double pTerm = error * kP;
+            curTime = Timer.getTimestamp();
+            double dT = curTime - lastTime;
+            double dTerm = ((error - lastError) / dT) * kD;
+
+            rotate = MathUtil.clamp(pTerm + dTerm, -0.4, 0.4);
+
+            lastError = error;
+            lastTime = curTime;
+        }
+      } else {
+        lastTime = Timer.getTimestamp();
+        lastError = 0;
+      }
+      return rotate;
     }
 
     // only use hub tags
