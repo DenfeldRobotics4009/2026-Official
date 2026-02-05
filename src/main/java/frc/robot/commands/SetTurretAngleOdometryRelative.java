@@ -41,7 +41,7 @@ public class SetTurretAngleOdometryRelative extends Command {
         double rTheta = currentRobotPose2d.getRotation().getDegrees();
         double desiredTheta = tTheta - rTheta;
 
-        m_turretSubsystem.setTurretOdometryRelativeSetpoint(-desiredTheta);
+        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta);
         
     }
 

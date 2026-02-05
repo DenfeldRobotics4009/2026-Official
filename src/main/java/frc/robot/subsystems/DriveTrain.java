@@ -12,6 +12,7 @@ import com.studica.frc.AHRS;
 import edu.wpi.first.hal.HAL;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
@@ -27,6 +28,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class DriveTrain extends SubsystemBase {
 
   public Field2d m_field = new Field2d(); 
+  public Field2d newField = new Field2d(); 
   private static DriveTrain instance;
 
     public static  DriveTrain getInstance() {
@@ -88,8 +90,10 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
+    SmartDashboard.putData("0,0", newField);
     SmartDashboard.putData("Field", m_field);
     m_field.setRobotPose(getPose().getX(), getPose().getY(), getPose().getRotation());
+    newField.setRobotPose(new Pose2d(new Translation2d(4.6,4.0), new Rotation2d()));
   }
 
   /**

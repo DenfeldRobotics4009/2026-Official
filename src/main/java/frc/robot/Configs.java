@@ -13,13 +13,15 @@ public final class Configs {
                 public static final SparkMaxConfig shooterFlywheelConfig = new SparkMaxConfig();
                 public static final SparkMaxConfig turretRotationConfig = new SparkMaxConfig();
                 static {
-                        // Turret configs
+                        // Flywheel configs
                         shooterFlywheelConfig.closedLoop
                                 .pid(1.07, 0, 0.02);
+
+                        // Turret configs
                         turretRotationConfig.closedLoop
                         //Delete .feedbacksensor if not using absolute encoder
                                 .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .pid(0.0015, 0, 0.00015);
+                                .pid(0.002, 0, 0.00015);
                         turretRotationConfig.inverted(false);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
