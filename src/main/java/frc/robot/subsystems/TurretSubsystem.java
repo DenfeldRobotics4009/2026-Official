@@ -127,9 +127,11 @@ public class TurretSubsystem extends SubsystemBase{
         double setSetpoint = setpoint;
         double validDegrees = validateDegrees(setSetpoint);
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
+        SmartDashboard.putNumber("Turret Encoder value", validDegrees);
+        System.out.println("Setpoint: " + validDegrees);
     }
 
-        public void setTurretTurretRelativeSetpoint(double setpoint) {
+    public void setTurretTurretRelativeSetpoint(double setpoint) {
         double robotAngle = DriveTrain.getInstance().getHeading();
         double setSetpoint = setpoint + robotAngle;
         double validDegrees = validateDegrees(setSetpoint);
@@ -163,7 +165,7 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Target RPM", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
-        System.out.println(getTurretEncoderValue());
+        System.out.println("Current Position: " + getTurretEncoderValue());
     }
 
 
@@ -200,6 +202,8 @@ public class TurretSubsystem extends SubsystemBase{
         double yDisSqr = Math.pow(xDistance,2);
         hypotenuseDistance = Math.sqrt(xDisSqr+yDisSqr);
     }
+
+    // TODO: remove herobrine
 
     private void getHubLocation() {
         if (RobotContainer.currentAlliance == Alliance.Red) {

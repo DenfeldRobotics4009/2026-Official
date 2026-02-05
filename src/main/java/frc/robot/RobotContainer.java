@@ -82,7 +82,7 @@ public class RobotContainer {
 
     // Set turret to target blue hub pose using odometry
     new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, new Pose2d())
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, new Pose2d())
     );
     // Set turret to apriltag pose using turret camera
     new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(

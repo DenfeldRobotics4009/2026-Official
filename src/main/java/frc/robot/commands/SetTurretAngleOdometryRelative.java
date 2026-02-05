@@ -12,10 +12,12 @@ import edu.wpi.first.wpilibj2.command.Command;
 
 public class SetTurretAngleOdometryRelative extends Command {
     private TurretSubsystem m_turretSubsystem;
+    private DriveTrain m_driveTrain;
     private Pose2d targetPose;
 
-    public SetTurretAngleOdometryRelative(TurretSubsystem turretSubsystem, Pose2d targetPose) {
+    public SetTurretAngleOdometryRelative(TurretSubsystem turretSubsystem, DriveTrain driveTrain, Pose2d targetPose) {
         this.m_turretSubsystem = turretSubsystem;
+        this.m_driveTrain = driveTrain;
         this.targetPose = targetPose;
         addRequirements(m_turretSubsystem);
     }
@@ -27,7 +29,7 @@ public class SetTurretAngleOdometryRelative extends Command {
 
     @Override
     public void execute() {
-        Pose2d currentRobotPose2d = DriveTrain.getInstance().getPose();
+        Pose2d currentRobotPose2d = m_driveTrain.getPose();
 
         // Calculate desired angle by subtracting robot theta from target theta.
         double tY = targetPose.getY();
@@ -36,7 +38,7 @@ public class SetTurretAngleOdometryRelative extends Command {
         double rX = currentRobotPose2d.getX();
 
         double tTheta = Math.toDegrees(Math.tan((tY - rY) / (tX - rX)));
-        double rTheta = Math.toDegrees(DriveTrain.getInstance().getHeading());
+        double rTheta = currentRobotPose2d.getRotation().getDegrees();
         double desiredTheta = tTheta - rTheta;
 
         m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta);

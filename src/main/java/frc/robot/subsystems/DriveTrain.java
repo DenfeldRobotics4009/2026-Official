@@ -89,7 +89,7 @@ public class DriveTrain extends SubsystemBase {
             m_rearRight.getPosition()
         });
     SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), Rotation2d.fromDegrees(getHeading()));
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), getPose().getRotation());
   }
 
   /**

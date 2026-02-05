@@ -19,8 +19,9 @@ public final class Configs {
                         turretRotationConfig.closedLoop
                         //Delete .feedbacksensor if not using absolute encoder
                                 .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .pid(0.0028, 0, 0);
+                                .pid(0.0015, 0, 0.00015);
                         turretRotationConfig.inverted(true);
+                        turretRotationConfig.smartCurrentLimit(30);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
                                 .inverted(true)
