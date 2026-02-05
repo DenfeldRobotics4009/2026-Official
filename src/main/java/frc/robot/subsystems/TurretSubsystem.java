@@ -11,6 +11,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
@@ -138,11 +139,23 @@ public class TurretSubsystem extends SubsystemBase{
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
     }
 
+    Translation2d id10Offset = new Translation2d(2/3, 0);
+
     // only use hub tags
-    public Transform3d getTurretToTargetTransform3d() {
+    public Transform2d getTurretToTargetTransform3d() {
         PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
-    if (aimCameraResult.hasTargets()) {
-        return aimCameraResult.getBestTarget().getBestCameraToTarget();
+    if (aimCameraResult.hasTargets() && aimCameraResult.getBestTarget().getFiducialId() == 10) {
+
+        Transform3d targetTransform3d = aimCameraResult.getBestTarget().getBestCameraToTarget(); 
+        //angle targetTransform3d.getRotation().toRotation2d()
+        double adjacent = targetTransform3d.getRotation().toRotation2d().getCos() * id10Offset.getX();
+        double opposite = targetTransform3d.getRotation().toRotation2d().getSin() * id10Offset.getX();
+
+        return new Transform2d(targetTransform3d.getX() + adjacent,
+            targetTransform3d.getY() + opposite,
+            targetTransform3d.getRotation().toRotation2d());
+
+        
     } else {
         return null;
     }

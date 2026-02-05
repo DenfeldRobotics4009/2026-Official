@@ -19,12 +19,11 @@ public final class Configs {
                         turretRotationConfig.closedLoop
                         //Delete .feedbacksensor if not using absolute encoder
                                 .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .maxOutput(.1)
                                 .pid(0.0015, 0, 0.00015);
-                        turretRotationConfig.inverted(true);
+                        turretRotationConfig.inverted(false);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
-                                .inverted(true)
+                                .inverted(false)
                                 .positionConversionFactor(360 / 10) // degrees
                                 .velocityConversionFactor((360 / 10) / 60.0) // degrees per second
                                 // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
