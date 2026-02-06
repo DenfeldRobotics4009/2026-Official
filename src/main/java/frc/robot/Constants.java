@@ -4,12 +4,16 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Meters;
+
 import com.pathplanner.lib.config.RobotConfig;
 
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -37,7 +41,7 @@ public final class Constants {
         public static final String kCameraName = "YOUR CAMERA NAME";
         // Cam mounted facing forward, half a meter forward of center, half a meter up from center.
         public static final Transform3d kRobotToCam =
-                new Transform3d(new Translation3d(0.5, 0.0, 0.5), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.3048, 0.0508, 0.2159), new Rotation3d(0, 0, 0));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -140,8 +144,8 @@ public final class Constants {
     // Min and max must be greater then 360 degrees away
     public static final double maxTurretAngleDegrees = 270;
     public static final double minTurretAngleDegrees = -270;
-    public static final Pose2d hubPosRed = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(Math.PI));
-    public static final Pose2d hubPosBlue = new Pose2d(Meters.of(1), Meters.of(1), new Rotation2d(0)); //TODO find the actual position of these
+    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
   }
 
   public static final class AgitatorConstants{

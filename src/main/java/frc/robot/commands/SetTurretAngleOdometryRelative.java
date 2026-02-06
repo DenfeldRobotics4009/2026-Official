@@ -7,6 +7,7 @@ import frc.robot.Constants;
 
 import com.revrobotics.spark.SparkBase.ControlType;
 
+import edu.wpi.first.math.estimator.PoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj2.command.Command;
 
@@ -34,13 +35,24 @@ public class SetTurretAngleOdometryRelative extends Command {
         // Calculate desired angle by subtracting robot theta from target theta.
         double tY = targetPose.getY();
         double tX = targetPose.getX();
-        double rY = currentRobotPose2d.getY();
-        double rX = currentRobotPose2d.getX();
+        double rY = DriveTrain.getInstance().getPose().getY();
+        double rX = DriveTrain.getInstance().getPose().getX();
 
         double tTheta = Math.toDegrees(Math.atan((tY - rY) / (tX - rX)));
         double rTheta = currentRobotPose2d.getRotation().getDegrees();
-        double desiredTheta = tTheta - rTheta;
 
+        double desiredTheta;
+
+        if (rTheta >= 0) {
+            desiredTheta = tTheta - rTheta;
+        } else {
+            desiredTheta = tTheta + rTheta;
+        }
+
+        // desired angle flips 180 degrees if robot x is greater than target x
+        if (rX > tX) {
+            desiredTheta -= 180;
+        }
         m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta);
         
     }
