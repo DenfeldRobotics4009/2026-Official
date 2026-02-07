@@ -38,7 +38,7 @@ public class HopperSubsystem extends SubsystemBase {
     }
 
     public double getHopperEncoderValue() {
-        return hopperMotor.getEncoder().getPosition();
+        return hopperMotor.getAlternateEncoder().getPosition();
     }
 
     public enum HopperSetpoint {

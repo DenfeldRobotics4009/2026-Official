@@ -3,6 +3,7 @@ package frc.robot;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.AbsoluteEncoderConfig;
+import com.revrobotics.spark.config.AlternateEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
@@ -62,10 +63,25 @@ public final class Configs {
     
         public static final class Hopper {
                 public static final SparkMaxConfig hopperConfig = new SparkMaxConfig();
+                
+                static {     
+                double turningFactor = 2 * Math.PI;
 
-                static {
                         hopperConfig.closedLoop
-                        .pid(0, 0, 0);
+                        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
+                        .pid(0.01, 0, 0);
+                        hopperConfig.inverted(false);
+
+                        hopperConfig.alternateEncoder
+                        //setup counts per revolution with value
+                    //    .countsPerRevolution()
+                        // Invert the turning encoder, since the output shaft rotates in the opposite
+                        // direction of the steering motor in the MAXSwerve Module.
+                        .positionConversionFactor(turningFactor) // radians
+                        .velocityConversionFactor(turningFactor / 60.0) // radians per second
+                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+
                 }
         }
 

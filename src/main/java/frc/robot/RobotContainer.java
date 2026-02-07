@@ -97,6 +97,9 @@ SmartDashboard.putData("Field", m_field);
     new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kRightBumper.value).whileTrue(
         (new PrecisionModeCommand())
     );
+      new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
+        (new ToggleHopperTargetCommand())
+    );
   }
 
   /**
