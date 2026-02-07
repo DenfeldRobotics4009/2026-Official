@@ -4,10 +4,16 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Meters;
+
+import com.pathplanner.lib.config.RobotConfig;
+
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -35,7 +41,7 @@ public final class Constants {
         public static final String kCameraName = "YOUR CAMERA NAME";
         // Cam mounted facing forward, half a meter forward of center, half a meter up from center.
         public static final Transform3d kRobotToCam =
-                new Transform3d(new Translation3d(0.5, 0.0, 0.5), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.3048, 0.0508, 0.2159), new Rotation3d(0, 0, 0));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -130,9 +136,47 @@ public final class Constants {
     // Constraint for the motion profiled robot angle controller
     public static final TrapezoidProfile.Constraints kThetaControllerConstraints = new TrapezoidProfile.Constraints(
         kMaxAngularSpeedRadiansPerSecond, kMaxAngularSpeedRadiansPerSecondSquared);
-  }
+      // Load the RobotConfig from the GUI settings. You should probably
+    // store this in your Constants file
+}
 
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 5676;
   }
+  public static final class HopperConstants {
+    public static final int HopperMotorID = 19;
+    // switch IN value to 23 and OUT value to 0 on for the encoder value
+    public static final double enumIntakeIN = 0;
+    public static final double enumIntakeOUT = -24; // TODO: tune
+
+    public static final double maxExtension = 0;
+    public static final double maxSpeed = 0;
+  }
+  public static final class ClimberConstants {
+    public static final int ClimberMotorID = 10;
+    
+    public static final double enumClimberDOWN = 0;
+    public static final double enumClimberUP = 0; // TODO: tune
+
+    public static final double maxExtension = 0;
+    public static final double maxSpeed = 0;
+  }
+
+  public static final class TurretConstants {
+      public static final int turretFlywheelID  = 11;
+      public static final int turretID = 10;
+    public static final double gravity = 9.8;
+    public static final double yPos = 1.82;
+    // Min and max must be greater then 360 degrees away
+    public static final double maxTurretAngleDegrees = 270;
+    public static final double minTurretAngleDegrees = -270;
+    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+  }
+
+  public static final class AgitatorConstants{
+    public static final int feederID = 13;
+    public static final int agitatorID = 14;
+  }
+
 }

@@ -3,48 +3,73 @@ package frc.robot;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.AbsoluteEncoderConfig;
+import com.revrobotics.spark.config.AlternateEncoderConfig;
+import com.revrobotics.spark.config.AlternateEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
 
 public final class Configs {
+        public static final class Turret {
+                public static final SparkMaxConfig shooterFlywheelConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig turretRotationConfig = new SparkMaxConfig();
+                static {
+                        // Flywheel configs
+                        shooterFlywheelConfig.closedLoop
+                                .pid(1.07, 0, 0.02);
+
+                        // Turret configs
+                        turretRotationConfig.closedLoop
+                        //Delete .feedbacksensor if not using absolute encoder
+                                .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
+                                .pid(0.025, 0, 0.00015);
+                        turretRotationConfig.inverted(false);
+                        turretRotationConfig.alternateEncoder
+                                .countsPerRevolution(8192)
+                                .inverted(false)
+                                .positionConversionFactor(360 / 10) // degrees
+                                .velocityConversionFactor((360 / 10) / 60.0) // degrees per second
+                                // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                                .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+                }
+        }
         public static final class MAXSwerveModule {
                 public static final SparkMaxConfig drivingConfig = new SparkMaxConfig();
                 public static final SparkMaxConfig turningConfig = new SparkMaxConfig();
 
                 static {
-                // Use module constants to calculate conversion factors and feed forward gain.
-                double drivingFactor = ModuleConstants.kWheelDiameterMeters * Math.PI
-                        / ModuleConstants.kDrivingMotorReduction;
-                double turningFactor = 2 * Math.PI;
-                double nominalVoltage = 12.0;
-                double drivingVelocityFeedForward = nominalVoltage / ModuleConstants.kDriveWheelFreeSpeedRps;
+                        // Use module constants to calculate conversion factors and feed forward gain.
+                        double drivingFactor = ModuleConstants.kWheelDiameterMeters * Math.PI
+                                / ModuleConstants.kDrivingMotorReduction;
+                        double turningFactor = 2 * Math.PI;
+                        double nominalVoltage = 12.0;
+                        double drivingVelocityFeedForward = nominalVoltage / ModuleConstants.kDriveWheelFreeSpeedRps;
 
-                drivingConfig
-                        .idleMode(IdleMode.kBrake)
-                        .smartCurrentLimit(50);
-                drivingConfig.encoder
-                        .positionConversionFactor(drivingFactor) // meters
-                        .velocityConversionFactor(drivingFactor / 60.0); // meters per second
-                drivingConfig.closedLoop
-                        .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                        // These are example gains you may need to them for your own robot!
-                        .pid(0.04, 0, 0)
-                        .outputRange(-1, 1)
-                        .feedForward.kV(drivingVelocityFeedForward);
+                        drivingConfig
+                                .idleMode(IdleMode.kBrake)
+                                .smartCurrentLimit(50);
+                        drivingConfig.encoder
+                                .positionConversionFactor(drivingFactor) // meters
+                                .velocityConversionFactor(drivingFactor / 60.0); // meters per second
+                        drivingConfig.closedLoop
+                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                                // These are example gains you may need to them for your own robot!
+                                .pid(0.04, 0, 0)
+                                .outputRange(-1, 1)
+                                .feedForward.kV(drivingVelocityFeedForward);
 
-                turningConfig
-                        .idleMode(IdleMode.kBrake)
-                        .smartCurrentLimit(20);
+                        turningConfig
+                                .idleMode(IdleMode.kBrake)
+                                .smartCurrentLimit(20);
 
-                turningConfig.absoluteEncoder
-                        // Invert the turning encoder, since the output shaft rotates in the opposite
-                        // direction of the steering motor in the MAXSwerve Module.
-                        .inverted(true)
-                        .positionConversionFactor(turningFactor) // radians
-                        .velocityConversionFactor(turningFactor / 60.0) // radians per second
-                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
+                        turningConfig.absoluteEncoder
+                                // Invert the turning encoder, since the output shaft rotates in the opposite
+                                // direction of the steering motor in the MAXSwerve Module.
+                                .inverted(true)
+                                .positionConversionFactor(turningFactor) // radians
+                                .velocityConversionFactor(turningFactor / 60.0) // radians per second
+                                // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                                .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
 
                 turningConfig.closedLoop
                         .feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
@@ -57,6 +82,33 @@ public final class Configs {
                         // longer route.
                         .positionWrappingEnabled(true)
                         .positionWrappingInputRange(0, turningFactor);
+                }
+        }
+    
+        public static final class Hopper {
+                public static final SparkMaxConfig hopperConfig = new SparkMaxConfig();
+                
+                static {     
+
+                        hopperConfig.closedLoop
+                        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
+                        .pid(0.01, 0, 0);
+                        hopperConfig.inverted(false);
+
+                        hopperConfig.alternateEncoder
+                        .countsPerRevolution(8192)
+                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+
+                }
+        }
+
+        public static final class Climber {
+                public static final SparkMaxConfig climberConfig = new SparkMaxConfig();
+
+                static {
+                        climberConfig.closedLoop
+                        .pid(0, 0, 0);
                 }
         }
 
