@@ -22,7 +22,7 @@ public class Intake extends SubsystemBase{
     private SparkClosedLoopController rotationController; 
 
     private SparkMax intakeMotor;
-
+    public IntakeAngle intakeTarget;
     private static Intake instance;
 
     public static Intake getInstance() {
@@ -67,13 +67,12 @@ public class Intake extends SubsystemBase{
         rotationController.setSetpoint(getRotationMotorAbsoluteEncoderValue(), ControlType.kPosition);
     }
 
-    private IntakeAngle target = IntakeAngle.UP;
     public void setIntakeTarget(IntakeAngle var){
         //sets the manipulator's target angle using an encoder and a setpoint
-        target  = var;
+        intakeTarget  = var;
     }
 
-    public IntakeAngle intakeTarget;
+  
     public IntakeAngle getIntakeTarget(){
         return intakeTarget;
     }
