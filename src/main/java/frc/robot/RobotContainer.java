@@ -21,11 +21,13 @@ import edu.wpi.first.wpilibj.PS4Controller.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -47,6 +49,7 @@ import com.pathplanner.lib.auto.NamedCommands;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
+  private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
   // The driver's controller
@@ -99,6 +102,12 @@ SmartDashboard.putData("Field", m_field);
     );
       new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
         (new ToggleHopperTargetCommand())
+    );
+      new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kA.value).whileTrue(
+        (new ManualHopperTargetCommand(m_hopperSubsystem, 0.2))
+    );
+          new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kB.value).whileTrue(
+        (new ManualHopperTargetCommand(m_hopperSubsystem, -0.2))
     );
   }
 

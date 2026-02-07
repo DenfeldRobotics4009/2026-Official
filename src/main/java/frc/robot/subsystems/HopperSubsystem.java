@@ -20,8 +20,10 @@ public class HopperSubsystem extends SubsystemBase {
     private SparkClosedLoopController hopperClosedLoopController;
 
     private double offset = 0;
+    private double speed = 0.0;
+    public HopperSetpoint hopperTarget;
 
-    SlewRateLimiter hopperRampRate = new SlewRateLimiter(2);
+  //  SlewRateLimiter hopperRampRate = new SlewRateLimiter(2);
 
     public static HopperSubsystem getInstance() {
         if(instance == null){
@@ -41,6 +43,15 @@ public class HopperSubsystem extends SubsystemBase {
         return hopperMotor.getAlternateEncoder().getPosition();
     }
 
+        public double getSpeed(){
+        return speed;
+    }
+
+
+    public void setHopperManualSpeed(double newSpeed){
+        hopperMotor.set(newSpeed);
+    }
+
     public enum HopperSetpoint {
         IN(Constants.HopperConstants.enumIntakeIN),
         OUT(Constants.HopperConstants.enumIntakeOUT);
@@ -53,7 +64,7 @@ public class HopperSubsystem extends SubsystemBase {
         }
     }
 
-    public static HopperSetpoint hopperTarget;
+
     public void setHopperTarget(HopperSetpoint var){
     // Sets our hopper target by adding offset to the current encoder value.
     hopperClosedLoopController.setSetpoint(offset+var.hopperEncoderValue, ControlType.kPosition);

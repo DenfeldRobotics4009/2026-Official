@@ -65,7 +65,6 @@ public final class Configs {
                 public static final SparkMaxConfig hopperConfig = new SparkMaxConfig();
                 
                 static {     
-                double turningFactor = 2 * Math.PI;
 
                         hopperConfig.closedLoop
                         .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
@@ -73,12 +72,7 @@ public final class Configs {
                         hopperConfig.inverted(false);
 
                         hopperConfig.alternateEncoder
-                        //setup counts per revolution with value
-                    //    .countsPerRevolution()
-                        // Invert the turning encoder, since the output shaft rotates in the opposite
-                        // direction of the steering motor in the MAXSwerve Module.
-                        .positionConversionFactor(turningFactor) // radians
-                        .velocityConversionFactor(turningFactor / 60.0) // radians per second
+                        .countsPerRevolution(8192)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
                         .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
 
