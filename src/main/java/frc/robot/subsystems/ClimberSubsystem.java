@@ -20,7 +20,7 @@ public class ClimberSubsystem extends SubsystemBase {
     private SparkClosedLoopController climberClosedLoopController;
 
     private double offset = 0;
-
+    public ClimberSetpoint climberTarget;
     SlewRateLimiter climberRampRate = new SlewRateLimiter(2);
 
     public static ClimberSubsystem getInstance() {
@@ -53,7 +53,7 @@ public class ClimberSubsystem extends SubsystemBase {
         }
     }
 
-    public static ClimberSetpoint climberTarget;
+
     public void setClimberTarget(ClimberSetpoint var){
     // Sets our climber target by adding offset to the current encoder value.
     climberClosedLoopController.setSetpoint(offset+var.climberEncoderValue, ControlType.kPosition);

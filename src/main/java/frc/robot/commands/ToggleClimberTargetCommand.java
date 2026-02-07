@@ -5,8 +5,6 @@ import frc.robot.subsystems.ClimberSubsystem;
 import frc.robot.subsystems.ClimberSubsystem.ClimberSetpoint;
 
 public class ToggleClimberTargetCommand extends Command{
-    private boolean climberDown = true;
-    private boolean isDone = false;
 
     public ToggleClimberTargetCommand(){
     }
@@ -14,20 +12,19 @@ public class ToggleClimberTargetCommand extends Command{
     @Override
     public void execute () {
         // If the intake is currently down, set intake target to up.
-        if (climberDown) {
-            climberDown = false;
+        if (ClimberSubsystem.getInstance().climberTarget == ClimberSetpoint.DOWN) {
             ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.UP);
         // If the intake is currently up, set intake target to down.
         } else {
-            climberDown = true;
+
             ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.DOWN);
         }
-        isDone = true;
+
     }
 
     @Override
     public boolean isFinished() {
-        return isDone;
+     return true;   
     }
     
 }

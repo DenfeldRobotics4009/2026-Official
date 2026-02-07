@@ -112,14 +112,14 @@ SmartDashboard.putData("Field", m_field);
   private void configureButtonBindings() {
 
     // Set turret to target blue hub pose using odometry
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
-        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    );
-    // Set turret to apriltag pose using turret camera
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
-      new SetTurretAngleTurretRelative(m_turretSubsystem)
-    );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
+    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
+    //     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    // );
+    // // Set turret to apriltag pose using turret camera
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
+    //   new SetTurretAngleTurretRelative(m_turretSubsystem)
+    // );
 
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
     // .whileTrue(
@@ -127,21 +127,21 @@ SmartDashboard.putData("Field", m_field);
     // );
 
     // manually adjust turret using bumpers
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
-        new ManualTurretCommand(m_turretSubsystem, 0.07)
-    );
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
-      new ManualTurretCommand(m_turretSubsystem, -0.07)
-    );
-      new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
-        (new ToggleHopperTargetCommand())
-    );
-      new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kA.value).whileTrue(
-        (new ManualHopperTargetCommand(m_hopperSubsystem, 0.2))
-    );
-          new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kB.value).whileTrue(
-        (new ManualHopperTargetCommand(m_hopperSubsystem, -0.2))
-    );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
+    //     new ManualTurretCommand(m_turretSubsystem, 0.07)
+    // );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
+    //   new ManualTurretCommand(m_turretSubsystem, -0.07)
+    // );
+    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
+    //     (new ToggleHopperTargetCommand())
+    // );
+    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kA.value).whileTrue(
+    //     (new ManualHopperTargetCommand(m_hopperSubsystem, 0.2))
+    // );
+    //       new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kB.value).whileTrue(
+    //     (new ManualHopperTargetCommand(m_hopperSubsystem, -0.2))
+    // );
     
   }
 
