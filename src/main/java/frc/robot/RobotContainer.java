@@ -20,16 +20,19 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
+import frc.robot.Configs.Intake;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.HopperSubsystem;
+import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
@@ -40,10 +43,11 @@ import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
-
+import frc.robot.commands.ShootCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.util.List;
@@ -71,6 +75,8 @@ public class RobotContainer {
 
   AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
 
+  IntakeSubsystem m_intakeSubsystem = IntakeSubsystem.getInstance();
+
   private final Field2d m_field = new Field2d();
   
   private final SendableChooser<Command> autoChooser;
@@ -80,9 +86,18 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-
     NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
     NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0));
+    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand());
+    NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
+    NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
+    NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
+    NamedCommands.registerCommand("ToggleIntakePositionCommand",new SetIntakePosition());
+    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
+    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
+    NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
+    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, 0));
 
 
     // Configure the button bindings

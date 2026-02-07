@@ -1,8 +1,8 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.Intake;
-import frc.robot.subsystems.Intake.IntakeAngle;
+import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.IntakeSubsystem.IntakeAngle;
 
 public class SetIntakePosition extends Command{
 
@@ -13,13 +13,13 @@ public class SetIntakePosition extends Command{
     @Override
     public void execute () {
         // If the intake is currently up, set intake target to down.
-        if (Intake.getInstance().getIntakeTarget() == IntakeAngle.UP) {
+        if (IntakeSubsystem.getInstance().getIntakeTarget() == IntakeAngle.UP) {
    
-            Intake.getInstance().setIntakeTarget(IntakeAngle.DOWN);
+            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.DOWN);
         // If the intake is currently down, set intake target to up.
         } else {
         
-            Intake.getInstance().setIntakeTarget(IntakeAngle.UP);
+            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.UP);
         }
 
     }

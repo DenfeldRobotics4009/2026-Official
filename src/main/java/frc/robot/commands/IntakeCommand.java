@@ -1,7 +1,7 @@
 
 package frc.robot.commands;
 
-import frc.robot.subsystems.Intake;
+import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.Constants;
 import edu.wpi.first.wpilibj2.command.Command;
 
@@ -24,13 +24,13 @@ public class IntakeCommand extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    Intake.getInstance().setIntakeSpeed(Constants.IntakeConstants.intakeSpeed);
+    IntakeSubsystem.getInstance().setIntakeSpeed(Constants.IntakeConstants.intakeSpeed);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    Intake.getInstance().setIntakeSpeed(0);
+    IntakeSubsystem.getInstance().setIntakeSpeed(0);
   }
 
   // Returns true when the command should end.

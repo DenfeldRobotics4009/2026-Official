@@ -17,17 +17,17 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 
-public class Intake extends SubsystemBase{
+public class IntakeSubsystem extends SubsystemBase{
     private SparkMax rotationMotor;
     private SparkClosedLoopController rotationController; 
 
     private SparkMax intakeMotor;
     public IntakeAngle intakeTarget;
-    private static Intake instance;
+    private static IntakeSubsystem instance;
 
-    public static Intake getInstance() {
+    public static IntakeSubsystem getInstance() {
         if (instance == null) {
-          instance = new Intake();
+          instance = new IntakeSubsystem();
         }
         return instance;
     }
@@ -35,7 +35,7 @@ public class Intake extends SubsystemBase{
     /**
      * Creates an Intake subsystem.
      */
-    public Intake(){
+    public IntakeSubsystem(){
         this.rotationMotor = new SparkMax(
             Constants.IntakeConstants.IntakeRotationMotorID, 
             MotorType.kBrushless
