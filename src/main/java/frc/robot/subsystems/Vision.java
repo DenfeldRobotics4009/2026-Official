@@ -32,6 +32,7 @@ import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
@@ -221,7 +222,8 @@ public class Vision extends SubsystemBase {
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
                         var estStdDevs = getEstimationStdDevs();
-                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
+                        Pose2d poseWithGyroRotation = new Pose2d(est.estimatedPose.getTranslation().toTranslation2d(), Rotation2d.fromDegrees(DriveTrain.getInstance().getHeading()));
+                        DriveTrain.getInstance().addVisionMeasurement(poseWithGyroRotation, est.timestampSeconds, estStdDevs);
                     });
         }
 

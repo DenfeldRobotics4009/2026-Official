@@ -19,6 +19,7 @@ import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveDriveOdometry;
@@ -29,6 +30,7 @@ import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.util.sendable.Sendable;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.simulation.ADXRS450_GyroSim;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
@@ -40,19 +42,17 @@ import org.littletonrobotics.junction.AutoLogOutput;
 
 public class DriveTrain extends SubsystemBase {
 
-    private static DriveTrain instance;
-  
-  /**
-   * Returns the Scheduler instance.
-   *
-   * @return the instance
-   */
-  public static DriveTrain getInstance() {
-    if (instance == null) {
-      instance = new DriveTrain();
-    }
-    return instance;
+  public Field2d m_field = new Field2d(); 
+  public Field2d newField = new Field2d(); 
+  private static DriveTrain instance;
+
+    public static  DriveTrain getInstance() {
+        if (instance == null) {
+          instance = new DriveTrain();
+        }
+        return instance;
   }
+
 
   // Create MAXSwerveModules
   private final MAXSwerveModule m_frontLeft = new MAXSwerveModule(
@@ -160,6 +160,10 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
+    SmartDashboard.putData("0,0", newField);
+    SmartDashboard.putData("Field", m_field);
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), getPose().getRotation());
+    newField.setRobotPose(new Pose2d(new Translation2d(4.6,4.0), new Rotation2d()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getGyroYaw(), getModulePositions());
