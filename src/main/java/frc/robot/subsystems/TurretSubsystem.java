@@ -129,7 +129,7 @@ public class TurretSubsystem extends SubsystemBase{
         double validDegrees = validateDegrees(setSetpoint);
         turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
         SmartDashboard.putNumber("Turret Encoder value", validDegrees);
-        System.out.println("Setpoint: " + validDegrees);
+       // System.out.println("Setpoint: " + validDegrees);
     }
 
     public void setTurretTurretRelativeSetpoint(double setpoint) {
@@ -178,7 +178,7 @@ public class TurretSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Target RPM", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
-        System.out.println("Current Position: " + getTurretEncoderValue());
+       // System.out.println("Current Position: " + getTurretEncoderValue());
     }
 
 
