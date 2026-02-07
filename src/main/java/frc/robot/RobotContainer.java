@@ -17,13 +17,16 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj.PS4Controller.Button;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -31,7 +34,16 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.FeedShooterCommand;
+import frc.robot.commands.ManualTurretCommand;
+import frc.robot.commands.SetTurretAngleOdometryRelative;
+import frc.robot.commands.SetTurretAngleTurretRelative;
+
+import frc.robot.subsystems.AgitatorSubsystem;
+
 import java.util.List;
+import java.util.Optional;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 
@@ -48,6 +60,11 @@ public class RobotContainer {
   private final Vision m_vision = new Vision(null);
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+
+  TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+
+  AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+
   private final Field2d m_field = new Field2d();
   
   private final SendableChooser<Command> autoChooser;
@@ -68,8 +85,8 @@ SmartDashboard.putData("Field", m_field);
         // Turning is controlled by the X axis of the right stick.
         new RunCommand(
             () -> m_robotDrive.drive(
-                -MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftY()/2, OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftX()/2, OIConstants.kDriveDeadband),
                 -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
                 true),
             m_robotDrive));
@@ -84,13 +101,30 @@ SmartDashboard.putData("Field", m_field);
   }
 
   private void configureButtonBindings() {
-        // Set precision mode - drive right bumper and left bumper
-        new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kLeftBumper.value).whileTrue(
-        (new PrecisionModeCommand())
+
+    // Set turret to target blue hub pose using odometry
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
+        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
     );
-    new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kRightBumper.value).whileTrue(
-        (new PrecisionModeCommand())
+    // Set turret to apriltag pose using turret camera
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
+      new SetTurretAngleTurretRelative(m_turretSubsystem)
     );
+
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
+    // .whileTrue(
+    //   new SetTurretAngle(m_turretSubsystem, 0)
+    // );
+
+    // manually adjust turret using bumpers
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
+        new ManualTurretCommand(m_turretSubsystem, 0.07)
+    );
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, -0.07)
+    );
+    
   }
 
   /**
@@ -100,5 +134,13 @@ SmartDashboard.putData("Field", m_field);
    */
   public Command getAutonomousCommand() {
     return autoChooser.getSelected();
+  }
+
+  public static Alliance currentAlliance = Alliance.Red;
+
+  public Alliance getCurrentAlliance() {
+    Optional<Alliance> alliance = DriverStation.getAlliance();
+    currentAlliance = alliance.get();
+    return alliance.get();
   }
 }
