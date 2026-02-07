@@ -111,4 +111,14 @@ public final class Configs {
                         .pid(0, 0, 0);
                 }
         }
+
+        public static final class Intake {
+                public static final SparkMaxConfig intakeConfig = new SparkMaxConfig();
+
+                static {
+                        intakeConfig.closedLoop
+                        .pid(0, 0, 0)
+                        .feedForward.kG(0.05);
+                }
+        }
 }

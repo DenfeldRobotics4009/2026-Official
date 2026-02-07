@@ -109,7 +109,15 @@ public final class Constants {
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
   }
-
+  public static final class IntakeConstants{
+    public static final int IntakeRotationMotorID = 0;
+    public static final int IntakeMotorID = 17;
+    public static final double enumIntakeUP = .25; 
+    public static final double enumIntakeDOWN = .25; 
+    
+    public static final double intakeSpeed = .3;
+    public static final double outakeSpeed = -.2;
+  }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     public static final double kDriveDeadband = 0.1;
