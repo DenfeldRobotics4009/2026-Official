@@ -135,6 +135,24 @@ public final class Constants {
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 5676;
   }
+  public static final class HopperConstants {
+    public static final int HopperMotorID = 19;
+    // switch IN value to 23 and OUT value to 0 on for the encoder value
+    public static final double enumIntakeIN = 0;
+    public static final double enumIntakeOUT = -24; // TODO: tune
+
+    public static final double maxExtension = 0;
+    public static final double maxSpeed = 0;
+  }
+  public static final class ClimberConstants {
+    public static final int ClimberMotorID = 10;
+    
+    public static final double enumClimberDOWN = 0;
+    public static final double enumClimberUP = 0; // TODO: tune
+
+    public static final double maxExtension = 0;
+    public static final double maxSpeed = 0;
+  }
 
   public static final class TurretConstants {
       public static final int turretFlywheelID  = 11;

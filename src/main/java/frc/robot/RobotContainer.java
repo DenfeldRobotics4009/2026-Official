@@ -23,9 +23,13 @@ import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.ToggleClimberTargetCommand;
+import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
@@ -46,6 +50,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -56,6 +61,7 @@ import com.pathplanner.lib.auto.AutoBuilder;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
+  private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
   // The driver's controller
@@ -74,6 +80,9 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
+
+    NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
+    NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
 
 
     // Configure the button bindings
@@ -103,14 +112,14 @@ SmartDashboard.putData("Field", m_field);
   private void configureButtonBindings() {
 
     // Set turret to target blue hub pose using odometry
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
-        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    );
-    // Set turret to apriltag pose using turret camera
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
-      new SetTurretAngleTurretRelative(m_turretSubsystem)
-    );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
+    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
+    //     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    // );
+    // // Set turret to apriltag pose using turret camera
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
+    //   new SetTurretAngleTurretRelative(m_turretSubsystem)
+    // );
 
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
     // .whileTrue(
@@ -118,12 +127,21 @@ SmartDashboard.putData("Field", m_field);
     // );
 
     // manually adjust turret using bumpers
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
-        new ManualTurretCommand(m_turretSubsystem, 0.07)
-    );
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
-      new ManualTurretCommand(m_turretSubsystem, -0.07)
-    );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
+    //     new ManualTurretCommand(m_turretSubsystem, 0.07)
+    // );
+    // new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
+    //   new ManualTurretCommand(m_turretSubsystem, -0.07)
+    // );
+    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
+    //     (new ToggleHopperTargetCommand())
+    // );
+    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kA.value).whileTrue(
+    //     (new ManualHopperTargetCommand(m_hopperSubsystem, 0.2))
+    // );
+    //       new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kB.value).whileTrue(
+    //     (new ManualHopperTargetCommand(m_hopperSubsystem, -0.2))
+    // );
     
   }
 

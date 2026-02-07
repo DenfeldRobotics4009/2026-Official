@@ -10,8 +10,11 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.Vision;
+import frc.robot.subsystems.HopperSubsystem.HopperSetpoint;
 
 import org.littletonrobotics.junction.AutoLog;
 import org.littletonrobotics.junction.LogFileUtil;
@@ -42,6 +45,7 @@ public class Robot extends TimedRobot {
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
     SmartDashboard.putData("Field", m_field);
+    HopperSubsystem.getInstance().setHopperTarget(HopperSetpoint.IN);
   }
 
   /**
@@ -59,7 +63,7 @@ public class Robot extends TimedRobot {
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
     m_field.setRobotPose(DriveTrain.getInstance().getPose());
-
+    //System.out.println(HopperSubsystem.getInstance().getHopperEncoderValue());
   }
 
   /** This function is called once each time the robot enters Disabled mode. */
