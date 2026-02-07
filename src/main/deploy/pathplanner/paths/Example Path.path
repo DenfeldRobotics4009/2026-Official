@@ -3,29 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.863409415121255,
-        "y": 7.10793152639087
+        "x": 0.5329111111111113,
+        "y": 0.5952111111111094
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.863409415121255,
-        "y": 6.639273362608239
+        "x": 1.361188888888889,
+        "y": 1.111666666666664
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 5.863409415121255,
-        "y": 6.0
+        "x": 2.530522222222223,
+        "y": 3.966788888888888
       },
       "prevControl": {
-        "x": 5.863409415121255,
-        "y": 6.3971492277488755
+        "x": 3.174055555554056,
+        "y": 4.531966666666667
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "auto empty into hub"
     }
   ],
   "rotationTargets": [],
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 0.5,
-    "maxAcceleration": 1.0,
+    "maxVelocity": 5.0,
+    "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -90.0
+    "rotation": 0.8184554616886156
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Nasir Bolden paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -90.0
+    "rotation": 180.0
   },
   "useDefaultConstraints": false
 }

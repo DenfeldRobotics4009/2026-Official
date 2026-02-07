@@ -124,7 +124,7 @@ public class DriveTrain extends SubsystemBase {
             this::getRobotRelativeSpeeds, // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
             (speeds, feedforwards) -> driveRobotRelative(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
             new PPHolonomicDriveController( // PPHolonomicController is the built in path following controller for holonomic drive trains
-                    new PIDConstants(2, 0.0, 0.1), // Translation PID constants
+                    new PIDConstants(2.56, 0.0, 0.30), // Translation PID constants
                     new PIDConstants(.01, 0.0, 0) // Rotation PID constants
             ),
             config, // The robot configuration
@@ -304,13 +304,13 @@ public void driveRobotRelative(ChassisSpeeds speed) {
 
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double)}. */
     public void addVisionMeasurement(Pose2d visionMeasurement, double timestampSeconds) {
-    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
+    // poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
     }
 
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double, Matrix)}. */
     public void addVisionMeasurement(
     Pose2d visionMeasurement, double timestampSeconds, Matrix<N3, N1> stdDevs) {
-    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds, stdDevs);
+    // poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds, stdDevs);
     }
     
   /** Zeroes the heading of the robot. */
