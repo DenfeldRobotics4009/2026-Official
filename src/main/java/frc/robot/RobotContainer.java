@@ -132,6 +132,16 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
+    // Shoot Far (10 ft): driver right bumper
+    new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, 0.01)
+    );
+
+    // Shoot Near (8 ft): driver right bumper
+    new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, 0.01)
+    );
+
     // Auto Align
     // Left: driver x button
       try {

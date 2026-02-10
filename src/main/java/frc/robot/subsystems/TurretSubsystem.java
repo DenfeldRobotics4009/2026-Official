@@ -163,8 +163,8 @@ public class TurretSubsystem extends SubsystemBase{
 
     @Override
         public void periodic() {
-        double currentOutput = flywheelMotor.getAppliedOutput();
-        SmartDashboard.putNumber("Output", currentOutput);
+        double currentFlywheelOutput = flywheelMotor.getAppliedOutput();
+        SmartDashboard.putNumber("Current Flywheel Output", currentFlywheelOutput);
                 hypotenuseDistance = SmartDashboard.getNumber("hypotenuseDistance", hypotenuseDistance);
         SmartDashboard.putNumber("YAngle", getYAngle());
         SmartDashboard.putNumber("eVel", exitVelocity);
@@ -175,7 +175,7 @@ public class TurretSubsystem extends SubsystemBase{
 
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
-        SmartDashboard.putNumber("Target RPM", 5088);
+        SmartDashboard.putNumber("Target Flywheel Output", 5088);
         flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
        // System.out.println("Current Position: " + getTurretEncoderValue());

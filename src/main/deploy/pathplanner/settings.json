@@ -3,17 +3,20 @@
   "robotLength": 0.787,
   "holonomicMode": true,
   "pathFolders": [
+    "Auto Align Paths",
     "Depot Paths",
     "Nasir Bolden paths",
-    "Auto Align Paths",
+    "Left Trench Paths",
     "Outpost Paths",
+    "Right Trench Paths",
     "Robot Tuning"
   ],
   "autoFolders": [
     "Depot Autos",
     "Nasir Bolden autos",
-    "Robot Tuning Autos",
-    "Outpost Autos"
+    "Trench Autos",
+    "Outpost Autos",
+    "Test Autos"
   ],
   "defaultMaxVel": 3.0,
   "defaultMaxAccel": 3.0,
