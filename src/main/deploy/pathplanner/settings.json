@@ -5,7 +5,7 @@
   "pathFolders": [
     "Depot Paths",
     "Nasir Bolden paths",
-    "New Folder",
+    "Auto Align Paths",
     "Outpost Paths",
     "Robot Tuning"
   ],
@@ -25,7 +25,7 @@
   "robotTrackwidth": 0.546,
   "driveWheelRadius": 0.048,
   "driveGearing": 4.71,
-  "maxDriveSpeed": 4.8,
+  "maxDriveSpeed": 3.9,
   "driveMotorType": "vortex",
   "driveCurrentLimit": 100.0,
   "wheelCOF": 1.2,

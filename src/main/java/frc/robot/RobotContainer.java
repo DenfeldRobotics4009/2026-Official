@@ -50,11 +50,17 @@ import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
+import org.json.simple.parser.ParseException;
+
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.commands.PathfindThenFollowPath;
+import com.pathplanner.lib.path.PathPlannerPath;
+import com.pathplanner.lib.util.FileVersionException;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -125,6 +131,46 @@ SmartDashboard.putData("Field", m_field);
   }
 
   private void configureButtonBindings() {
+
+    // Auto Align
+    // Left: driver x button
+      try {
+        new JoystickButton(m_driverController, Button.kX.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+    // Center: driver y button
+      try {
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+    // Right: driver b button
+      try {
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+      // Cancel auto align - driver A (scuffed ahh solution)
+      new JoystickButton(m_driverController, Button.kA.value).whileTrue(
+        new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel()));
+
+
 
     // Set turret to target blue hub pose using odometry
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(

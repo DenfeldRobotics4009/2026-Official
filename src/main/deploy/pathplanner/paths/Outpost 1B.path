@@ -4,28 +4,28 @@
     {
       "anchor": {
         "x": 3.6316444444444445,
-        "y": 2.1932999999999994
+        "y": 0.7121444444444445
       },
       "prevControl": null,
       "nextControl": {
         "x": 4.6316444444444445,
-        "y": 2.1932999999999994
+        "y": 0.7121444444444445
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 0.47444444444444445,
-        "y": 0.6439333333333332
+        "x": 0.5231666666666668,
+        "y": 0.7121444444444445
       },
       "prevControl": {
-        "x": -0.5255555555555556,
-        "y": 0.6439333333333332
+        "x": -0.4768333333333332,
+        "y": 0.7121444444444446
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Outpost 1B End"
     }
   ],
   "rotationTargets": [],
@@ -33,7 +33,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
+    "maxVelocity": 1.0,
     "maxAcceleration": 3.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -48,7 +48,7 @@
   "folder": "Outpost Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 179.7148681260615
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }
