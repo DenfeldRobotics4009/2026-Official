@@ -174,9 +174,10 @@ public class TurretSubsystem extends SubsystemBase{
         getHubLocation();
 
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
-        SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
+        SmartDashboard.putNumber("Flywheel Speed", speed);
         SmartDashboard.putNumber("Target Flywheel Output", 5088);
-        flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
+        // flywheelClosedLoopController.setSetpoint(speed, ControlType.kVoltage);
+        flywheelMotor.set(speed);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
        // System.out.println("Current Position: " + getTurretEncoderValue());
     }

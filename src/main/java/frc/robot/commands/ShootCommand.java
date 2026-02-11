@@ -10,16 +10,17 @@ public class ShootCommand extends Command {
     private double speed;
     public ShootCommand(TurretSubsystem turretSubsystem, double speed) {
         this.m_turretSubsystem = turretSubsystem;
-    //    this.speed = speed;
+        this.speed = speed;
         addRequirements(m_turretSubsystem);
     }
     @Override
     public void end(boolean interrupted) {
-        m_turretSubsystem.setFlywheelSpeed(0);
+
     }
     @Override
     public void execute() {
         m_turretSubsystem.setFlywheelSpeed(speed);
+        System.out.println("Command Runs ------------------------------------------------------");
     }
 
     @Override
@@ -31,5 +32,6 @@ public class ShootCommand extends Command {
     public boolean isFinished() {
         return false;
     }
+
 
 }

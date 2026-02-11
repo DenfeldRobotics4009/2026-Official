@@ -76,6 +76,7 @@ public class RobotContainer {
   private final Vision m_vision = new Vision(null);
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+  XboxController m_operateController = new XboxController(1);
 
   TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
 
@@ -133,8 +134,10 @@ SmartDashboard.putData("Field", m_field);
   private void configureButtonBindings() {
 
     // Shoot Far (10 ft): driver right bumper
-    new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
-      new ShootCommand(m_turretSubsystem, 0.01)
+    new JoystickButton(m_operateController, Button.kRightBumper.value).onTrue(
+      new ShootCommand(m_turretSubsystem, -0.60)
+    ).onFalse(
+      new ShootCommand(m_turretSubsystem, 0)
     );
 
     // Shoot Near (8 ft): driver right bumper

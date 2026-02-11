@@ -16,7 +16,9 @@ public final class Configs {
                 static {
                         // Flywheel configs
                         shooterFlywheelConfig.closedLoop
-                                .pid(1.07, 0, 0.02);
+                                .pid(1.07, 0, 0.02)
+                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder);
+                        
 
                         // Turret configs
                         turretRotationConfig.closedLoop
