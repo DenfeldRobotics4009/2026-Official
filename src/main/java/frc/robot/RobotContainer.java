@@ -25,11 +25,13 @@ import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.HopperSubsystem;
+import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
@@ -40,10 +42,11 @@ import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
-
+import frc.robot.commands.ShootCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.util.List;
@@ -61,15 +64,15 @@ import com.pathplanner.lib.auto.NamedCommands;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
-  private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
+  private final Intake m_intake = Intake.getInstance();
+  // private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
+  private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+  private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
-
-  TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
-
-  AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
 
   private final Field2d m_field = new Field2d();
   
@@ -110,6 +113,11 @@ SmartDashboard.putData("Field", m_field);
   }
 
   private void configureButtonBindings() {
+
+    // Toggle Intake: operator A
+    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
+      new FeedShooterCommand(m_agitatorSubsystem, 0.4, 0.4)
+    );
 
     // Set turret to target blue hub pose using odometry
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(

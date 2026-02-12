@@ -117,8 +117,13 @@ public final class Configs {
 
                 static {
                         intakeConfig.closedLoop
-                        .pid(0, 0, 0)
-                        .feedForward.kG(0.05);
+                        .pid(0.05, 0, 0);
+                        intakeConfig.inverted(false);
+
+                        intakeConfig.alternateEncoder
+                        .countsPerRevolution(8192)
+                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
                 }
         }
 }
