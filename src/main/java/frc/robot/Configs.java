@@ -45,9 +45,9 @@ public final class Configs {
                 static {
                         //TODO: slime out owen
                         feederConfig.closedLoop
-                                .pid(0, 0, 0);
+                                .pid(0.1, 0, 0);
                         kickerConfig.closedLoop
-                                .pid(0, 0, 0);
+                                .pid(0.1, 0, 0);
                 }
         }
         public static final class MAXSwerveModule {
