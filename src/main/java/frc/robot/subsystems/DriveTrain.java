@@ -336,7 +336,7 @@ public void driveRobotRelative(ChassisSpeeds speed) {
     return -m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 
-    public boolean setPrecisionMode(boolean precisionMode) {
+  public boolean setPrecisionMode(boolean precisionMode) {
     this.precisionMode = precisionMode;
     return precisionMode;
   }

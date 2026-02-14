@@ -26,7 +26,7 @@ import frc.robot.Constants.TurretConstants;
 
 public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
-    private final SparkClosedLoopController flywheelClosedLoopController;
+    public final SparkClosedLoopController flywheelClosedLoopController;
 
     private SparkMax turretMotor;
     public final SparkClosedLoopController turretMotorClosedLoopController;
@@ -59,12 +59,13 @@ public class TurretSubsystem extends SubsystemBase{
             Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
         turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
-
+        
     }
 
 
@@ -174,9 +175,12 @@ public class TurretSubsystem extends SubsystemBase{
         getHubLocation();
 
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
+        double flywheelSetpoint = flywheelClosedLoopController.getSetpoint();
+        SmartDashboard.putNumber("Flywheel Setpoint", flywheelSetpoint);
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
-        SmartDashboard.putNumber("Target RPM", 5088);
-        flywheelClosedLoopController.setSetpoint(speed, ControlType.kVelocity);
+
+
+        SmartDashboard.putNumber("Target Flywheel Speed", Constants.TurretConstants.flywheelTargetSpeed);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
        // System.out.println("Current Position: " + getTurretEncoderValue());
     }

@@ -10,6 +10,7 @@ import frc.robot.Constants;
 public class AgitatorSubsystem extends SubsystemBase{
     SparkFlex feederMotor;
     SparkMax agitatorMotor;
+    SparkMax kickerMotor;
     
     private static AgitatorSubsystem instance;
 
@@ -23,6 +24,7 @@ public class AgitatorSubsystem extends SubsystemBase{
     public AgitatorSubsystem() {
         this.feederMotor = new SparkFlex(Constants.AgitatorConstants.feederID, MotorType.kBrushless);
         this.agitatorMotor = new SparkMax(Constants.AgitatorConstants.agitatorID, MotorType.kBrushless);
+        this.kickerMotor = new SparkMax(Constants.AgitatorConstants.kickerID, MotorType.kBrushless);
     }
 
     public void setFeederSpeed(double feederSpeed){
@@ -31,5 +33,9 @@ public class AgitatorSubsystem extends SubsystemBase{
 
     public void setAgitatorSpeed(double agitatorSpeed){
         agitatorMotor.set(agitatorSpeed);
+    }
+
+    public void setKickerSpeed(double kickerSpeed){
+        kickerMotor.set(kickerSpeed);
     }
 }

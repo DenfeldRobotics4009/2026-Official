@@ -95,7 +95,7 @@ public class Intake extends SubsystemBase{
 
     // @Override
     public void periodic() { 
-        System.out.println(getRotationMotorAlternateEncoderValue());
+        // System.out.println(getRotationMotorAlternateEncoderValue());
     }
 
 }

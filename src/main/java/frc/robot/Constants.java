@@ -88,7 +88,7 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 3;
     public static final int kRearRightTurningCanId = 4;
 
-    public static final double precisionModeSpeed = 0.5;
+    public static final double precisionModeSpeed = 0.2;
 
     public static final boolean kGyroReversed = true;
   }
@@ -110,8 +110,8 @@ public final class Constants {
         / kDrivingMotorReduction;
   }
   public static final class IntakeConstants {
-    public static final int IntakeRotationMotorID = 17;
-    public static final int IntakeMotorID = 14;
+    public static final int IntakeRotationMotorID = 10;
+    public static final int IntakeMotorID = 11;
     public static final double enumIntakeUP = 0; 
     public static final double enumIntakeDOWN = -5; 
     
@@ -153,7 +153,7 @@ public final class Constants {
     public static final double maxSpeed = 0;
   }
   public static final class ClimberConstants {
-    public static final int ClimberMotorID = 10;
+    public static final int ClimberMotorID = 13;
     
     public static final double enumClimberDOWN = 0;
     public static final double enumClimberUP = -24; // TODO: tune
@@ -163,8 +163,10 @@ public final class Constants {
   }
 
   public static final class TurretConstants {
-      public static final int turretFlywheelID  = 13;
-      public static final int turretID = 10;
+    public static final int turretFlywheelID = 24;
+    public static final double flywheelTargetSpeed = 7;
+
+    public static final int turretID = 15;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     // Min and max must be greater then 360 degrees away
@@ -175,8 +177,9 @@ public final class Constants {
   }
 
   public static final class AgitatorConstants{
-    public static final int feederID = 24;
-    public static final int agitatorID = 19;
+    public static final int feederID = 16;
+    public static final int agitatorID = 17;
+    public static final int kickerID = 18;
   }
 
 }

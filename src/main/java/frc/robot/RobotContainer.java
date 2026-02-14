@@ -64,15 +64,16 @@ import com.pathplanner.lib.auto.NamedCommands;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
-  private final Intake m_intake = Intake.getInstance();
+  // private final Intake m_intake = Intake.getInstance();
   // private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
-  private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+  // private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+  XboxController m_operatorController = m_controlsSubsystem.operateController;
 
   private final Field2d m_field = new Field2d();
   
@@ -114,9 +115,16 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
-    // Toggle Intake: operator A
-    new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value).whileTrue(
-      new FeedShooterCommand(m_agitatorSubsystem, 0.4, 0.4)
+    // Run flywheel: operator A
+    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    ).whileFalse(
+      new ShootCommand(m_turretSubsystem, 0)
+    );
+
+    // Set precision mode: operator right bumper
+    new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
+      new PrecisionModeCommand()
     );
 
     // Set turret to target blue hub pose using odometry
