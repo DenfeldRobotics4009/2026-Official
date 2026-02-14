@@ -4,6 +4,7 @@ import org.photonvision.PhotonCamera;
 import org.photonvision.targeting.PhotonPipelineResult;
 
 import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -16,6 +17,7 @@ import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.motorcontrol.Spark;
 import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -28,6 +30,8 @@ public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
     public final SparkClosedLoopController flywheelClosedLoopController;
 
+    private SparkFlex followerMotor;
+
     private SparkMax turretMotor;
     public final SparkClosedLoopController turretMotorClosedLoopController;
 
@@ -35,6 +39,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
     
+    boolean ERROR = false;
 
     public static  TurretSubsystem getInstance() {
         if (instance == null) {
@@ -60,6 +65,16 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
         
+        this.followerMotor = new SparkFlex(
+            Constants.TurretConstants.turretFollowerMotorID, MotorType.kBrushless);
+        
+        // Make sure the follower is following the turret flywheel motor ID, its inverted from the flywheel motor
+        if(!(followerMotor.isFollower() 
+        && followerMotor.configAccessor.getFollowerModeLeaderId() == Constants.TurretConstants.turretFlywheelID
+        && followerMotor.configAccessor.getFollowerModeInverted() 
+        && followerMotor.configAccessor.getInverted())){
+            ERROR = true;
+        }
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);

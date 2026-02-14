@@ -21,7 +21,6 @@ public final class Configs {
                                 .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                                 .pid(1, 0, 0); 
                         shooterFlywheelConfig.inverted(true);
-                        
 
                         // Turret configs
                         turretRotationConfig.closedLoop

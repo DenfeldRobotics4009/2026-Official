@@ -164,6 +164,7 @@ public final class Constants {
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 24;
+    public static final int turretFollowerMotorID = 25;
     public static final double flywheelTargetSpeed = 7;
 
     public static final int turretID = 15;
