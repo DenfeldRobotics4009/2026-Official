@@ -29,6 +29,7 @@ import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
+import frc.robot.commands.ZeroHeading;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.HopperSubsystem;
@@ -133,19 +134,19 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
-    // Shoot Far (10 ft): operator right bumper
-    new JoystickButton(m_operateController, Button.kRightBumper.value).onTrue(
-      new ShootCommand(m_turretSubsystem, -0.60)
-    ).onFalse(
-      new ShootCommand(m_turretSubsystem, 0)
-    );
+    // // Shoot Far (10 ft): operator right bumper
+    // new JoystickButton(m_operateController, Button.kRightBumper.value).onTrue(
+    //   new ShootCommand(m_turretSubsystem, -0.60)
+    // ).onFalse(
+    //   new ShootCommand(m_turretSubsystem, 0)
+    // );
 
-    // Shoot Near (8 ft): operator left bumper
-    new JoystickButton(m_operateController, Button.kLeftBumper.value).onTrue(
-      new ShootCommand(m_turretSubsystem, -0.40)
-    ).onFalse(
-      new ShootCommand(m_turretSubsystem, 0)
-    );
+    // // Shoot Near (8 ft): operator left bumper
+    // new JoystickButton(m_operateController, Button.kLeftBumper.value).onTrue(
+    //   new ShootCommand(m_turretSubsystem, -0.40)
+    // ).onFalse(
+    //   new ShootCommand(m_turretSubsystem, 0)
+    // );
 
     // Auto Align
     // Left: driver x button
@@ -181,9 +182,15 @@ SmartDashboard.putData("Field", m_field);
         e.printStackTrace();
       }
 
-      // Cancel auto align - driver A (scuffed ahh solution)
+      // Cancel auto align - driver A
       new JoystickButton(m_driverController, Button.kA.value).whileTrue(
-        new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel()));
+        new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
+      );
+
+      // Zero heading: Driver left bumper
+      new JoystickButton(m_driverController, Button.kLeftBumper.value).onTrue(
+        new ZeroHeading()
+      );
 
 
 

@@ -162,7 +162,7 @@ public class DriveTrain extends SubsystemBase {
         });
     SmartDashboard.putData("0,0", newField);
     SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), getPose().getRotation());
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), getGyroYaw());
     newField.setRobotPose(new Pose2d(new Translation2d(4.6,4.0), new Rotation2d()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
@@ -174,7 +174,7 @@ public class DriveTrain extends SubsystemBase {
       Pose2d pose = getPose();
       SmartDashboard.putNumber(table + "X", pose.getX());
       SmartDashboard.putNumber(table + "Y", pose.getY());
-      SmartDashboard.putNumber(table + "Heading", pose.getRotation().getDegrees());
+      SmartDashboard.putNumber(table + "Heading", getGyroYaw().getDegrees());
       // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.toChassisSpeeds(null);
       // SmartDashboard.putNumber(table + "VX", chassisSpeeds.vxMetersPerSecond);
       // SmartDashboard.putNumber(table + "VY", chassisSpeeds.vyMetersPerSecond);
@@ -304,13 +304,13 @@ public void driveRobotRelative(ChassisSpeeds speed) {
 
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double)}. */
     public void addVisionMeasurement(Pose2d visionMeasurement, double timestampSeconds) {
-    // poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
+    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds);
     }
 
     /** See {@link SwerveDrivePoseEstimator#addVisionMeasurement(Pose2d, double, Matrix)}. */
     public void addVisionMeasurement(
     Pose2d visionMeasurement, double timestampSeconds, Matrix<N3, N1> stdDevs) {
-    // poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds, stdDevs);
+    poseEstimator.addVisionMeasurement(visionMeasurement, timestampSeconds, stdDevs);
     }
     
   /** Zeroes the heading of the robot. */

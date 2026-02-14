@@ -62,7 +62,7 @@ public final class Constants {
     public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
 
     // Auto align constraints
-    public static final PathConstraints pathConstraints = new PathConstraints(3, 2, 540, 720);
+    public static final PathConstraints pathConstraints = new PathConstraints(3, 2, Math.PI, Math.PI);
 
     // Chassis configuration
     public static final double kTrackWidth = Units.inchesToMeters(24.75);
