@@ -25,6 +25,7 @@ import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.ResetHeading;
 import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
@@ -99,8 +100,8 @@ SmartDashboard.putData("Field", m_field);
         // Turning is controlled by the X axis of the right stick.
         new RunCommand(
             () -> m_robotDrive.drive(
-                -MathUtil.applyDeadband(m_driverController.getLeftY()/2, OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX()/2, OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
                 -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
                 true),
             m_robotDrive));
@@ -169,7 +170,7 @@ SmartDashboard.putData("Field", m_field);
 
     // Zero heading: driver start
     new JoystickButton(m_driverController, Button.kStart.value).onTrue(
-      new PrecisionModeCommand()
+      new ResetHeading()
     );
 
     // Set turret to target blue hub pose using odometry

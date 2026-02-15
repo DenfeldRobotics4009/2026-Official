@@ -88,7 +88,7 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 3;
     public static final int kRearRightTurningCanId = 4;
 
-    public static final double precisionModeSpeed = 0.2;
+    public static final double precisionModeSpeed = 0.1;
 
     public static final boolean kGyroReversed = true;
   }
@@ -120,7 +120,7 @@ public final class Constants {
   }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
-    public static final double kDriveDeadband = 0.1;
+    public static final double kDriveDeadband = 0.15;
   }
 
   public static final class AutoConstants {
