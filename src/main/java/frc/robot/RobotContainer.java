@@ -169,7 +169,7 @@ SmartDashboard.putData("Field", m_field);
     // );
 
     // Zero heading: driver start
-    new JoystickButton(m_driverController, Button.kStart.value).onTrue(
+    new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
       new ResetHeading()
     );
 
