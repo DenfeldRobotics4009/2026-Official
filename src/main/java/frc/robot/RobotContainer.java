@@ -164,9 +164,9 @@ SmartDashboard.putData("Field", m_field);
     // Driver Controls
 
     // Precision mode: driver right bumper
-    // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
-    //   new PrecisionModeCommand()
-    // );
+    new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
+      new PrecisionModeCommand()
+    );
 
     // Zero heading: driver start
     new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
