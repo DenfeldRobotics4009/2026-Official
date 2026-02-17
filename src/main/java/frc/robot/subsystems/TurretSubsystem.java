@@ -30,7 +30,6 @@ public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
     public final SparkClosedLoopController flywheelClosedLoopController;
 
-    private SparkFlex followerMotor;
 
     private SparkMax turretMotor;
     public final SparkClosedLoopController turretMotorClosedLoopController;
@@ -39,7 +38,6 @@ public class TurretSubsystem extends SubsystemBase{
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
     
-    boolean ERROR = false;
 
     public static  TurretSubsystem getInstance() {
         if (instance == null) {
@@ -65,16 +63,6 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
         
-        this.followerMotor = new SparkFlex(
-            Constants.TurretConstants.turretFollowerMotorID, MotorType.kBrushless);
-        
-        // Make sure the follower is following the turret flywheel motor ID, its inverted from the flywheel motor
-        if(!(followerMotor.isFollower() 
-        && followerMotor.configAccessor.getFollowerModeLeaderId() == Constants.TurretConstants.turretFlywheelID
-        && followerMotor.configAccessor.getFollowerModeInverted() 
-        && followerMotor.configAccessor.getInverted())){
-            ERROR = true;
-        }
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);

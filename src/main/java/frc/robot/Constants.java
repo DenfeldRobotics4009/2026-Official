@@ -165,10 +165,9 @@ public final class Constants {
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
-    public static final int turretFollowerMotorID = 16;
     public static final double flywheelTargetSpeed = 7;
 
-    public static final int turretID = 17;
+    public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     // Min and max must be greater then 360 degrees away
@@ -179,9 +178,9 @@ public final class Constants {
   }
 
   public static final class AgitatorConstants{
-    public static final int feederID = 18;
-    public static final int agitatorID = 19;
-    public static final int kickerID = 20;
+    public static final int feederID = 17;
+    public static final int agitatorID = 18;
+    public static final int kickerID = 19;
 
     public static final double feederSpeed = 0.1;
     public static final double agitatorSpeed = 0.1;
