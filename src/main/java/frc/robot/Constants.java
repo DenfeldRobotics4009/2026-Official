@@ -165,7 +165,7 @@ public final class Constants {
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
-    public static final double flywheelTargetSpeed = 7;
+    public static final double flywheelTargetSpeed = 60;
 
     public static final int turretID = 16;
     public static final double gravity = 9.8;
@@ -182,8 +182,8 @@ public final class Constants {
     public static final int agitatorID = 18;
     public static final int kickerID = 19;
 
-    public static final double feederSpeed = 0.1;
-    public static final double agitatorSpeed = 0.1;
+    public static final double feederSpeed = 2;
+    public static final double agitatorSpeed = -0.8;
     public static final double kickerSpeed = 0.1;
 
   }

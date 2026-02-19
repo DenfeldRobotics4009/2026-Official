@@ -18,8 +18,18 @@ public final class Configs {
                 static {
                         // Flywheel configs
                         shooterFlywheelConfig.closedLoop
-                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                                .pid(1, 0, 0); 
+                        .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                        .pid(0, 0, 0);
+                        // .feedForward
+                                // .kA(0.53)
+                                // .kV(0.33);
+                                // .kS(0.01);
+                                // Set MAXMotion parameters
+                        shooterFlywheelConfig.closedLoop.maxMotion
+                                .cruiseVelocity(6825)
+                                .maxAcceleration(600)
+                                .allowedProfileError(10);
+                                
                         shooterFlywheelConfig.inverted(true);
 
                         // Turret configs
@@ -44,7 +54,9 @@ public final class Configs {
                 static {
                         //TODO: slime out owen
                         feederConfig.closedLoop
-                                .pid(0.1, 0, 0);
+                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                                .pid(0.1, 0, 0); 
+                        feederConfig.inverted(false);
                         kickerConfig.closedLoop
                                 .pid(0.1, 0, 0);
                 }

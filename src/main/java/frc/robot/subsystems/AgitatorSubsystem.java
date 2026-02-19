@@ -42,7 +42,7 @@ public class AgitatorSubsystem extends SubsystemBase{
     }
 
     public void setFeederSpeed(double feederSpeed){
-        feederClosedLoopController.setSetpoint(feederSpeed, ControlType.kVelocity);
+        feederClosedLoopController.setSetpoint(feederSpeed, ControlType.kVoltage);
     }
 
     public void setAgitatorSpeed(double agitatorSpeed){

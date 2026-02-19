@@ -127,14 +127,14 @@ SmartDashboard.putData("Field", m_field);
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
       .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
         Constants.AgitatorConstants.feederSpeed,
-        Constants.AgitatorConstants.agitatorSpeed, 
-        Constants.AgitatorConstants.kickerSpeed
+        Constants.AgitatorConstants.agitatorSpeed 
+        // Constants.AgitatorConstants.kickerSpeed
       ));
 
     // Rev Flywheel: operator left bumper
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
       new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
-    );
+    ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
 
     // Auto-aim Turret: operator right bumper
     new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(

@@ -19,11 +19,11 @@ public class ShootCommand extends Command {
     @Override
     public void end(boolean interrupted) {
         // m_turretSubsystem.setFlywheelSpeed(0);
-        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVoltage);
+        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVelocity);
     }
     @Override
     public void execute() {
-        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVoltage);
+        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVelocity);
     }
 
     @Override
