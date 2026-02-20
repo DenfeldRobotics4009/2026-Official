@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 0.5231666666666668,
+        "x": 0.700884450784593,
         "y": 0.7121444444444445
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.364866666666667,
-        "y": 0.702399999999999
+        "x": 1.7100998573466473,
+        "y": 0.8844365192582018
       },
       "isLocked": false,
       "linkedName": "Outpost 1B End"
@@ -20,8 +20,8 @@
         "y": 1.832755555555556
       },
       "prevControl": {
-        "x": 2.1310000000000007,
-        "y": 1.4332333333333338
+        "x": 2.244579238413271,
+        "y": 1.5833880292759122
       },
       "nextControl": null,
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Outpost Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 0.0
   },
   "useDefaultConstraints": false
 }
