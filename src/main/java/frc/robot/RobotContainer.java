@@ -192,6 +192,11 @@ SmartDashboard.putData("Field", m_field);
         new ZeroHeading()
       );
 
+      // precision mode: Driver right bumper
+      new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
+        new PrecisionModeCommand()
+      );
+
 
 
     // Set turret to target blue hub pose using odometry
