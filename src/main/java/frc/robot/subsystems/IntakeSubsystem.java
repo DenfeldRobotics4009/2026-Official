@@ -5,6 +5,7 @@ import java.nio.file.attribute.PosixFileAttributeView;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -19,7 +20,10 @@ import frc.robot.Constants;
 
 public class IntakeSubsystem extends SubsystemBase{
     private SparkMax rotationMotor;
+    private SparkMax rotationFollowerMotor;
     private SparkClosedLoopController rotationController; 
+
+    boolean error = false;
 
     private SparkMax intakeMotor;
     public IntakeAngle intakeTarget;
@@ -37,14 +41,26 @@ public class IntakeSubsystem extends SubsystemBase{
      */
     public IntakeSubsystem(){
         this.rotationMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeRotationMotorID, 
+            Constants.IntakeConstants.rotationMotorID, 
             MotorType.kBrushless
         );
         this.rotationController = rotationMotor.getClosedLoopController();
         rotationMotor.configure(Configs.Intake.intakeConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
+
+        this.rotationFollowerMotor = new SparkMax(
+            Constants.IntakeConstants.rotationFollowerMotorID, MotorType.kBrushless);
+        
+        // Make sure the follower is following the turret flywheel motor ID, its inverted from the flywheel motor
+        if(!(rotationFollowerMotor.isFollower() 
+        && rotationFollowerMotor.configAccessor.getFollowerModeLeaderId() == Constants.TurretConstants.turretFlywheelID
+        && rotationFollowerMotor.configAccessor.getFollowerModeInverted() 
+        && rotationFollowerMotor.configAccessor.getInverted())){
+            error = true;
+        }
+
         this.intakeMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeMotorID, 
+            Constants.IntakeConstants.intakeMotorID, 
             MotorType.kBrushless
         );
 
