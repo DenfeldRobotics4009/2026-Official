@@ -160,10 +160,10 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
-    SmartDashboard.putData("0,0", newField);
+    SmartDashboard.putNumber("GetGyroYaw", getGyroYaw().getDegrees());
+    SmartDashboard.putNumber("GetHeading", getHeading());
     SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), getGyroYaw());
-    newField.setRobotPose(new Pose2d(new Translation2d(4.6,4.0), new Rotation2d()));
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), new Rotation2d(getHeading()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getGyroYaw(), getModulePositions());

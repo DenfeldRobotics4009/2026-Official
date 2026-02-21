@@ -40,9 +40,11 @@ import edu.wpi.first.math.util.Units;
 public final class Constants {
       public static class Vision {
         public static final String kCameraName = "YOUR CAMERA NAME";
-        // Cam mounted facing forward, half a meter forward of center, half a meter up from center.
-        public static final Transform3d kRobotToCam =
-                new Transform3d(new Translation3d(0.3048, 0.0508, 0.2159), new Rotation3d(0, 0, 0));
+        // Camera transforms from robot center
+        public static final Transform3d kRobotToCam1 =
+                new Transform3d(new Translation3d(0.3048, -0.0508, 0.2159), new Rotation3d(0, 0, 0));
+        public static final Transform3d kRobotToCam2 =
+                new Transform3d(new Translation3d(-0.3048, -0.1651, 0.2159), new Rotation3d(0, 0, 0));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -62,7 +64,7 @@ public final class Constants {
     public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
 
     // Auto align constraints
-    public static final PathConstraints pathConstraints = new PathConstraints(3, 2, Math.PI, Math.PI);
+    public static final PathConstraints pathConstraints = new PathConstraints(3, 5, 2*Math.PI, 3*Math.PI);
 
     // Chassis configuration
     public static final double kTrackWidth = Units.inchesToMeters(24.75);
@@ -92,7 +94,7 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 3;
     public static final int kRearRightTurningCanId = 4;
 
-    public static final double precisionModeSpeed = 0.5;
+    public static final double precisionModeSpeed = 0.1;
 
     public static final boolean kGyroReversed = true;
   }

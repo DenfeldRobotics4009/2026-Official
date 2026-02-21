@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": -37.637127858332406
   },
   "reversed": false,
   "folder": "Robot Tuning",
