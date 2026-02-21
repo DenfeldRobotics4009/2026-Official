@@ -88,7 +88,7 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 3;
     public static final int kRearRightTurningCanId = 4;
 
-    public static final double precisionModeSpeed = 0.5;
+    public static final double precisionModeSpeed = 0.1;
 
     public static final boolean kGyroReversed = true;
   }
@@ -109,18 +109,19 @@ public final class Constants {
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
   }
-  public static final class IntakeConstants{
-    public static final int IntakeRotationMotorID = 0;
-    public static final int IntakeMotorID = 17;
-    public static final double enumIntakeUP = .25; 
-    public static final double enumIntakeDOWN = .25; 
+  public static final class IntakeConstants {
+    public static final int IntakeRotationMotorID = 10;
+    public static final int IntakeFollowerMotorID = 11;
+    public static final int IntakeMotorID = 12;
+    public static final double enumIntakeUP = 0; 
+    public static final double enumIntakeDOWN = -5; 
     
     public static final double intakeSpeed = .3;
     public static final double outakeSpeed = -.2;
   }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
-    public static final double kDriveDeadband = 0.1;
+    public static final double kDriveDeadband = 0.15;
   }
 
   public static final class AutoConstants {
@@ -144,7 +145,7 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 5676;
   }
   public static final class HopperConstants {
-    public static final int HopperMotorID = 19;
+    public static final int HopperMotorID = 13;
     // switch IN value to 23 and OUT value to 0 on for the encoder value
     public static final double enumIntakeIN = 0;
     public static final double enumIntakeOUT = -24; // TODO: tune
@@ -153,18 +154,20 @@ public final class Constants {
     public static final double maxSpeed = 0;
   }
   public static final class ClimberConstants {
-    public static final int ClimberMotorID = 10;
+    public static final int ClimberMotorID = 14;
     
     public static final double enumClimberDOWN = 0;
-    public static final double enumClimberUP = 0; // TODO: tune
+    public static final double enumClimberUP = -24; // TODO: tune
 
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
   }
 
   public static final class TurretConstants {
-      public static final int turretFlywheelID  = 11;
-      public static final int turretID = 10;
+    public static final int turretFlywheelID = 15;
+    public static final double flywheelTargetSpeed = 60;
+
+    public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     // Min and max must be greater then 360 degrees away
@@ -175,8 +178,14 @@ public final class Constants {
   }
 
   public static final class AgitatorConstants{
-    public static final int feederID = 13;
-    public static final int agitatorID = 14;
+    public static final int feederID = 17;
+    public static final int agitatorID = 18;
+    public static final int kickerID = 19;
+
+    public static final double feederSpeed = 2;
+    public static final double agitatorSpeed = -0.80;
+    public static final double kickerSpeed = 0.1;
+
   }
 
 }

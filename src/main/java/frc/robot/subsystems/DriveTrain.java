@@ -124,7 +124,7 @@ public class DriveTrain extends SubsystemBase {
             this::getRobotRelativeSpeeds, // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
             (speeds, feedforwards) -> driveRobotRelative(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
             new PPHolonomicDriveController( // PPHolonomicController is the built in path following controller for holonomic drive trains
-                    new PIDConstants(2, 0.0, 0.1), // Translation PID constants
+                    new PIDConstants(3.68, 0.0, 0.000000001), // Translation PID constants
                     new PIDConstants(.01, 0.0, 0) // Rotation PID constants
             ),
             config, // The robot configuration
@@ -241,6 +241,10 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
 
+    // slower speed for testing
+    xSpeed = xSpeed * 0.5;
+    ySpeed = ySpeed * 0.5;
+
    if (precisionMode) {
       xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
       ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;
@@ -336,7 +340,7 @@ public void driveRobotRelative(ChassisSpeeds speed) {
     return -m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 
-    public boolean setPrecisionMode(boolean precisionMode) {
+  public boolean setPrecisionMode(boolean precisionMode) {
     this.precisionMode = precisionMode;
     return precisionMode;
   }
