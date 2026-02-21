@@ -118,7 +118,7 @@ public final class Constants {
   public static final class IntakeConstants{
     public static final int rotationMotorID = 0;
     public static final int rotationFollowerMotorID = 100000; // real!
-    public static final int intakeMotorID = 17;
+    public static final int intakeMotorID = 11;
     public static final double enumIntakeUP = .25; 
     public static final double enumIntakeDOWN = .25; 
     

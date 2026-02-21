@@ -183,9 +183,9 @@ SmartDashboard.putData("Field", m_field);
       }
 
       // Cancel auto align - driver A
-      new JoystickButton(m_driverController, Button.kA.value).whileTrue(
-        new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
-      );
+      // new JoystickButton(m_driverController, Button.kA.value).whileTrue(
+      //   new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
+      // );
 
       // Zero heading: Driver left bumper
       new JoystickButton(m_driverController, Button.kLeftBumper.value).onTrue(
@@ -195,6 +195,9 @@ SmartDashboard.putData("Field", m_field);
       // precision mode: Driver right bumper
       new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
         new PrecisionModeCommand()
+      );
+      new JoystickButton(m_driverController, Button.kA.value).whileTrue(
+        new IntakeCommand()
       );
 
 
