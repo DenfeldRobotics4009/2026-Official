@@ -114,7 +114,7 @@ public final class Constants {
     public static final int IntakeFollowerMotorID = 11;
     public static final int IntakeMotorID = 12;
     public static final double enumIntakeUP = 0; 
-    public static final double enumIntakeDOWN = -5; 
+    public static final double enumIntakeDOWN = -1; 
     
     public static final double intakeSpeed = .3;
     public static final double outakeSpeed = -.2;
