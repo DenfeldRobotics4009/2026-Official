@@ -27,6 +27,8 @@ import frc.robot.Constants.OIConstants;
 import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.SetIntakePosition;
+import frc.robot.commands.ResetHeading;
+import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.commands.ZeroHeading;
@@ -45,10 +47,12 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
+
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.io.IOException;
@@ -72,18 +76,16 @@ import com.pathplanner.lib.util.FileVersionException;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
+  private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
   private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
+  private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+  private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
-  XboxController m_operateController = new XboxController(1);
-
-  TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
-
-  AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
-
-  IntakeSubsystem m_intakeSubsystem = IntakeSubsystem.getInstance();
+  XboxController m_operatorController = m_controlsSubsystem.operateController;
 
   private final Field2d m_field = new Field2d();
   
@@ -96,8 +98,8 @@ public class RobotContainer {
 SmartDashboard.putData("Field", m_field);
     NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
     NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
-    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0));
-    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand());
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
+    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
@@ -117,8 +119,8 @@ SmartDashboard.putData("Field", m_field);
         // Turning is controlled by the X axis of the right stick.
         new RunCommand(
             () -> m_robotDrive.drive(
-                -MathUtil.applyDeadband(m_driverController.getLeftY()/2, OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX()/2, OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
                 -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
                 true),
             m_robotDrive));
@@ -134,19 +136,61 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
-    // // Shoot Far (10 ft): operator right bumper
-    // new JoystickButton(m_operateController, Button.kRightBumper.value).onTrue(
-    //   new ShootCommand(m_turretSubsystem, -0.60)
-    // ).onFalse(
-    //   new ShootCommand(m_turretSubsystem, 0)
-    // );
+    // Operator Controls
 
-    // // Shoot Near (8 ft): operator left bumper
-    // new JoystickButton(m_operateController, Button.kLeftBumper.value).onTrue(
-    //   new ShootCommand(m_turretSubsystem, -0.40)
-    // ).onFalse(
-    //   new ShootCommand(m_turretSubsystem, 0)
-    // );
+    // Run Intake: operator left trigger
+    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue(new IntakeCommand(m_intake));
+
+    // Feed Shooter: operator right trigger
+    new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
+      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
+        Constants.AgitatorConstants.feederSpeed,
+        Constants.AgitatorConstants.agitatorSpeed,
+        Constants.AgitatorConstants.kickerSpeed
+      ));
+
+    // Rev Flywheel: operator left bumper
+    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
+
+    // Auto-aim Turret: operator right bumper
+    new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
+        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
+
+    // Spin Turret CCW: operator x
+    new JoystickButton(m_operatorController, Button.kX.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, -0.07)
+    );
+    // Spin Turret CCW: operator b
+    new JoystickButton(m_operatorController, Button.kB.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, 0.07)
+    );
+
+    // Toggle Hopper: operator up dpad
+    m_controlsSubsystem.getOperatePOVTrigger(0).onTrue(
+      new ToggleClimberTargetCommand()
+    );
+
+    // Toggle Intake: operator down dpad
+    m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
+      new SetIntakePosition()
+    );
+
+    // Driver Controls
+
+    // Precision mode: driver right bumper
+    new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
+      new PrecisionModeCommand()
+    );
+
+    // Zero heading: driver start
+    new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
+      new ResetHeading()
+    );
 
     // Auto Align
     // Left: driver x button
@@ -186,21 +230,6 @@ SmartDashboard.putData("Field", m_field);
       // new JoystickButton(m_driverController, Button.kA.value).whileTrue(
       //   new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
       // );
-
-      // Zero heading: Driver left bumper
-      new JoystickButton(m_driverController, Button.kLeftBumper.value).onTrue(
-        new ZeroHeading()
-      );
-
-      // precision mode: Driver right bumper
-      new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
-        new PrecisionModeCommand()
-      );
-      new JoystickButton(m_driverController, Button.kA.value).whileTrue(
-        new IntakeCommand()
-      );
-
-
 
     // Set turret to target blue hub pose using odometry
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(

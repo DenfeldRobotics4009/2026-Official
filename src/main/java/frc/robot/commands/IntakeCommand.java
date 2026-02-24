@@ -7,13 +7,15 @@ import edu.wpi.first.wpilibj2.command.Command;
 
 /** An example command that uses an example subsystem. */
 public class IntakeCommand extends Command {
+  private IntakeSubsystem m_Intake;
 
   /**
    * Creates a new ExampleCommand.
    *
    * @param subsystem The subsystem used by this command.
    */
-  public IntakeCommand() {
+  public IntakeCommand(IntakeSubsystem intake) {
+    this.m_Intake = intake;
   }
 
   // Called when the command is initially scheduled.
@@ -24,13 +26,13 @@ public class IntakeCommand extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    IntakeSubsystem.getInstance().setIntakeSpeed(Constants.IntakeConstants.intakeSpeed);
+    m_Intake.setIntakeSpeed(Constants.IntakeConstants.intakeSpeed);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    IntakeSubsystem.getInstance().setIntakeSpeed(0);
+    m_Intake.setIntakeSpeed(0);
   }
 
   // Returns true when the command should end.

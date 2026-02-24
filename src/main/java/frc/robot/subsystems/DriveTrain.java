@@ -241,6 +241,10 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
 
+    // slower speed for testing
+    xSpeed = xSpeed * 0.5;
+    ySpeed = ySpeed * 0.5;
+
    if (precisionMode) {
       xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
       ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;
@@ -336,7 +340,7 @@ public void driveRobotRelative(ChassisSpeeds speed) {
     return -m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 
-    public boolean setPrecisionMode(boolean precisionMode) {
+  public boolean setPrecisionMode(boolean precisionMode) {
     this.precisionMode = precisionMode;
     return precisionMode;
   }
