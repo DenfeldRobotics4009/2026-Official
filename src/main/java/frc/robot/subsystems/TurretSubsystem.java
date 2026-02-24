@@ -46,7 +46,7 @@ public class TurretSubsystem extends SubsystemBase{
         return instance;
     }
 
-    private double speed = 0.0;
+    private double flywheelSetpoint = 0.0;
     private double turretSpeed = 0.0;
     private double exitVelocity = 9;
     private double hypotenuseDistance = 5.6;
@@ -61,13 +61,13 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
-        flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
         
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
-        turretMotor.configure(Configs.Turret.turretRotationConfig, com.revrobotics.ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
         
     }
 
@@ -99,14 +99,15 @@ public class TurretSubsystem extends SubsystemBase{
         return turretMotor.getAlternateEncoder().getPosition();
     }
 
-    public double getSpeed(){
-        return speed;
+    public double getFlywheelSetpoint(){
+        return flywheelSetpoint;
     }
 
 
-    public void setFlywheelSpeed(double newSpeed){
-        speed = newSpeed;
+    public void setFlywheelSpeed(double targetSpeed){
+        flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kVelocity);
     }
+    
 
     public void setTurretSpeed(double newspeed){
         turretMotor.set(newspeed);
@@ -178,10 +179,9 @@ public class TurretSubsystem extends SubsystemBase{
         getHubLocation();
 
         double currentVelocity = flywheelMotor.getEncoder().getVelocity();
-        double flywheelSetpoint = flywheelClosedLoopController.getSetpoint();
+        double flywheelSetpoint = 0;
         SmartDashboard.putNumber("Flywheel Setpoint", flywheelSetpoint);
         SmartDashboard.putNumber("Flywheel Speed", currentVelocity);
-
 
         SmartDashboard.putNumber("Target Flywheel Speed", Constants.TurretConstants.flywheelTargetSpeed);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());

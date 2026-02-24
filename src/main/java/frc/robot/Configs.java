@@ -13,24 +13,25 @@ import frc.robot.Constants.ModuleConstants;
 
 public final class Configs {
         public static final class Turret {
-                public static final SparkMaxConfig shooterFlywheelConfig = new SparkMaxConfig();
+                public static final SparkFlexConfig shooterFlywheelConfig = new SparkFlexConfig();
                 public static final SparkMaxConfig turretRotationConfig = new SparkMaxConfig();
                 static {
                         // Flywheel configs
                         shooterFlywheelConfig.closedLoop
                         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                        .pid(0, 0, 0);
-                        // .feedForward
-                                // .kA(0.53)
-                                // .kV(0.33);
-                                // .kS(0.01);
+                        .pid(0.0005, 0, 0.00001)
+                        .feedForward
+                                .kV(0.00185);
                                 // Set MAXMotion parameters
                         shooterFlywheelConfig.closedLoop.maxMotion
-                                .cruiseVelocity(6825)
-                                .maxAcceleration(600)
+                                .cruiseVelocity(6784)
+                                .maxAcceleration(5000)
                                 .allowedProfileError(10);
                                 
                         shooterFlywheelConfig.inverted(true);
+                        shooterFlywheelConfig.encoder.velocityConversionFactor(1);
+                        shooterFlywheelConfig.encoder.positionConversionFactor(1);
+                       
 
                         // Turret configs
                         turretRotationConfig.closedLoop
