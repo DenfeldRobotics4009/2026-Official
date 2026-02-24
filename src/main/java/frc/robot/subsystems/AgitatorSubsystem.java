@@ -50,6 +50,6 @@ public class AgitatorSubsystem extends SubsystemBase{
     }
 
     public void setKickerSpeed(double kickerSpeed){
-        kickerClosedLoopController.setSetpoint(kickerSpeed, ControlType.kVelocity);
+        kickerMotor.set(kickerSpeed);
     }
 }

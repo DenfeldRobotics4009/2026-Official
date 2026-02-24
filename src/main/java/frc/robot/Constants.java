@@ -114,7 +114,7 @@ public final class Constants {
     public static final int IntakeFollowerMotorID = 11;
     public static final int IntakeMotorID = 12;
     public static final double enumIntakeUP = 0; 
-    public static final double enumIntakeDOWN = -5; 
+    public static final double enumIntakeDOWN = -1; 
     
     public static final double intakeSpeed = .3;
     public static final double outakeSpeed = -.2;
@@ -165,7 +165,7 @@ public final class Constants {
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
-    public static final double flywheelTargetSpeed = 60;
+    public static final double flywheelTargetSpeed = 3000;
 
     public static final int turretID = 16;
     public static final double gravity = 9.8;
@@ -183,8 +183,8 @@ public final class Constants {
     public static final int kickerID = 19;
 
     public static final double feederSpeed = 2;
-    public static final double agitatorSpeed = -0.80;
-    public static final double kickerSpeed = 0.1;
+    public static final double agitatorSpeed = -0.85;
+    public static final double kickerSpeed = -0.3;
 
   }
 

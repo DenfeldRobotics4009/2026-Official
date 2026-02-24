@@ -9,7 +9,7 @@ import frc.robot.subsystems.TurretSubsystem;
 
 public class ShootCommand extends Command {
     private TurretSubsystem m_turretSubsystem;
-    private double speed;
+    // private double speed;
     private double flywheelTargetSpeed;
     public ShootCommand(TurretSubsystem turretSubsystem, double flywheelTargetSpeed) {
         this.m_turretSubsystem = turretSubsystem;
@@ -18,12 +18,11 @@ public class ShootCommand extends Command {
     }
     @Override
     public void end(boolean interrupted) {
-        // m_turretSubsystem.setFlywheelSpeed(0);
-        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVelocity);
+        m_turretSubsystem.setFlywheelSpeed(0);
     }
     @Override
     public void execute() {
-        m_turretSubsystem.flywheelClosedLoopController.setSetpoint(flywheelTargetSpeed, ControlType.kVelocity);
+        m_turretSubsystem.setFlywheelSpeed(flywheelTargetSpeed);
     }
 
     @Override

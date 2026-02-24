@@ -127,8 +127,8 @@ SmartDashboard.putData("Field", m_field);
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
       .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
         Constants.AgitatorConstants.feederSpeed,
-        Constants.AgitatorConstants.agitatorSpeed 
-        // Constants.AgitatorConstants.kickerSpeed
+        Constants.AgitatorConstants.agitatorSpeed,
+        Constants.AgitatorConstants.kickerSpeed
       ));
 
     // Rev Flywheel: operator left bumper
