@@ -4,24 +4,24 @@
     {
       "anchor": {
         "x": 7.778330955777461,
-        "y": 2.1136091298145514
+        "y": 3.1228245363766054
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.648944365192582,
-        "y": 0.48333808844507886
+        "x": 8.347631954350925,
+        "y": 1.5054921540656223
       },
       "isLocked": false,
       "linkedName": "Right Trench 1 end"
     },
     {
       "anchor": {
-        "x": 4.49191155492154,
-        "y": 0.7421112696148362
+        "x": 3.7414693295292434,
+        "y": 0.6515406562054205
       },
       "prevControl": {
-        "x": 5.177660485021397,
-        "y": 0.7032952924393738
+        "x": 6.070427960057061,
+        "y": 0.392767475035663
       },
       "nextControl": null,
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -90.0
+    "rotation": -75.52970589993433
   },
   "useDefaultConstraints": true
 }

@@ -79,6 +79,7 @@ SmartDashboard.putData("Field", m_field);
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
+    NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake, 0.1));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,

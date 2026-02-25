@@ -11,6 +11,12 @@
               {
                 "type": "named",
                 "data": {
+                  "name": "ToggleIntakePositionCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
                   "name": "FeedShooterCommand"
                 }
               },
@@ -61,53 +67,9 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "FeedShooterCommand"
+                  "name": "ManualIntakeCommand"
                 }
               },
-              {
-                "type": "named",
-                "data": {
-                  "name": "ShootCommand"
-                }
-              },
-              {
-                "type": "wait",
-                "data": {
-                  "waitTime": 4.0
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Right Trench 3a Cycle"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "IntakeCommand"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Right Trench 4a Cycle"
-          }
-        },
-        {
-          "type": "race",
-          "data": {
-            "commands": [
               {
                 "type": "named",
                 "data": {
@@ -123,7 +85,7 @@
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 4.0
+                  "waitTime": 20.0
                 }
               }
             ]
