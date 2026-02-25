@@ -22,8 +22,7 @@ import frc.robot.Constants;
 
 public class IntakeSubsystem extends SubsystemBase{
     private SparkMax rotationMotor;
-    private SparkMax rotationFollowerMotor;
-    private SparkClosedLoopController rotationController; 
+    private SparkClosedLoopController rotationController;
 
     private SparkMax followerMotor;
 
@@ -54,15 +53,18 @@ public class IntakeSubsystem extends SubsystemBase{
         rotationMotor.configure(Configs.Intake.intakeConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
         this.followerMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeFollowerMotorID, MotorType.kBrushless);
-   
-            // Make sure the follower is following the intake rotation motor ID, its inverted from the rotation motor
+            Constants.IntakeConstants.IntakeFollowerMotorID,
+            MotorType.kBrushless
+        );
+        followerMotor.configure(Configs.Intake.intakeFollowerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        // Make sure the follower is following the intake rotation motor ID, its inverted from the rotation motor
         if(!(followerMotor.isFollower() 
         && followerMotor.configAccessor.getFollowerModeLeaderId() == Constants.IntakeConstants.IntakeRotationMotorID
         && followerMotor.configAccessor.getFollowerModeInverted() 
         && followerMotor.configAccessor.getInverted())){
             ERROR = true;
         }
+
         this.intakeMotor = new SparkMax(
             Constants.IntakeConstants.IntakeMotorID, 
             MotorType.kBrushless
@@ -83,8 +85,8 @@ public class IntakeSubsystem extends SubsystemBase{
     }
 
     // Controls the rotation of the intake
-    public void setIntakeRotationSpeed(double speed){
-        rotationController.setSetpoint(getRotationMotorAlternateEncoderValue(), ControlType.kPosition);
+    public void setIntakePositionSpeed(double speed){
+        rotationController.setSetpoint(speed, ControlType.kVelocity);
     }
 
   
@@ -107,7 +109,7 @@ public class IntakeSubsystem extends SubsystemBase{
     public void setIntakeTarget(IntakeAngle var){
         //sets the manipulator's target angle using an encoder and a setpoint
         rotationController.setSetpoint(offset+var.manipulatorEncoderValue, ControlType.kPosition);
-        intakeTarget  = var;
+        intakeTarget = var;
     }
 
     // @Override

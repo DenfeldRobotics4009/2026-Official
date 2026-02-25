@@ -116,8 +116,8 @@ public final class Constants {
         / kDrivingMotorReduction;
   }
   public static final class IntakeConstants {
-    public static final int IntakeRotationMotorID = 10;
-    public static final int IntakeFollowerMotorID = 11;
+    public static final int IntakeRotationMotorID = 11;
+    public static final int IntakeFollowerMotorID = 10;
     public static final int IntakeMotorID = 12;
     public static final double enumIntakeUP = 0; 
     public static final double enumIntakeDOWN = -1; 

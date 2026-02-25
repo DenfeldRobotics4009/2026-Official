@@ -5,14 +5,6 @@
 package frc.robot;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.controller.ProfiledPIDController;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.trajectory.Trajectory;
-import edu.wpi.first.math.trajectory.TrajectoryConfig;
-import edu.wpi.first.math.trajectory.TrajectoryGenerator;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -20,34 +12,23 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
-import frc.robot.Configs.Intake;
-import frc.robot.Constants.AutoConstants;
-import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
-import frc.robot.commands.SetIntakePosition;
-import frc.robot.commands.ResetHeading;
-import frc.robot.commands.SetIntakePosition;
-import frc.robot.commands.ToggleClimberTargetCommand;
-import frc.robot.commands.ToggleHopperTargetCommand;
+import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
+import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
-import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
-import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
-import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
-import frc.robot.commands.IntakeCommand;
+import frc.robot.commands.ManualIntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
@@ -56,14 +37,12 @@ import frc.robot.commands.ShootCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
 
 import org.json.simple.parser.ParseException;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
-import com.pathplanner.lib.commands.PathfindThenFollowPath;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FileVersionException;
 
@@ -77,7 +56,6 @@ public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
   private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
-  private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
@@ -96,14 +74,13 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-    NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
     NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
-    NamedCommands.registerCommand("ToggleIntakePositionCommand",new SetIntakePosition());
+    NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
@@ -149,6 +126,9 @@ SmartDashboard.putData("Field", m_field);
         Constants.AgitatorConstants.agitatorSpeed,
         Constants.AgitatorConstants.kickerSpeed
       ));
+    new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
+      .whileTrue(new ManualIntakeCommand(m_intake, 0.2)
+    );
 
     // Rev Flywheel: operator left bumper
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
@@ -177,7 +157,7 @@ SmartDashboard.putData("Field", m_field);
 
     // Toggle Intake: operator down dpad
     m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
-      new SetIntakePosition()
+      new ToggleIntakePosition()
     );
 
     // Driver Controls
@@ -189,7 +169,7 @@ SmartDashboard.putData("Field", m_field);
 
     // Zero heading: driver start
     new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
-      new ResetHeading()
+      new ZeroHeading()
     );
 
     // Auto Align

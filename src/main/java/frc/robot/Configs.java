@@ -114,24 +114,6 @@ public final class Configs {
                 }
         }
     
-        public static final class Hopper {
-                public static final SparkMaxConfig hopperConfig = new SparkMaxConfig();
-                
-                static {     
-
-                        hopperConfig.closedLoop
-                        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                        .pid(0.01, 0, 0);
-                        hopperConfig.inverted(false);
-
-                        hopperConfig.alternateEncoder
-                        .countsPerRevolution(8192)
-                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
-
-                }
-        }
-
         public static final class Climber {
                 public static final SparkMaxConfig climberConfig = new SparkMaxConfig();
 
@@ -143,6 +125,7 @@ public final class Configs {
 
         public static final class Intake {
                 public static final SparkMaxConfig intakeConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig intakeFollowerConfig = new SparkMaxConfig();
 
                 static {
                         intakeConfig.closedLoop
@@ -150,6 +133,12 @@ public final class Configs {
                         intakeConfig.inverted(false);
 
                         intakeConfig.alternateEncoder
+                        .countsPerRevolution(8192)
+                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+                        
+                        intakeFollowerConfig.follow(Constants.IntakeConstants.IntakeMotorID, true);
+                        intakeFollowerConfig.alternateEncoder
                         .countsPerRevolution(8192)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
                         .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
