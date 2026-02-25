@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 0.700884450784593,
+        "y": 0.7121444444444445
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.7100998573466473,
+        "y": 0.8844365192582018
+      },
+      "isLocked": false,
+      "linkedName": "Outpost 1B End"
+    },
+    {
+      "anchor": {
+        "x": 2.520777777777778,
+        "y": 1.832755555555556
+      },
+      "prevControl": {
+        "x": 2.244579238413271,
+        "y": 1.5833880292759122
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 24.923511995026175
+  },
+  "reversed": false,
+  "folder": "Outpost Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

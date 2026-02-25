@@ -7,6 +7,7 @@ package frc.robot;
 import static edu.wpi.first.units.Units.Meters;
 
 import com.pathplanner.lib.config.RobotConfig;
+import com.pathplanner.lib.path.PathConstraints;
 
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
@@ -39,9 +40,11 @@ import edu.wpi.first.math.util.Units;
 public final class Constants {
       public static class Vision {
         public static final String kCameraName = "YOUR CAMERA NAME";
-        // Cam mounted facing forward, half a meter forward of center, half a meter up from center.
-        public static final Transform3d kRobotToCam =
-                new Transform3d(new Translation3d(0.3048, 0.0508, 0.2159), new Rotation3d(0, 0, 0));
+        // Camera transforms from robot center
+        public static final Transform3d kRobotToCam1 =
+                new Transform3d(new Translation3d(0.3048, -0.0508, 0.2159), new Rotation3d(0, 0, 0));
+        public static final Transform3d kRobotToCam2 =
+                new Transform3d(new Translation3d(-0.3048, -0.1651, 0.2159), new Rotation3d(0, 0, 0));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -57,8 +60,11 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 4.8;
+    public static final double kMaxSpeedMetersPerSecond = 8;
     public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
+
+    // Auto align constraints
+    public static final PathConstraints pathConstraints = new PathConstraints(3, 5, 2*Math.PI, 3*Math.PI);
 
     // Chassis configuration
     public static final double kTrackWidth = Units.inchesToMeters(24.75);
@@ -116,7 +122,7 @@ public final class Constants {
     public static final double enumIntakeUP = 0; 
     public static final double enumIntakeDOWN = -1; 
     
-    public static final double intakeSpeed = .3;
+    public static final double intakeSpeed = .35;
     public static final double outakeSpeed = -.2;
   }
   public static final class OIConstants {

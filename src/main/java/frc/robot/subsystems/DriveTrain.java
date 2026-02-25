@@ -125,7 +125,7 @@ public class DriveTrain extends SubsystemBase {
             (speeds, feedforwards) -> driveRobotRelative(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
             new PPHolonomicDriveController( // PPHolonomicController is the built in path following controller for holonomic drive trains
                     new PIDConstants(3.68, 0.0, 0.000000001), // Translation PID constants
-                    new PIDConstants(.01, 0.0, 0) // Rotation PID constants
+                    new PIDConstants(0.1, 0.0, 0) // Rotation PID constants
             ),
             config, // The robot configuration
             () -> {
@@ -160,10 +160,10 @@ public class DriveTrain extends SubsystemBase {
             m_rearLeft.getPosition(),
             m_rearRight.getPosition()
         });
-    SmartDashboard.putData("0,0", newField);
+    SmartDashboard.putNumber("GetGyroYaw", getGyroYaw().getDegrees());
+    SmartDashboard.putNumber("GetHeading", getHeading());
     SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), getPose().getRotation());
-    newField.setRobotPose(new Pose2d(new Translation2d(4.6,4.0), new Rotation2d()));
+    m_field.setRobotPose(getPose().getX(), getPose().getY(), new Rotation2d(getHeading()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getGyroYaw(), getModulePositions());
@@ -174,7 +174,7 @@ public class DriveTrain extends SubsystemBase {
       Pose2d pose = getPose();
       SmartDashboard.putNumber(table + "X", pose.getX());
       SmartDashboard.putNumber(table + "Y", pose.getY());
-      SmartDashboard.putNumber(table + "Heading", pose.getRotation().getDegrees());
+      SmartDashboard.putNumber(table + "Heading", getGyroYaw().getDegrees());
       // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.toChassisSpeeds(null);
       // SmartDashboard.putNumber(table + "VX", chassisSpeeds.vxMetersPerSecond);
       // SmartDashboard.putNumber(table + "VY", chassisSpeeds.vyMetersPerSecond);

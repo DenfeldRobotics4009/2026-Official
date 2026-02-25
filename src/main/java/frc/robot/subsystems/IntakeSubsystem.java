@@ -7,6 +7,7 @@ import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -19,23 +20,24 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 
-public class Intake extends SubsystemBase{
+public class IntakeSubsystem extends SubsystemBase{
     private SparkMax rotationMotor;
+    private SparkMax rotationFollowerMotor;
     private SparkClosedLoopController rotationController; 
 
     private SparkMax followerMotor;
 
     private SparkMax intakeMotor;
     public IntakeAngle intakeTarget;
-    private static Intake instance;
+    private static IntakeSubsystem instance;
 
     private double offset = 0;
 
         boolean ERROR = false;
 
-    public static Intake getInstance() {
+    public static IntakeSubsystem getInstance() {
         if (instance == null) {
-          instance = new Intake();
+          instance = new IntakeSubsystem();
         }
         return instance;
     }
@@ -43,7 +45,7 @@ public class Intake extends SubsystemBase{
     /**
      * Creates an Intake subsystem.
      */
-    public Intake(){
+    public IntakeSubsystem(){
         this.rotationMotor = new SparkMax(
             Constants.IntakeConstants.IntakeRotationMotorID, 
             MotorType.kBrushless

@@ -20,19 +20,22 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
+import frc.robot.Configs.Intake;
 import frc.robot.Constants.AutoConstants;
 import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ResetHeading;
 import frc.robot.commands.SetIntakePosition;
 import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.ToggleHopperTargetCommand;
+import frc.robot.commands.ZeroHeading;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.HopperSubsystem;
-import frc.robot.subsystems.Intake;
+import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.Vision.EstimateConsumer;
@@ -44,18 +47,25 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
+
 import frc.robot.subsystems.AgitatorSubsystem;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
+import org.json.simple.parser.ParseException;
+
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.commands.PathfindThenFollowPath;
 import com.pathplanner.lib.path.PathPlannerPath;
+import com.pathplanner.lib.util.FileVersionException;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -66,7 +76,7 @@ import com.pathplanner.lib.path.PathPlannerPath;
 public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
-  private final Intake m_intake = Intake.getInstance();
+  private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
   private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   private final Vision m_vision = new Vision(null);
@@ -86,9 +96,18 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-
     NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
     NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
+    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
+    NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
+    NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
+    NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
+    NamedCommands.registerCommand("ToggleIntakePositionCommand",new SetIntakePosition());
+    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
+    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
+    NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
+    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, 0));
 
 
     // Configure the button bindings
@@ -172,6 +191,45 @@ SmartDashboard.putData("Field", m_field);
     new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
       new ResetHeading()
     );
+
+    // Auto Align
+    // Left: driver x button
+      try {
+        new JoystickButton(m_driverController, Button.kX.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+    // Center: driver y button
+      try {
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+    // Right: driver b button
+      try {
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(
+          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
+                Constants.DriveConstants.pathConstraints)
+        );
+      } catch (FileVersionException | IOException | ParseException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+
+      // Cancel auto align - driver A
+      // new JoystickButton(m_driverController, Button.kA.value).whileTrue(
+      //   new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
+      // );
 
     // Set turret to target blue hub pose using odometry
     // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(

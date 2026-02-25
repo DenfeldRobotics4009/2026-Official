@@ -168,8 +168,8 @@ public class TurretSubsystem extends SubsystemBase{
 
     @Override
         public void periodic() {
-        double currentOutput = flywheelMotor.getAppliedOutput();
-        SmartDashboard.putNumber("Output", currentOutput);
+        double currentFlywheelOutput = flywheelMotor.getAppliedOutput();
+        SmartDashboard.putNumber("Current Flywheel Output", currentFlywheelOutput);
                 hypotenuseDistance = SmartDashboard.getNumber("hypotenuseDistance", hypotenuseDistance);
         SmartDashboard.putNumber("YAngle", getYAngle());
         SmartDashboard.putNumber("eVel", exitVelocity);

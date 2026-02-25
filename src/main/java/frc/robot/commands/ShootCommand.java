@@ -18,7 +18,7 @@ public class ShootCommand extends Command {
     }
     @Override
     public void end(boolean interrupted) {
-        m_turretSubsystem.setFlywheelSpeed(0);
+
     }
     @Override
     public void execute() {
@@ -34,5 +34,6 @@ public class ShootCommand extends Command {
     public boolean isFinished() {
         return false;
     }
+
 
 }
