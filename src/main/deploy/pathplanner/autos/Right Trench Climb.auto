@@ -67,6 +67,12 @@
               {
                 "type": "named",
                 "data": {
+                  "name": "ManualIntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
                   "name": "FeedShooterCommand"
                 }
               },
