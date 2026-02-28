@@ -4,11 +4,11 @@
 
 package frc.robot;
 
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
@@ -33,7 +33,9 @@ import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
-
+import frc.robot.commands.SpinAgitatorCommand;
+import frc.robot.commands.SpinKickerCommand;
+import frc.robot.commands.SpinAssistorCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 
 import java.io.IOException;
@@ -57,6 +59,7 @@ public class RobotContainer {
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
   private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
+  @SuppressWarnings("unused")
   private final Vision m_vision = new Vision(null);
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
@@ -64,6 +67,7 @@ public class RobotContainer {
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
   XboxController m_operatorController = m_controlsSubsystem.operateController;
+  XboxController m_testController = m_controlsSubsystem.testController;
 
   private final Field2d m_field = new Field2d();
   
@@ -114,6 +118,38 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
+    // TESTING CONTROLS
+
+    // AGITATOR MOTOR
+    new JoystickButton(m_testController, Button.kA.value).whileTrue(
+      new SpinAgitatorCommand(m_agitatorSubsystem,
+      Constants.AgitatorConstants.agitatorSpeed
+    ));
+
+        // KICKER MOTOR
+    new JoystickButton(m_testController, Button.kB.value).whileTrue(
+      new SpinKickerCommand(m_agitatorSubsystem,
+      Constants.AgitatorConstants.kickerSpeed
+    ));
+
+
+        // ASSISTOR MOTOR
+    new JoystickButton(m_testController, Button.kX.value).whileTrue(
+      new SpinAssistorCommand(m_agitatorSubsystem,
+      Constants.AgitatorConstants.assistorSpeed
+    ));
+
+
+  // new Trigger(() -> {return m_testController.getRightTriggerAxis() >= 0.1;}).whileTrue(
+  //   new ManualIntakeCommand(m_intake, 0.1)
+  //  );
+  // new Trigger(() -> {return m_testController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
+  //   new ManualIntakeCommand(m_intake, -0.1)
+  //  );
+
+
+
+
     // Operator Controls
 
     // Run Intake: operator left trigger
@@ -123,13 +159,13 @@ SmartDashboard.putData("Field", m_field);
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
       .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
-        Constants.AgitatorConstants.feederSpeed,
+        Constants.AgitatorConstants.kickerSpeed,
         Constants.AgitatorConstants.agitatorSpeed,
-        Constants.AgitatorConstants.kickerSpeed
+        Constants.AgitatorConstants.assistorSpeed
       ));
-    new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
-      .whileTrue(new ManualIntakeCommand(m_intake, 0.2)
-    );
+    // new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
+    //   .whileTrue(new ManualIntakeCommand(m_intake, 0.2)
+    // );
 
     // Rev Flywheel: operator left bumper
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
@@ -151,15 +187,15 @@ SmartDashboard.putData("Field", m_field);
       new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
 
-    // Toggle Hopper: operator up dpad
+    // Toggle Climber: operator up dpad
     m_controlsSubsystem.getOperatePOVTrigger(0).onTrue(
       new ToggleClimberTargetCommand()
     );
 
-    // Toggle Intake: operator down dpad
-    m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
-      new ToggleIntakePosition()
-    );
+    // // Toggle Intake: operator down dpad
+    // m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
+    //   new ToggleIntakePosition()
+    // );
 
     // Driver Controls
 

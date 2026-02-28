@@ -10,15 +10,11 @@ import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
-import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
-import edu.wpi.first.wpilibj.motorcontrol.Spark;
-import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
@@ -61,13 +57,15 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
-        flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        
+        flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
         this.turretMotorClosedLoopController = turretMotor.getClosedLoopController();
-        turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        turretMotor.getAlternateEncoder().setPosition(Constants.TurretConstants.startAngle);
         
     }
 
@@ -105,7 +103,7 @@ public class TurretSubsystem extends SubsystemBase{
 
 
     public void setFlywheelSpeed(double targetSpeed){
-        flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kVelocity);
+        flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kMAXMotionVelocityControl);
     }
     
 
@@ -115,11 +113,11 @@ public class TurretSubsystem extends SubsystemBase{
 
     @SuppressWarnings("unused")
     public double validateDegrees(double desiredrotation) {
-        if(TurretConstants.maxTurretAngleDegrees - TurretConstants.minTurretAngleDegrees <= 360) {
-            // System.out.println("Invalid Min and Max turret angles");
-            return 0;
-        }
-        while(desiredrotation > TurretConstants.maxTurretAngleDegrees || desiredrotation < TurretConstants.minTurretAngleDegrees) {
+        while(desiredrotation > TurretConstants.maxTurretAngleDegrees
+         || desiredrotation < TurretConstants.minTurretAngleDegrees) {
+            if(desiredrotation > TurretConstants.maxTurretAngleDegrees && desiredrotation < TurretConstants.maxTurretAngleDegrees + TurretConstants.turretDeadzone) {
+                return TurretConstants.maxTurretAngleDegrees;
+            }
             if (desiredrotation > TurretConstants.maxTurretAngleDegrees) {
                 desiredrotation = desiredrotation - 360;
             } else if(desiredrotation < TurretConstants.minTurretAngleDegrees) {

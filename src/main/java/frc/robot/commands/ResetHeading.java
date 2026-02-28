@@ -2,7 +2,6 @@
 package frc.robot.commands;
 
 import frc.robot.subsystems.DriveTrain;
-import frc.robot.Constants;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class ResetHeading extends Command {

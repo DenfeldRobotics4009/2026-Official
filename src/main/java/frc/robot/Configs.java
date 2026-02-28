@@ -4,9 +4,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.AbsoluteEncoderConfig;
 import com.revrobotics.spark.config.AlternateEncoderConfig;
-import com.revrobotics.spark.config.EncoderConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.AlternateEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
@@ -37,7 +35,7 @@ public final class Configs {
                         turretRotationConfig.closedLoop
                         //Delete .feedbacksensor if not using absolute encoder
                                 .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .pid(0.025, 0, 0.00015);
+                                .pid(0.025, 0, 0.00015); // TODO: tune
                         turretRotationConfig.inverted(false);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
@@ -49,17 +47,22 @@ public final class Configs {
                 }
         }
         public static final class Agitator {
-                public static final SparkMaxConfig feederConfig = new SparkMaxConfig();
                 public static final SparkMaxConfig kickerConfig = new SparkMaxConfig();
                 
                 static {
                         //TODO: slime out owen
-                        feederConfig.closedLoop
-                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                                .pid(0.1, 0, 0); 
-                        feederConfig.inverted(false);
                         kickerConfig.closedLoop
-                                .pid(0.1, 0, 0);
+                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                                .pid(0.0, 0, 0.00001) // TODO: tune these
+                        .feedForward
+                                .kV(0.00185);
+                        kickerConfig.inverted(false);
+                        kickerConfig.encoder.velocityConversionFactor(1);
+                        kickerConfig.encoder.positionConversionFactor(1);
+                        kickerConfig.closedLoop.maxMotion
+                                .cruiseVelocity(6784)
+                                .maxAcceleration(5000)
+                                .allowedProfileError(10);
                 }
         }
         public static final class MAXSwerveModule {
@@ -119,7 +122,7 @@ public final class Configs {
 
                 static {
                         climberConfig.closedLoop
-                        .pid(0, 0, 0);
+                        .pid(0, 0, 0); // TODO: tune and foid
                 }
         }
 
@@ -129,19 +132,19 @@ public final class Configs {
 
                 static {
                         intakeConfig.closedLoop
-                        .pid(0.05, 0, 0);
+                        .pid(0.05, 0, 0); // TODO: tune
                         intakeConfig.inverted(false);
 
-                        intakeConfig.alternateEncoder
-                        .countsPerRevolution(8192)
+                        intakeConfig.absoluteEncoder
+                        .inverted(false)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
                         
-                        intakeFollowerConfig.follow(Constants.IntakeConstants.IntakeMotorID, true);
-                        intakeFollowerConfig.alternateEncoder
-                        .countsPerRevolution(8192)
+                        intakeFollowerConfig.follow(Constants.IntakeConstants.ArmMotorID);
+                        intakeFollowerConfig.absoluteEncoder
+                        .inverted(true)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
                 }
         }
 }

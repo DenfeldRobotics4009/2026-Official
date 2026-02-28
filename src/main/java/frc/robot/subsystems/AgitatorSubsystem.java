@@ -13,11 +13,10 @@ import frc.robot.Configs;
 import frc.robot.Constants;
 
 public class AgitatorSubsystem extends SubsystemBase{
-    SparkFlex feederMotor;
+    SparkFlex kickerMotor;
     SparkMax agitatorMotor;
-    SparkMax kickerMotor;
+    SparkMax assistorMotor;
 
-    private SparkClosedLoopController feederClosedLoopController;
     private SparkClosedLoopController kickerClosedLoopController;
     
     private static AgitatorSubsystem instance;
@@ -30,26 +29,24 @@ public class AgitatorSubsystem extends SubsystemBase{
     }
 
     public AgitatorSubsystem() {
-        this.feederMotor = new SparkFlex(Constants.AgitatorConstants.feederID, MotorType.kBrushless);
-        this.feederClosedLoopController = feederMotor.getClosedLoopController();
-        feederMotor.configure(Configs.Agitator.feederConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        this.kickerMotor = new SparkFlex(Constants.AgitatorConstants.kickerID, MotorType.kBrushless);
+        this.kickerClosedLoopController = kickerMotor.getClosedLoopController();
+        kickerMotor.configure(Configs.Agitator.kickerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         this.agitatorMotor = new SparkMax(Constants.AgitatorConstants.agitatorID, MotorType.kBrushless);
 
-        this.kickerMotor = new SparkMax(Constants.AgitatorConstants.kickerID, MotorType.kBrushless);
-        this.kickerClosedLoopController = kickerMotor.getClosedLoopController();
-        kickerMotor.configure(Configs.Agitator.kickerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        this.assistorMotor = new SparkMax(Constants.AgitatorConstants.assistorID, MotorType.kBrushless);
     }
 
-    public void setFeederSpeed(double feederSpeed){
-        feederClosedLoopController.setSetpoint(feederSpeed, ControlType.kVoltage);
+    public void setKickerSpeed(double kickerSpeed){
+        kickerClosedLoopController.setSetpoint(kickerSpeed, ControlType.kMAXMotionVelocityControl);
     }
 
     public void setAgitatorSpeed(double agitatorSpeed){
         agitatorMotor.set(agitatorSpeed);
     }
 
-    public void setKickerSpeed(double kickerSpeed){
-        kickerMotor.set(kickerSpeed);
+    public void setAssistorSpeed(double assistorSpeed){
+        assistorMotor.set(assistorSpeed);
     }
 }

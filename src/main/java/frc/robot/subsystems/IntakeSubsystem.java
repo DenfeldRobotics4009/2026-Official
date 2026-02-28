@@ -1,32 +1,25 @@
 package frc.robot.subsystems;
 
-import java.nio.file.attribute.PosixFileAttributeView;
-
+import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.ClosedLoopConfig;
 import frc.robot.Configs;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.wpilibj.Encoder;
-import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 
 public class IntakeSubsystem extends SubsystemBase{
-    private SparkMax rotationMotor;
+    private SparkMax ArmMotor;
     private SparkClosedLoopController rotationController;
 
-    private SparkMax followerMotor;
+    private SparkMax ArmfollowerMotor;
 
-    private SparkMax intakeMotor;
+    private SparkMax FuelIntakingMotor;
     public IntakeAngle intakeTarget;
     private static IntakeSubsystem instance;
 
@@ -45,48 +38,48 @@ public class IntakeSubsystem extends SubsystemBase{
      * Creates an Intake subsystem.
      */
     public IntakeSubsystem(){
-        this.rotationMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeRotationMotorID, 
+        this.ArmMotor = new SparkMax(
+            Constants.IntakeConstants.ArmMotorID, 
             MotorType.kBrushless
         );
-        this.rotationController = rotationMotor.getClosedLoopController();
-        rotationMotor.configure(Configs.Intake.intakeConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        this.rotationController = ArmMotor.getClosedLoopController();
+        ArmMotor.configure(Configs.Intake.intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        this.followerMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeFollowerMotorID,
+        this.ArmfollowerMotor = new SparkMax(
+            Constants.IntakeConstants.ArmFollowerMotorID,
             MotorType.kBrushless
         );
-        followerMotor.configure(Configs.Intake.intakeFollowerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        ArmfollowerMotor.configure(Configs.Intake.intakeFollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         // Make sure the follower is following the intake rotation motor ID, its inverted from the rotation motor
-        if(!(followerMotor.isFollower() 
-        && followerMotor.configAccessor.getFollowerModeLeaderId() == Constants.IntakeConstants.IntakeRotationMotorID
-        && followerMotor.configAccessor.getFollowerModeInverted() 
-        && followerMotor.configAccessor.getInverted())){
-            ERROR = true;
-        }
+        // if(!(ArmfollowerMotor.isFollower() 
+        // && ArmfollowerMotor.configAccessor.getFollowerModeLeaderId() == Constants.IntakeConstants.ArmMotorID
+        // && ArmfollowerMotor.configAccessor.getFollowerModeInverted() 
+        // && ArmfollowerMotor.configAccessor.getInverted())){
+        //     ERROR = true;
+        // }
 
-        this.intakeMotor = new SparkMax(
-            Constants.IntakeConstants.IntakeMotorID, 
+        this.FuelIntakingMotor = new SparkMax(
+            Constants.IntakeConstants.FuelIntakingMotorID, 
             MotorType.kBrushless
         );
 
     }
 
     public void setIntakeSpeed(double speed){
-        intakeMotor.set(speed);
+        FuelIntakingMotor.set(speed);
     }
 
-    public RelativeEncoder getRotationMotorEncoder() {
-        return rotationMotor.getAlternateEncoder();
+    public AbsoluteEncoder getArmMotorEncoder() {
+        return ArmMotor.getAbsoluteEncoder();
     }
 
-    public double getRotationMotorAlternateEncoderValue(){
-        return rotationMotor.getAlternateEncoder().getPosition();
+    public double getArmMotorAbsoluteEncoderValue(){
+        return ArmMotor.getAbsoluteEncoder().getPosition();
     }
 
     // Controls the rotation of the intake
     public void setIntakePositionSpeed(double speed){
-        rotationController.setSetpoint(speed, ControlType.kVelocity);
+        ArmMotor.set(speed);
     }
 
   
@@ -114,7 +107,7 @@ public class IntakeSubsystem extends SubsystemBase{
 
     // @Override
     public void periodic() { 
-        // System.out.println(getRotationMotorAlternateEncoderValue());
+        System.out.println("Arm: " + ArmMotor.getAppliedOutput() + " Armfollower: " + ArmfollowerMotor.getAppliedOutput());
     }
 
 }

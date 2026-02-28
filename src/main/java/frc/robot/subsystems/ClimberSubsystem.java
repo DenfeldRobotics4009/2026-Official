@@ -8,9 +8,6 @@ import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.SparkMaxConfig;
-
-import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -34,7 +31,7 @@ public class ClimberSubsystem extends SubsystemBase {
         this.climberMotor = new SparkMax(
             Constants.ClimberConstants.ClimberMotorID, MotorType.kBrushless);
         this.climberClosedLoopController = climberMotor.getClosedLoopController();
-        climberMotor.configure(Configs.Climber.climberConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        climberMotor.configure(Configs.Climber.climberConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
     public double getclimberEncoderValue() {

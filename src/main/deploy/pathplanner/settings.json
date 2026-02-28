@@ -14,9 +14,10 @@
   "autoFolders": [
     "Depot Autos",
     "Nasir Bolden autos",
-    "Trench Autos",
+    "NeutralZoneAutos",
     "Outpost Autos",
-    "Test Autos"
+    "Test Autos",
+    "Trench Autos"
   ],
   "defaultMaxVel": 3.0,
   "defaultMaxAccel": 3.0,
