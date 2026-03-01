@@ -5,23 +5,21 @@ import frc.robot.subsystems.IntakeSubsystem;
 
 public class ManualIntakeCommand extends Command{
     private IntakeSubsystem intake;
-    private double speed;
 
 
-    public ManualIntakeCommand(IntakeSubsystem intake, double speed){
+    public ManualIntakeCommand(IntakeSubsystem intake){
         this.intake = intake;
-        this.speed = speed;
         addRequirements(intake);
     }
 
     @Override
     public void execute () {
-        intake.setIntakePositionSpeed(speed);
+        intake.setIntakePositionSpeed();
     }
 
     @Override
     public void end (boolean interrupted) {
-        intake.setIntakePositionSpeed(0.0);
+        intake.setIntakePositionSpeed();
     }
 
     @Override

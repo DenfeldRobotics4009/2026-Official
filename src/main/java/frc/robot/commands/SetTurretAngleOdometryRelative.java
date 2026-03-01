@@ -2,8 +2,13 @@ package frc.robot.commands;
 
 
 import frc.robot.subsystems.TurretSubsystem;
+import frc.robot.Constants;
 import frc.robot.subsystems.DriveTrain;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class SetTurretAngleOdometryRelative extends Command {
@@ -26,6 +31,16 @@ public class SetTurretAngleOdometryRelative extends Command {
     @Override
     public void execute() {
         Pose2d currentRobotPose2d = m_driveTrain.getPose();
+        ChassisSpeeds currentRobotSpeeds = m_driveTrain.getRobotRelativeSpeeds();
+
+        double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond;
+        double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond;
+        double robotAnglularVelocity = currentRobotSpeeds.omegaRadiansPerSecond;
+        double shotTimeSecondsConst = Constants.TurretConstants.shotTimeSeconds;
+        Transform2d offsetPose2d = new Transform2d(robotXSpeed*shotTimeSecondsConst, robotYSpeed*shotTimeSecondsConst, new Rotation2d());
+        targetPose = targetPose.plus(offsetPose2d.times(-1));
+
+
 
         // Calculate desired angle by subtracting robot theta from target theta.
         double tY = targetPose.getY();
@@ -48,7 +63,8 @@ public class SetTurretAngleOdometryRelative extends Command {
         if (rX > tX) {
             desiredTheta -= 180;
         }
-        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta);
+
+        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta, robotAnglularVelocity);
         
     }
 

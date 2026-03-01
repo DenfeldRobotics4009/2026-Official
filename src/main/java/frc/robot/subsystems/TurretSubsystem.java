@@ -5,11 +5,14 @@ import org.photonvision.targeting.PhotonPipelineResult;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkClosedLoopController.ArbFFUnits;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Transform3d;
@@ -70,6 +73,7 @@ public class TurretSubsystem extends SubsystemBase{
     }
 
 
+    // get angle from turret camera to best target april tag
     public double getDesiredTurretAngle() {
         PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
         if (aimCameraResult.hasTargets()) {
@@ -80,7 +84,7 @@ public class TurretSubsystem extends SubsystemBase{
     }
 
 
-
+    // get id of best target
     public int getBestTargetTagID () {
         PhotonPipelineResult aimCameraResult = aimCamera.getLatestResult();
         if (aimCameraResult.hasTargets()) {
@@ -101,7 +105,7 @@ public class TurretSubsystem extends SubsystemBase{
         return flywheelSetpoint;
     }
 
-
+    // set flywheel velocity setpoint using closed loop controller
     public void setFlywheelSpeed(double targetSpeed){
         flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kMAXMotionVelocityControl);
     }
@@ -111,7 +115,7 @@ public class TurretSubsystem extends SubsystemBase{
         turretMotor.set(newspeed);
     }
 
-    @SuppressWarnings("unused")
+    // ensure our setpoint is within our degrees of rotation
     public double validateDegrees(double desiredrotation) {
         while(desiredrotation > TurretConstants.maxTurretAngleDegrees
          || desiredrotation < TurretConstants.minTurretAngleDegrees) {
@@ -127,10 +131,10 @@ public class TurretSubsystem extends SubsystemBase{
         return desiredrotation;
     }
 
-    public void setTurretOdometryRelativeSetpoint(double setpoint) {
+    public void setTurretOdometryRelativeSetpoint(double setpoint, double robotAnglularVelocity) {
         double setSetpoint = setpoint;
         double validDegrees = validateDegrees(setSetpoint);
-        turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);
+        turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition, ClosedLoopSlot.kSlot0, Constants.TurretConstants.rotationalFeedforwards * robotAnglularVelocity, ArbFFUnits.kPercentOut);
         SmartDashboard.putNumber("Turret Encoder value", validDegrees);
        // System.out.println("Setpoint: " + validDegrees);
     }

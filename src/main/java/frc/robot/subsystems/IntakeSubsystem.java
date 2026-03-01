@@ -9,15 +9,19 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import frc.robot.Configs;
+import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import frc.robot.Configs.Intake;
 
 
 public class IntakeSubsystem extends SubsystemBase{
     private SparkMax ArmMotor;
-    private SparkClosedLoopController rotationController;
-
     private SparkMax ArmfollowerMotor;
+
+    private PIDController armPidController;
+    private PIDController correctionPidController;
 
     private SparkMax FuelIntakingMotor;
     public IntakeAngle intakeTarget;
@@ -42,21 +46,23 @@ public class IntakeSubsystem extends SubsystemBase{
             Constants.IntakeConstants.ArmMotorID, 
             MotorType.kBrushless
         );
-        this.rotationController = ArmMotor.getClosedLoopController();
-        ArmMotor.configure(Configs.Intake.intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        this.armPidController = new PIDController(0.25, 0, 0.025);
+        ArmMotor.configure(Configs.Intake.armConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        armPidController.enableContinuousInput(0, 2*Math.PI);
+        // armPidController.setSetpoint(1.44);
+        // armPidController.setSetpoint(0.12);
+        intakeTarget = IntakeAngle.UP;
+        armPidController.setSetpoint(IntakeAngle.UP.getEncoderValue());
+        
 
         this.ArmfollowerMotor = new SparkMax(
             Constants.IntakeConstants.ArmFollowerMotorID,
             MotorType.kBrushless
         );
-        ArmfollowerMotor.configure(Configs.Intake.intakeFollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        // Make sure the follower is following the intake rotation motor ID, its inverted from the rotation motor
-        // if(!(ArmfollowerMotor.isFollower() 
-        // && ArmfollowerMotor.configAccessor.getFollowerModeLeaderId() == Constants.IntakeConstants.ArmMotorID
-        // && ArmfollowerMotor.configAccessor.getFollowerModeInverted() 
-        // && ArmfollowerMotor.configAccessor.getInverted())){
-        //     ERROR = true;
-        // }
+        this.correctionPidController = new PIDController(0.2, 0, 0);
+        correctionPidController.enableContinuousInput(0, 2*Math.PI);
+        ArmfollowerMotor.configure(Configs.Intake.armFollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
 
         this.FuelIntakingMotor = new SparkMax(
             Constants.IntakeConstants.FuelIntakingMotorID, 
@@ -76,10 +82,15 @@ public class IntakeSubsystem extends SubsystemBase{
     public double getArmMotorAbsoluteEncoderValue(){
         return ArmMotor.getAbsoluteEncoder().getPosition();
     }
+    public double getArmFollowerAbsoluteEncoderValue(){
+        return ArmfollowerMotor.getAbsoluteEncoder().getPosition();
+    }
 
-    // Controls the rotation of the intake
-    public void setIntakePositionSpeed(double speed){
-        ArmMotor.set(speed);
+    public double getArmMotorAppliedOutput() {
+        return ArmMotor.getAppliedOutput();
+    }
+    public double getArmFollowerMotorAppliedOutput() {
+        return ArmfollowerMotor.getAppliedOutput();
     }
 
   
@@ -101,12 +112,66 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void setIntakeTarget(IntakeAngle var){
         //sets the manipulator's target angle using an encoder and a setpoint
-        rotationController.setSetpoint(offset+var.manipulatorEncoderValue, ControlType.kPosition);
+        armPidController.setSetpoint(offset+var.getEncoderValue());
         intakeTarget = var;
+    }
+
+    // Controls the rotation of the intake, it also slimes out Owen
+    public void setIntakePositionSpeed(){
+
+        double armPower = armPidController.calculate(getArmMotorAbsoluteEncoderValue());
+        // if (getArmMotorAbsoluteEncoderValue() < 0.45) {
+        //     armPower = IntakeAngle.DOWN == intakeTarget ? Constants.IntakeConstants.armRotationSpeedDown : Constants.IntakeConstants.armRotationSpeedUp;
+        // }
+        double feedForward = Constants.IntakeConstants.armkF * Math.sin(getArmMotorAbsoluteEncoderValue()-.45);
+        double armOutputPower = armPower - feedForward;
+        if (getArmMotorAbsoluteEncoderValue() > 5 && armOutputPower < 0) {
+            ArmMotor.set(0);
+            System.out.println("1 STOP!!!");
+        } else if (getArmMotorAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmMotorAbsoluteEncoderValue() < 5 && armOutputPower > 0) {
+            ArmMotor.set(0);
+            System.out.println("2 STOP!!!");
+        } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
+        && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
+        && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
+            ArmMotor.set(feedForward);
+            System.out.println("3 STOP!!!");
+        } else if ((intakeTarget == IntakeAngle.UP && armOutputPower > 0 &&
+        (getArmMotorAbsoluteEncoderValue() < 0.1 && getArmMotorAbsoluteEncoderValue() > 5 )) ||
+        (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > 1.44) && getArmMotorAbsoluteEncoderValue() < 5))  {
+            ArmMotor.set(0);
+            System.out.println("4 STOP!!!");
+        } else {
+            ArmMotor.set(armOutputPower);
+        }
+
+        double correctionPower = correctionPidController.calculate(getArmFollowerAbsoluteEncoderValue(), getArmMotorAbsoluteEncoderValue());
+        double followerOutputPower = armPower - feedForward + correctionPower;
+        System.out.println(correctionPower);
+        if (getArmFollowerAbsoluteEncoderValue() > 5 && followerOutputPower < 0) {
+            ArmfollowerMotor.set(0);
+        } else if (getArmFollowerAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmFollowerAbsoluteEncoderValue() < 5 && followerOutputPower > 0) {
+            ArmfollowerMotor.set(0);
+        } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
+        && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
+        && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
+            ArmfollowerMotor.set(-feedForward + correctionPower);
+        } else if ((intakeTarget == IntakeAngle.UP && followerOutputPower > 0 &&
+        (getArmFollowerAbsoluteEncoderValue() < 0.1 && getArmFollowerAbsoluteEncoderValue() > 5 )) ||
+        (intakeTarget == IntakeAngle.DOWN && (getArmFollowerAbsoluteEncoderValue() > 1.44) && getArmFollowerAbsoluteEncoderValue() < 5)) {
+            ArmfollowerMotor.set(0);
+        } else {
+            ArmfollowerMotor.set(followerOutputPower);
+        }
+
     }
 
     // @Override
     public void periodic() { 
+        SmartDashboard.putNumber("Arm Motor Encoder Value", getArmMotorAbsoluteEncoderValue());
+        SmartDashboard.putNumber("Follower Motor Encoder Value", getArmFollowerAbsoluteEncoderValue());
+        SmartDashboard.putString("Intake Position", armPidController.getSetpoint()==Constants.IntakeConstants.enumIntakeDOWN? "down":"up");
+        setIntakePositionSpeed();
         System.out.println("Arm: " + ArmMotor.getAppliedOutput() + " Armfollower: " + ArmfollowerMotor.getAppliedOutput());
     }
 

@@ -80,10 +80,10 @@ public class RobotContainer {
 SmartDashboard.putData("Field", m_field);
     NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
-    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
+    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
-    NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake, 0.1));
+    NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
@@ -154,7 +154,11 @@ SmartDashboard.putData("Field", m_field);
 
     // Run Intake: operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;})
-      .whileTrue(new IntakeCommand(m_intake));
+      .whileTrue(new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
+  
+    // Fast Intake: operator left trigger
+    new JoystickButton(m_operatorController, Button.kA.value)
+      .whileTrue(new IntakeCommand(m_intake, 1));
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
@@ -173,10 +177,10 @@ SmartDashboard.putData("Field", m_field);
     ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
 
     // Auto-aim Turret: operator right bumper
-    new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
-        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    );
+    // new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
+    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
+    //     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    // );
 
     // Spin Turret CCW: operator x
     new JoystickButton(m_operatorController, Button.kX.value).whileTrue(
@@ -193,11 +197,15 @@ SmartDashboard.putData("Field", m_field);
     );
 
     // // Toggle Intake: operator down dpad
-    // m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
-    //   new ToggleIntakePosition()
-    // );
+    m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
+      new ToggleIntakePosition()
+    );
 
     // Driver Controls
+
+  new Trigger(() -> {return m_driverController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
+  );
 
     // Precision mode: driver right bumper
     new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
@@ -211,37 +219,37 @@ SmartDashboard.putData("Field", m_field);
 
     // Auto Align
     // Left: driver x button
-      try {
-        new JoystickButton(m_driverController, Button.kX.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kX.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
-    // Center: driver y button
-      try {
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    // // Center: driver y button
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kY.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
-    // Right: driver b button
-      try {
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    // // Right: driver b button
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kB.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
       // Cancel auto align - driver A
       // new JoystickButton(m_driverController, Button.kA.value).whileTrue(

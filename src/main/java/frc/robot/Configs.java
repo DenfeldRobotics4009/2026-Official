@@ -127,21 +127,22 @@ public final class Configs {
         }
 
         public static final class Intake {
-                public static final SparkMaxConfig intakeConfig = new SparkMaxConfig();
-                public static final SparkMaxConfig intakeFollowerConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig armConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig armFollowerConfig = new SparkMaxConfig();
 
                 static {
-                        intakeConfig.closedLoop
-                        .pid(0.05, 0, 0); // TODO: tune
-                        intakeConfig.inverted(false);
+                        armConfig.inverted(false);
 
-                        intakeConfig.absoluteEncoder
-                        .inverted(false)
+                        armConfig.absoluteEncoder
+                        .positionConversionFactor(2 * Math.PI)
+                        .inverted(true)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
                         .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
-                        
-                        intakeFollowerConfig.follow(Constants.IntakeConstants.ArmMotorID);
-                        intakeFollowerConfig.absoluteEncoder
+
+                        armFollowerConfig.inverted(true);
+
+                        armFollowerConfig.absoluteEncoder
+                        .positionConversionFactor(2 * Math.PI)
                         .inverted(true)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
                         .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);

@@ -39,7 +39,6 @@ import org.littletonrobotics.junction.AutoLogOutput;
 public class DriveTrain extends SubsystemBase {
 
   public Field2d m_field = new Field2d(); 
-  public Field2d newField = new Field2d(); 
   private static DriveTrain instance;
 
     public static  DriveTrain getInstance() {
@@ -224,6 +223,7 @@ public void driveRobotRelative(ChassisSpeeds speed) {
         },
     pose);
   }
+  
 
 
   /**
@@ -236,10 +236,6 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    *                      field.
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
-
-    // slower speed for testing
-    xSpeed = xSpeed * 0.5;
-    ySpeed = ySpeed * 0.5;
 
    if (precisionMode) {
       xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
