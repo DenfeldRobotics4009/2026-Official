@@ -158,7 +158,7 @@ SmartDashboard.putData("Field", m_field);
   
     // Fast Intake: operator left trigger
     new JoystickButton(m_operatorController, Button.kA.value)
-      .whileTrue(new IntakeCommand(m_intake, 1));
+      .whileTrue(new IntakeCommand(m_intake, -1));
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})

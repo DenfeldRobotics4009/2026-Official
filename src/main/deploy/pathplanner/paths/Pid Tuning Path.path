@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.0,
-        "y": 6.0
+        "x": 4.310770328095969,
+        "y": 0.8326818830305001
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.0,
-        "y": 6.0
+        "x": 5.310770328095971,
+        "y": 0.8326818830305001
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.0,
-        "y": 6.0
+        "x": 4.6342368045581654,
+        "y": 4.0414693295354915
       },
       "prevControl": {
-        "x": 2.0,
-        "y": 6.0
+        "x": 3.6342368045581654,
+        "y": 4.0414693295354915
       },
       "nextControl": null,
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Robot Tuning",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 180.0
   },
   "useDefaultConstraints": true
 }
