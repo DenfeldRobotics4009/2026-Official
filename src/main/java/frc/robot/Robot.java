@@ -44,12 +44,12 @@ public class Robot extends TimedRobot {
         () -> {
         UsbCamera camera0 = CameraServer.startAutomaticCapture(0);
         //UsbCamera camera1 = CameraServer.startAutomaticCapture(1);
-        camera0.setResolution(640, 480);
+        camera0.setResolution(320, 240);
         //camera1.setResolution(640, 480);
 
         CvSink cvSink0 = CameraServer.getVideo(camera0);
         //CvSink cvSink1 = CameraServer.getVideo(camera1);
-        CvSource outputStream = CameraServer.putVideo("Rectangle", 640, 480);
+        CvSource outputStream = CameraServer.putVideo("Rectangle", 320, 240);
 
         Mat mat = new Mat();
 

@@ -172,6 +172,7 @@ public class IntakeSubsystem extends SubsystemBase{
         SmartDashboard.putNumber("Follower Motor Encoder Value", getArmFollowerAbsoluteEncoderValue());
         SmartDashboard.putString("Intake Position", armPidController.getSetpoint()==Constants.IntakeConstants.enumIntakeDOWN? "down":"up");
         setIntakePositionSpeed();
+
         System.out.println("Arm: " + ArmMotor.getAppliedOutput() + " Armfollower: " + ArmfollowerMotor.getAppliedOutput());
     }
 

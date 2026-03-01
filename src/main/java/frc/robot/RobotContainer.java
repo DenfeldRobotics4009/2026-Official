@@ -9,11 +9,13 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
+import frc.robot.commands.ProfileShootingCommand;
 import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
 import frc.robot.commands.ToggleClimberTargetCommand;
@@ -90,7 +92,9 @@ SmartDashboard.putData("Field", m_field);
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, 0));
-
+    SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
+    SmartDashboard.putNumber("Distance to Hub", 0);
+    
 
     // Configure the button bindings
     configureButtonBindings();
@@ -120,24 +124,29 @@ SmartDashboard.putData("Field", m_field);
 
     // TESTING CONTROLS
 
+    new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
+      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
+
     // AGITATOR MOTOR
-    new JoystickButton(m_testController, Button.kA.value).whileTrue(
-      new SpinAgitatorCommand(m_agitatorSubsystem,
-      Constants.AgitatorConstants.agitatorSpeed
-    ));
+    // new JoystickButton(m_testController, Button.kA.value).whileTrue(
+    //   new SpinAgitatorCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.agitatorSpeed
+    // ));
 
-        // KICKER MOTOR
-    new JoystickButton(m_testController, Button.kB.value).whileTrue(
-      new SpinKickerCommand(m_agitatorSubsystem,
-      Constants.AgitatorConstants.kickerSpeed
-    ));
+    //     // KICKER MOTOR
+    // new JoystickButton(m_testController, Button.kB.value).whileTrue(
+    //   new SpinKickerCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.kickerSpeed
+    // ));
 
 
-        // ASSISTOR MOTOR
-    new JoystickButton(m_testController, Button.kX.value).whileTrue(
-      new SpinAssistorCommand(m_agitatorSubsystem,
-      Constants.AgitatorConstants.assistorSpeed
-    ));
+    //     // ASSISTOR MOTOR
+    // new JoystickButton(m_testController, Button.kX.value).whileTrue(
+    //   new SpinAssistorCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.assistorSpeed
+    // ));
 
 
   // new Trigger(() -> {return m_testController.getRightTriggerAxis() >= 0.1;}).whileTrue(
@@ -157,8 +166,8 @@ SmartDashboard.putData("Field", m_field);
       .whileTrue(new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
   
     // Fast Intake: operator left trigger
-    new JoystickButton(m_operatorController, Button.kA.value)
-      .whileTrue(new IntakeCommand(m_intake, -1));
+    // new JoystickButton(m_operatorController, Button.kA.value)
+    //   .whileTrue(new IntakeCommand(m_intake, -1));
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
@@ -175,6 +184,11 @@ SmartDashboard.putData("Field", m_field);
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
       new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
     ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
+
+    // new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
+    //   new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+    //   getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    // );
 
     // Auto-aim Turret: operator right bumper
     // new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(

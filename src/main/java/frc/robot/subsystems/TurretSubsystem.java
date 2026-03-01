@@ -134,8 +134,9 @@ public class TurretSubsystem extends SubsystemBase{
     public void setTurretOdometryRelativeSetpoint(double setpoint, double robotAnglularVelocity) {
         double setSetpoint = setpoint;
         double validDegrees = validateDegrees(setSetpoint);
-        turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition, ClosedLoopSlot.kSlot0, Constants.TurretConstants.rotationalFeedforwards * robotAnglularVelocity, ArbFFUnits.kPercentOut);
-        SmartDashboard.putNumber("Turret Encoder value", validDegrees);
+        
+        // turretMotorClosedLoopController.setSetpoint(validDegrees, ControlType.kPosition);// ClosedLoopSlot.kSlot0, Constants.TurretConstants.rotationalFeedforwards * robotAnglularVelocity, ArbFFUnits.kPercentOut);
+        SmartDashboard.putNumber("Turret Target", validDegrees + DriveTrain.getInstance().getHeading());
        // System.out.println("Setpoint: " + validDegrees);
     }
 
@@ -221,7 +222,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     private void calculateHypotenuse() {
         double xDisSqr = Math.pow(xDistance,2);
-        double yDisSqr = Math.pow(xDistance,2);
+        double yDisSqr = Math.pow(yDistance,2);
         hypotenuseDistance = Math.sqrt(xDisSqr+yDisSqr);
     }
 

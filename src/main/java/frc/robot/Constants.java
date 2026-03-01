@@ -119,13 +119,13 @@ public final class Constants {
     public static final double enumIntakeUP = 0.12;
     public static final double enumIntakeDOWN = 1.44; 
     
-    public static final double intakeSpeed = -.6;
+    public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
 
     public static final double armRotationSpeedDown = 0.08;
     public static final double armRotationSpeedUp = -0.2;
 
-    public static final double armkF = 0.12; // TODO: tune
+    public static final double armkF = 0.14; // TODO: tune
     public static final double armOffsetTolerance = 0.1;
   }
   public static final class OIConstants {
@@ -167,15 +167,17 @@ public final class Constants {
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
+    public static final double turretOffsetX = 0.1715;
+    public static final double turretOffsety = -0.1745;
 
     public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
-    public static final double startAngle = 83.373;
+    public static final double startAngle = 0;
     // Min and max must be greater then 360 degrees away
-    public static final double maxTurretAngleDegrees = 83.373;
-    public static final double minTurretAngleDegrees = -262.33;
-    public static final double turretDeadzone = 15;
+    public static final double maxTurretAngleDegrees = 80;//83.373;
+    public static final double minTurretAngleDegrees = -258;//-262.33;
+    public static final double turretDeadzone = 22;//15;
     public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
     public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
     public static final double shotTimeSeconds = 1;

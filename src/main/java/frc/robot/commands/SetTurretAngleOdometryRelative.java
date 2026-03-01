@@ -9,6 +9,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class SetTurretAngleOdometryRelative extends Command {
@@ -38,7 +39,7 @@ public class SetTurretAngleOdometryRelative extends Command {
         double robotAnglularVelocity = currentRobotSpeeds.omegaRadiansPerSecond;
         double shotTimeSecondsConst = Constants.TurretConstants.shotTimeSeconds;
         Transform2d offsetPose2d = new Transform2d(robotXSpeed*shotTimeSecondsConst, robotYSpeed*shotTimeSecondsConst, new Rotation2d());
-        targetPose = targetPose.plus(offsetPose2d.times(-1));
+       // targetPose = targetPose.plus(offsetPose2d.times(-1));
 
 
 
@@ -63,8 +64,9 @@ public class SetTurretAngleOdometryRelative extends Command {
         if (rX > tX) {
             desiredTheta -= 180;
         }
-
-        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta, robotAnglularVelocity);
+        SmartDashboard.putNumber("Desired Theta",desiredTheta);
+        SmartDashboard.putNumber("Turret Encoder Value", m_turretSubsystem.getTurretEncoderValue());
+        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta, 0);
         
     }
 
