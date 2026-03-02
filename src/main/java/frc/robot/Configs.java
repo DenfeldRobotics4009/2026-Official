@@ -30,12 +30,6 @@ public final class Configs {
                         shooterFlywheelConfig.encoder.velocityConversionFactor(1);
                         shooterFlywheelConfig.encoder.positionConversionFactor(1);
                        
-
-                        // Turret configs
-                        turretRotationConfig.closedLoop
-                        //Delete .feedbacksensor if not using absolute encoder
-                                .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .pid(0.022, 0, 0.00015); // TODO: tune
                         turretRotationConfig.inverted(true);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)

@@ -62,7 +62,7 @@ public class RobotContainer {
   private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
   @SuppressWarnings("unused")
-  private final Vision m_vision = new Vision(null);
+  private final Vision m_vision = Vision.getInstance();
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
 

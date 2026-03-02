@@ -33,41 +33,27 @@ public class SetTurretAngleOdometryRelative extends Command {
     public void execute() {
         Pose2d currentRobotPose2d = m_driveTrain.getPose();
         ChassisSpeeds currentRobotSpeeds = m_driveTrain.getRobotRelativeSpeeds();
-
+        
         double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond;
         double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond;
-        double robotAnglularVelocity = currentRobotSpeeds.omegaRadiansPerSecond;
-        double shotTimeSecondsConst = Constants.TurretConstants.shotTimeSeconds;
-        Transform2d offsetPose2d = new Transform2d(robotXSpeed*shotTimeSecondsConst, robotYSpeed*shotTimeSecondsConst, new Rotation2d());
-       // targetPose = targetPose.plus(offsetPose2d.times(-1));
+        double shotTime = Constants.TurretConstants.shotTimeSeconds;
+
+        Translation2d robotDisplacement = new Translation2d(robotXSpeed * shotTime, robotYSpeed * shotTime);
+        Translation2d fieldDisplacement = robotDisplacement.rotateBy(currentRobotPose2d.getRotation());
+
+        Translation2d leadAdjustedTarget = targetPose.getTranslation().minus(fieldDisplacement);
 
 
 
         // Calculate desired angle by subtracting robot theta from target theta.
-        double tY = targetPose.getY();
-        double tX = targetPose.getX();
-        double rY = DriveTrain.getInstance().getPose().getY();
-        double rX = DriveTrain.getInstance().getPose().getX();
+        double tY = leadAdjustedTarget.getY();
+        double tX = leadAdjustedTarget.getX();
+        double rY = currentRobotPose2d.getY();
+        double rX = currentRobotPose2d.getX();
 
-        double tTheta = Math.toDegrees(Math.atan((tY - rY) / (tX - rX)));
-        double rTheta = currentRobotPose2d.getRotation().getDegrees();
+        double hubDirectionFieldOrientated = Math.toDegrees(Math.atan2(tY - rY, tX - rX)); // -180..180
 
-        double desiredTheta;
-
-        if (rTheta >= 0) {
-            desiredTheta = tTheta - rTheta;
-        } else {
-            desiredTheta = tTheta + rTheta;
-        }
-
-        // desired angle flips 180 degrees if robot x is greater than target x
-        if (rX > tX) {
-            desiredTheta -= 180;
-        }
-        SmartDashboard.putNumber("Desired Theta",desiredTheta);
-        SmartDashboard.putNumber("Turret Encoder Value", m_turretSubsystem.getTurretEncoderValue());
-        m_turretSubsystem.setTurretOdometryRelativeSetpoint(desiredTheta, 0);
-        
+        m_turretSubsystem.setFieldRelativeSetpoint(hubDirectionFieldOrientated);
     }
 
     @Override

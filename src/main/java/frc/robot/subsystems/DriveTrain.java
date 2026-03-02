@@ -76,18 +76,7 @@ public class DriveTrain extends SubsystemBase {
   private final SwerveDrivePoseEstimator poseEstimator;
   
   // The gyro sensor
-  private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI, 100);
-@AutoLogOutput
-  // Odometry class for tracking robot pose
-  SwerveDriveOdometry m_odometry = new SwerveDriveOdometry(
-      DriveConstants.kDriveKinematics,
-      Rotation2d.fromDegrees(-m_gyro.getAngle()),
-      new SwerveModulePosition[] {
-          m_frontLeft.getPosition(),
-          m_frontRight.getPosition(),
-          m_rearLeft.getPosition(),
-          m_rearRight.getPosition()
-      });
+  private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
 
   /** Creates a new DriveSubsystem. */
   public DriveTrain() {
@@ -98,12 +87,12 @@ public class DriveTrain extends SubsystemBase {
     // estimate converges to the vision measurement. This should depend on the vision measurement
     // noise
     // and how many or how frequently vision measurements are applied to the pose estimator.
-    var stateStdDevs = VecBuilder.fill(0.1, 0.1, 0.1);
-    var visionStdDevs = VecBuilder.fill(1, 1, 1);
+    var stateStdDevs = VecBuilder.fill(0.05, 0.05, 0.05);
+    var visionStdDevs = VecBuilder.fill(2, 2, 3);
     poseEstimator =
             new SwerveDrivePoseEstimator(
                     Constants.DriveConstants.kDriveKinematics,
-                    getGyroYaw(),
+                    getHeadingAsRotation2D(),
                     getModulePositions(),
                     new Pose2d(),
                     stateStdDevs,
@@ -119,8 +108,8 @@ public class DriveTrain extends SubsystemBase {
             this::getRobotRelativeSpeeds, // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
             (speeds, feedforwards) -> driveRobotRelative(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also optionally outputs individual module feedforwards
             new PPHolonomicDriveController( // PPHolonomicController is the built in path following controller for holonomic drive trains
-                    new PIDConstants(3.68, 0.0, 0.000000001), // Translation PID constants
-                    new PIDConstants(0.1, 0.0, 0) // Rotation PID constants
+                    new PIDConstants(5, 0.0, 0), // Translation PID constants
+                    new PIDConstants(5, 0.0, 0) // Rotation PID constants
             ),
             config, // The robot configuration
             () -> {
@@ -147,21 +136,11 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void periodic() {
     // Update the odometry in the periodic block
-    m_odometry.update(
-        Rotation2d.fromDegrees(-m_gyro.getAngle()),
-        new SwerveModulePosition[] {
-            m_frontLeft.getPosition(),
-            m_frontRight.getPosition(),
-            m_rearLeft.getPosition(),
-            m_rearRight.getPosition()
-        });
-    SmartDashboard.putNumber("GetGyroYaw", getGyroYaw().getDegrees());
-    SmartDashboard.putNumber("GetHeading", getHeading());
     SmartDashboard.putData("Field", m_field);
     m_field.setRobotPose(getPose().getX(), getPose().getY(), new Rotation2d(getHeading()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
-      poseEstimator.update(getGyroYaw(), getModulePositions());
+      poseEstimator.update(getHeadingAsRotation2D(), getModulePositions());
 
 
       /** Log various drivetrain values to the dashboard. */
@@ -169,16 +148,7 @@ public class DriveTrain extends SubsystemBase {
       Pose2d pose = getPose();
       SmartDashboard.putNumber(table + "X", pose.getX());
       SmartDashboard.putNumber(table + "Y", pose.getY());
-      SmartDashboard.putNumber(table + "Heading", getGyroYaw().getDegrees());
-      // ChassisSpeeds chassisSpeeds = Constants.DriveConstants.kDriveKinematics.toChassisSpeeds(null);
-      // SmartDashboard.putNumber(table + "VX", chassisSpeeds.vxMetersPerSecond);
-      // SmartDashboard.putNumber(table + "VY", chassisSpeeds.vyMetersPerSecond);
-      // SmartDashboard.putNumber(
-      //         table + "Omega Degrees", Math.toDegrees(chassisSpeeds.omegaRadiansPerSecond));
-      // SmartDashboard.putNumber(table + "Target VX", targetChassisSpeeds.vxMetersPerSecond);
-      // SmartDashboard.putNumber(table + "Target VY", targetChassisSpeeds.vyMetersPerSecond);
-      // SmartDashboard.putNumber(
-      //         table + "Target Omega Degrees", Math.toDegrees(targetChassisSpeeds.omegaRadiansPerSecond));
+      SmartDashboard.putNumber(table + "Heading", getHeading());
   }
 
 public void driveRobotRelative(ChassisSpeeds speed) {
@@ -283,13 +253,6 @@ public void driveRobotRelative(ChassisSpeeds speed) {
       };
     }
 
-
-
-    /** Raw gyro yaw (this may not match the field heading!). */
-    public Rotation2d getGyroYaw() {
-        return m_gyro.getRotation2d().times(-1);
-    }
-
   /** Resets the drive encoders to currently read a position of 0. */
   public void resetEncoders() {
     m_frontLeft.resetEncoders();
@@ -314,13 +277,17 @@ public void driveRobotRelative(ChassisSpeeds speed) {
     m_gyro.reset();
   }
 
+
+  public Rotation2d getHeadingAsRotation2D() {
+    return Rotation2d.fromDegrees(getHeading());
+  }
   /**
    * Returns the heading of the robot.
    *
    * @return the robot's heading in degrees, from -180 to 180
    */
   public double getHeading() {
-    return Rotation2d.fromDegrees(-m_gyro.getAngle()).getDegrees();
+    return m_gyro.getAngle() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 
   /**
@@ -329,7 +296,7 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    * @return The turn rate of the robot, in degrees per second
    */
   public double getTurnRate() {
-    return -m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
+    return m_gyro.getRate() * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 
   public boolean setPrecisionMode(boolean precisionMode) {

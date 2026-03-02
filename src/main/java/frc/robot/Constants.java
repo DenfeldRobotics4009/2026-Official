@@ -36,21 +36,20 @@ import edu.wpi.first.math.util.Units;
  */
 public final class Constants {
       public static class Vision {
-        public static final String kCameraName = "YOUR CAMERA NAME";
         // Camera transforms from robot center
-        public static final Transform3d kRobotToCam1 = //TODO: find transformations
+        public static final Transform3d kRobotToCam1 = 
                 new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
         public static final Transform3d kRobotToCam2 =
                 new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
-                AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
+                AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
 
         // The standard deviations of our vision estimated poses, which affect correction rate
         // (Fake values. Experiment and determine estimation noise on an actual robot.)
-        public static final Matrix<N3, N1> kSingleTagStdDevs = VecBuilder.fill(4, 4, 8);
-        public static final Matrix<N3, N1> kMultiTagStdDevs = VecBuilder.fill(0.5, 0.5, 1);
+        public static final Matrix<N3, N1> kSingleTagStdDevs = VecBuilder.fill(8, 8, 16);
+        public static final Matrix<N3, N1> kMultiTagStdDevs = VecBuilder.fill(0.5, 0.5, 4); 
     }
 
     
@@ -174,10 +173,17 @@ public final class Constants {
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
-    // Min and max must be greater then 360 degrees away
+
+    public static final double maxTurretSpeed = 0.5; // TODO: tune
     public static final double maxTurretAngleDegrees = 80;//83.373;
     public static final double minTurretAngleDegrees = -258;//-262.33;
-    public static final double turretDeadzone = 22;//15;
+    public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
+
+    public static final Transform3d turretToCamera = new Transform3d(
+        new Translation3d(0.0, 0.127, 0.0), 
+        new Rotation3d(Math.toRadians(-10.0), 0.0, 0.0) 
+    );
+
     public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
     public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
     public static final double shotTimeSeconds = 1;
