@@ -142,7 +142,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     private void calculateTurretMotion(){
         double turretPower = turretPidController.calculate(getTurretEncoderValue());
-        turretPower = Math.max(-TurretConstants.maxTurretSpeed, Math.min(TurretConstants.maxTurretSpeed, turretPower));
+        turretPower = Math.max(-Turre   qqqqqqqqqqqqqqqqqqqqqqqqqtConstants.maxTurretSpeed, Math.min(TurretConstants.maxTurretSpeed, turretPower));
 
         if(getTurretEncoderValue() > Constants.TurretConstants.maxTurretAngleDegrees - 2 && turretPower > 0) {
             setTurretSpeed(0);
