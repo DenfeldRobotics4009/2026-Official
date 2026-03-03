@@ -11,11 +11,13 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ProfileShootingCommand;
+import frc.robot.commands.RaiseIntakeForShootinCommand;
 import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
 import frc.robot.commands.ToggleClimberTargetCommand;
@@ -25,6 +27,7 @@ import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -160,14 +163,7 @@ SmartDashboard.putData("Field", m_field);
 
 
     // Operator Controls
-
-    // Run Intake: operator left trigger
-    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;})
-      .whileTrue(new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
-  
-    // Fast Intake: operator left trigger
-    // new JoystickButton(m_operatorController, Button.kA.value)
-    //   .whileTrue(new IntakeCommand(m_intake, -1));
+    // TODO: Add Buttons For Climber Up & Down
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
@@ -176,25 +172,18 @@ SmartDashboard.putData("Field", m_field);
         Constants.AgitatorConstants.agitatorSpeed,
         Constants.AgitatorConstants.assistorSpeed
       ));
-    // new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
-    //   .whileTrue(new ManualIntakeCommand(m_intake, 0.2)
-    // );
+  
+    // Rev Flywheel: Operator left trigger
+    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
+      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
 
-    // Rev Flywheel: operator left bumper
-    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
-    ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
-
-    // new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
-    //   new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-    //   getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    // );
-
-    // Auto-aim Turret: operator right bumper
-    // new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
-    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
-    //     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    // );
+    // AutoAim Turret: Operator A
+    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
+        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
 
     // Spin Turret CCW: operator x
     new JoystickButton(m_operatorController, Button.kX.value).whileTrue(
@@ -205,15 +194,16 @@ SmartDashboard.putData("Field", m_field);
       new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
 
-    // Toggle Climber: operator up dpad
-    m_controlsSubsystem.getOperatePOVTrigger(0).onTrue(
-      new ToggleClimberTargetCommand()
-    );
 
-    // // Toggle Intake: operator down dpad
-    m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
+    // // Toggle Intake: operator left dpad
+    m_controlsSubsystem.getOperatePOVTrigger(270).onTrue(
       new ToggleIntakePosition()
     );
+    // // Toggle Intake WHILE SHOOTING: operator right dpad
+    m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
+      new RaiseIntakeForShootinCommand()
+    );
+
 
     // Driver Controls
 

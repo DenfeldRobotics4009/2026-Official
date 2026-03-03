@@ -26,7 +26,6 @@ public class ProfileShootingCommand extends Command {
         shotProfileMap.put(4.26, 3275.0);
         shotProfileMap.put(3.01, 2850.0);
 
-        addRequirements(m_turretSubsystem);
     }
     @Override
     public void end(boolean interrupted) {

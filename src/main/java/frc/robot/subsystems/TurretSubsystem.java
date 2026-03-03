@@ -70,7 +70,7 @@ public class TurretSubsystem extends SubsystemBase{
         turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         turretMotor.getAlternateEncoder().setPosition(Constants.TurretConstants.startAngle);
 
-        turretPidController = new PIDController(0, 0, 0);
+        turretPidController = new PIDController(0.02, 0, 0.000375);
         
     }
 
@@ -105,6 +105,7 @@ public class TurretSubsystem extends SubsystemBase{
 
         SmartDashboard.putNumber("Target Flywheel Speed", Constants.TurretConstants.flywheelTargetSpeed);
         SmartDashboard.putNumber("Turret Encoder value", getTurretEncoderValue());
+        SmartDashboard.putNumber("Turret SetPoint", turretPidController.getSetpoint());
     }
     // ensure our setpoint is within our degrees of rotation in constants
     public double validateDegrees(double desiredrotation) {
@@ -152,6 +153,7 @@ public class TurretSubsystem extends SubsystemBase{
             setTurretSpeed(0);
             return;
         }
+        SmartDashboard.putNumber("Turret Power", turretPower);
         setTurretSpeed(turretPower);
     }
 

@@ -115,8 +115,9 @@ public final class Constants {
     public static final int ArmMotorID = 11;
     public static final int ArmFollowerMotorID = 10;
     public static final int FuelIntakingMotorID = 12; 
-    public static final double enumIntakeUP = 0.12;
-    public static final double enumIntakeDOWN = 1.44; 
+    public static final double enumIntakeUP = 0.05;
+    public static final double enumIntakeDOWN = 1.15; 
+    public static final double enumIntakeMiddle = 1;
     
     public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
@@ -124,7 +125,7 @@ public final class Constants {
     public static final double armRotationSpeedDown = 0.08;
     public static final double armRotationSpeedUp = -0.2;
 
-    public static final double armkF = 0.14; // TODO: tune
+    public static final double armkF = 0.175; // TODO: tune
     public static final double armOffsetTolerance = 0.1;
   }
   public static final class OIConstants {
@@ -174,7 +175,7 @@ public final class Constants {
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
 
-    public static final double maxTurretSpeed = 0.5; // TODO: tune
+    public static final double maxTurretSpeed = 0.4; // TODO: tune
     public static final double maxTurretAngleDegrees = 80;//83.373;
     public static final double minTurretAngleDegrees = -258;//-262.33;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
@@ -184,7 +185,7 @@ public final class Constants {
         new Rotation3d(Math.toRadians(-10.0), 0.0, 0.0) 
     );
 
-    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
+    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.71), new Rotation2d());
     public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;

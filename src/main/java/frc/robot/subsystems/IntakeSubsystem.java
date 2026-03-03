@@ -100,7 +100,8 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public enum IntakeAngle{
         DOWN(Constants.IntakeConstants.enumIntakeDOWN),
-        UP(Constants.IntakeConstants.enumIntakeUP);
+        UP(Constants.IntakeConstants.enumIntakeUP),
+        MIDDLE(Constants.IntakeConstants.enumIntakeMiddle);
         double manipulatorEncoderValue;
         IntakeAngle(double val){
             this.manipulatorEncoderValue = val;
@@ -120,44 +121,43 @@ public class IntakeSubsystem extends SubsystemBase{
     public void setIntakePositionSpeed(){
 
         double armPower = armPidController.calculate(getArmMotorAbsoluteEncoderValue());
-        // if (getArmMotorAbsoluteEncoderValue() < 0.45) {
-        //     armPower = IntakeAngle.DOWN == intakeTarget ? Constants.IntakeConstants.armRotationSpeedDown : Constants.IntakeConstants.armRotationSpeedUp;
-        // }
+        // double armPower = 0;
+
         double feedForward = Constants.IntakeConstants.armkF * Math.sin(getArmMotorAbsoluteEncoderValue()-.45);
         double armOutputPower = armPower - feedForward;
         if (getArmMotorAbsoluteEncoderValue() > 5 && armOutputPower < 0) {
             ArmMotor.set(0);
-            System.out.println("1 STOP!!!");
+            
         } else if (getArmMotorAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmMotorAbsoluteEncoderValue() < 5 && armOutputPower > 0) {
-            ArmMotor.set(0);
-            System.out.println("2 STOP!!!");
+            ArmMotor.set(-feedForward);
+           
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
-            ArmMotor.set(feedForward);
-            System.out.println("3 STOP!!!");
-        } else if ((intakeTarget == IntakeAngle.UP && armOutputPower > 0 &&
-        (getArmMotorAbsoluteEncoderValue() < 0.1 && getArmMotorAbsoluteEncoderValue() > 5 )) ||
-        (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > 1.44) && getArmMotorAbsoluteEncoderValue() < 5))  {
+            ArmMotor.set(-feedForward);
+            
+        } else if ((intakeTarget == IntakeAngle.UP && armOutputPower < 0 &&
+        (getArmMotorAbsoluteEncoderValue() < 0.05 || getArmMotorAbsoluteEncoderValue() > 5 )) ||
+        (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > 1.6) && getArmMotorAbsoluteEncoderValue() < 5))  {
             ArmMotor.set(0);
-            System.out.println("4 STOP!!!");
+           
         } else {
             ArmMotor.set(armOutputPower);
         }
 
         double correctionPower = correctionPidController.calculate(getArmFollowerAbsoluteEncoderValue(), getArmMotorAbsoluteEncoderValue());
         double followerOutputPower = armPower - feedForward + correctionPower;
-        System.out.println(correctionPower);
+        
         if (getArmFollowerAbsoluteEncoderValue() > 5 && followerOutputPower < 0) {
             ArmfollowerMotor.set(0);
         } else if (getArmFollowerAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmFollowerAbsoluteEncoderValue() < 5 && followerOutputPower > 0) {
-            ArmfollowerMotor.set(0);
+            ArmfollowerMotor.set(-feedForward);
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(-feedForward + correctionPower);
-        } else if ((intakeTarget == IntakeAngle.UP && followerOutputPower > 0 &&
-        (getArmFollowerAbsoluteEncoderValue() < 0.1 && getArmFollowerAbsoluteEncoderValue() > 5 )) ||
+        } else if ((intakeTarget == IntakeAngle.UP && followerOutputPower < 0 &&
+        (getArmFollowerAbsoluteEncoderValue() < 0.05 || getArmFollowerAbsoluteEncoderValue() > 5 )) ||
         (intakeTarget == IntakeAngle.DOWN && (getArmFollowerAbsoluteEncoderValue() > 1.44) && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(0);
         } else {
@@ -173,7 +173,7 @@ public class IntakeSubsystem extends SubsystemBase{
         SmartDashboard.putString("Intake Position", armPidController.getSetpoint()==Constants.IntakeConstants.enumIntakeDOWN? "down":"up");
         setIntakePositionSpeed();
 
-        System.out.println("Arm: " + ArmMotor.getAppliedOutput() + " Armfollower: " + ArmfollowerMotor.getAppliedOutput());
+        // System.out.println("Arm: " + ArmMotor.getAppliedOutput() + " Armfollower: " + ArmfollowerMotor.getAppliedOutput());
     }
 
 }
