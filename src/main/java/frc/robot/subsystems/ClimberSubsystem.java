@@ -14,11 +14,11 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class ClimberSubsystem extends SubsystemBase {
     private SparkMax climberMotor;
     private static ClimberSubsystem instance;
-    private SparkClosedLoopController climberClosedLoopController;
+    // private SparkClosedLoopController climberClosedLoopController;
 
-    private double offset = 0;
-    public ClimberSetpoint climberTarget;
-    SlewRateLimiter climberRampRate = new SlewRateLimiter(2);
+    // private double offset = 0;
+    // public ClimberSetpoint climberTarget;
+    // SlewRateLimiter climberRampRate = new SlewRateLimiter(2);
 
     public static ClimberSubsystem getInstance() {
         if(instance == null){
@@ -30,32 +30,36 @@ public class ClimberSubsystem extends SubsystemBase {
     public ClimberSubsystem() {
         this.climberMotor = new SparkMax(
             Constants.ClimberConstants.ClimberMotorID, MotorType.kBrushless);
-        this.climberClosedLoopController = climberMotor.getClosedLoopController();
+        // this.climberClosedLoopController = climberMotor.getClosedLoopController();
         climberMotor.configure(Configs.Climber.climberConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
-    public double getclimberEncoderValue() {
-        return climberMotor.getEncoder().getPosition();
+    public void setClimberSpeed(double speed) {
+        climberMotor.set(speed);
     }
 
-    public enum ClimberSetpoint {
-        DOWN(Constants.ClimberConstants.enumClimberDOWN),
-        UP(Constants.ClimberConstants.enumClimberUP);
-        double climberEncoderValue;
-        ClimberSetpoint(double val) {
-            this.climberEncoderValue = val;
-        }
-        public double getEncoderValue() {
-            return climberEncoderValue;
-        }
-    }
+    // public double getclimberEncoderValue() {
+    //     return climberMotor.getEncoder().getPosition();
+    // }
+
+    // public enum ClimberSetpoint {
+    //     DOWN(Constants.ClimberConstants.enumClimberDOWN),
+    //     UP(Constants.ClimberConstants.enumClimberUP);
+    //     double climberEncoderValue;
+    //     ClimberSetpoint(double val) {
+    //         this.climberEncoderValue = val;
+    //     }
+    //     public double getEncoderValue() {
+    //         return climberEncoderValue;
+    //     }
+    // }
 
 
-    public void setClimberTarget(ClimberSetpoint var){
-    // Sets our climber target by adding offset to the current encoder value.
-    climberClosedLoopController.setSetpoint(offset+var.climberEncoderValue, ControlType.kPosition);
-    climberTarget = var;
-    }
+    // public void setClimberTarget(ClimberSetpoint var){
+    // // Sets our climber target by adding offset to the current encoder value.
+    // climberClosedLoopController.setSetpoint(offset+var.climberEncoderValue, ControlType.kPosition);
+    // climberTarget = var;
+    // }
 
     // public void periodic(){
     // }

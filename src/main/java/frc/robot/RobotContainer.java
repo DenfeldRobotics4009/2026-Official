@@ -18,9 +18,9 @@ import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ProfileShootingCommand;
 import frc.robot.commands.RaiseIntakeForShootinCommand;
+import frc.robot.commands.SetClimberSpeedCommand;
 import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
-import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.IntakeSubsystem;
@@ -42,6 +42,7 @@ import frc.robot.commands.SpinAgitatorCommand;
 import frc.robot.commands.SpinKickerCommand;
 import frc.robot.commands.SpinAssistorCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
+import frc.robot.subsystems.ClimberSubsystem;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -68,6 +69,7 @@ public class RobotContainer {
   private final Vision m_vision = Vision.getInstance();
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+  private final ClimberSubsystem m_climberSubsystem = ClimberSubsystem.getInstance();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
@@ -83,7 +85,9 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-    NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
+    // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
+    NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
+    NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
     NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
@@ -164,6 +168,15 @@ SmartDashboard.putData("Field", m_field);
 
     // Operator Controls
     // TODO: Add Buttons For Climber Up & Down
+
+    // Raise Climber: operator up dpad
+    m_controlsSubsystem.getOperatePOVTrigger(0).whileTrue(
+      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp)
+    );
+    // Lower Climber: operator down dpad
+    m_controlsSubsystem.getOperatePOVTrigger(180).whileTrue(
+      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown)
+    );
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
