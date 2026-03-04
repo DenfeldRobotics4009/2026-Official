@@ -101,6 +101,7 @@ SmartDashboard.putData("Field", m_field);
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
+    NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
     NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
