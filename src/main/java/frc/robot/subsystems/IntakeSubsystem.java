@@ -125,22 +125,28 @@ public class IntakeSubsystem extends SubsystemBase{
 
         double feedForward = Constants.IntakeConstants.armkF * Math.sin(getArmMotorAbsoluteEncoderValue()-.45);
         double armOutputPower = armPower - feedForward;
+
+        // Stop arm motor if outside of range
         if (getArmMotorAbsoluteEncoderValue() > 5 && armOutputPower < 0) {
             ArmMotor.set(0);
             
+        // Don't drive motor the wrong way to get to down setpoint
         } else if (getArmMotorAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmMotorAbsoluteEncoderValue() < 5 && armOutputPower > 0) {
-            ArmMotor.set(-feedForward);
-           
+            ArmMotor.set(0);
+       
+        // If arm and follower motors are off by too much and both encoders are within range, only run feedforward to correct offset
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmMotor.set(-feedForward);
             
-        } else if ((intakeTarget == IntakeAngle.UP && armOutputPower < 0 &&
-        (getArmMotorAbsoluteEncoderValue() < 0.05 || getArmMotorAbsoluteEncoderValue() > 5 )) ||
-        (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > 1.6) && getArmMotorAbsoluteEncoderValue() < 5))  {
+        // If arm is in deadzone, set speed to 0
+        } else if (
+        (intakeTarget == IntakeAngle.UP && armOutputPower < 0 && (getArmMotorAbsoluteEncoderValue() < Constants.IntakeConstants.deadzoneUP || getArmMotorAbsoluteEncoderValue() > 5 )) ||
+        (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > Constants.IntakeConstants.deadzoneDOWN) && getArmMotorAbsoluteEncoderValue() < 5))  {
             ArmMotor.set(0);
            
+        // Power arm with pid
         } else {
             ArmMotor.set(armOutputPower);
         }
@@ -151,7 +157,7 @@ public class IntakeSubsystem extends SubsystemBase{
         if (getArmFollowerAbsoluteEncoderValue() > 5 && followerOutputPower < 0) {
             ArmfollowerMotor.set(0);
         } else if (getArmFollowerAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmFollowerAbsoluteEncoderValue() < 5 && followerOutputPower > 0) {
-            ArmfollowerMotor.set(-feedForward);
+            ArmfollowerMotor.set(0);
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {

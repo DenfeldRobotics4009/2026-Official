@@ -141,7 +141,7 @@ public class TurretSubsystem extends SubsystemBase{
         turretPidController.setSetpoint(validDegrees);
     }
 
-    private void calculateTurretMotion(){
+    public void calculateTurretMotion(){
         double turretPower = turretPidController.calculate(getTurretEncoderValue());
         turretPower = Math.max(-TurretConstants.maxTurretSpeed, Math.min(TurretConstants.maxTurretSpeed, turretPower));
 
@@ -160,7 +160,6 @@ public class TurretSubsystem extends SubsystemBase{
     @Override
     public void periodic() {
        
-        calculateTurretMotion();
         pushToSmartDashboard();
        // System.out.println("Current Position: " + getTurretEncoderValue());
     }

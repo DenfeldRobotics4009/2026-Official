@@ -88,17 +88,21 @@ SmartDashboard.putData("Field", m_field);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
     NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
-    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
     NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
+    NamedCommands.registerCommand("RaiseIntakeForShootinCommand", new RaiseIntakeForShootinCommand());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
-    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, 0));
+    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
+    NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
+    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
     SmartDashboard.putNumber("Distance to Hub", 0);
     
@@ -186,10 +190,15 @@ SmartDashboard.putData("Field", m_field);
         Constants.AgitatorConstants.assistorSpeed
       ));
   
-    // Rev Flywheel: Operator left trigger
+    // Rev Flywheel with shot profile: Operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
       new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
       getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
+
+    // Rev Flywheel with constant shot
+    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+     new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
     );
 
     // AutoAim Turret: Operator A

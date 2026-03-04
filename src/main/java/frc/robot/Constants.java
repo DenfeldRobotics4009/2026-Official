@@ -117,7 +117,10 @@ public final class Constants {
     public static final int FuelIntakingMotorID = 12; 
     public static final double enumIntakeUP = 0.05;
     public static final double enumIntakeDOWN = 1.15; 
-    public static final double enumIntakeMiddle = 1;
+    public static final double enumIntakeMiddle = 0.6;
+
+    public static final double deadzoneUP = 0.2;
+    public static final double deadzoneDOWN = 1.15;
     
     public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
@@ -170,6 +173,7 @@ public final class Constants {
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
+    public static final double autoFlywheelSpeed =  3050;
     public static final double turretOffsetX = 0.1715;
     public static final double turretOffsety = -0.1745;
 
@@ -188,8 +192,12 @@ public final class Constants {
         new Rotation3d(Math.toRadians(-10.0), 0.0, 0.0) 
     );
 
-    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.71), new Rotation2d());
+    // public static final Pose2d hubPosRedPractice = new Pose2d(new Translation2d(12,4.65), new Rotation2d());
+    // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+
+      public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.71), new Rotation2d());
     public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;
   }
