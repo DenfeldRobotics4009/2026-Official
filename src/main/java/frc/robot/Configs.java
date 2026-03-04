@@ -31,6 +31,12 @@ public final class Configs {
                         shooterFlywheelConfig.encoder.positionConversionFactor(1);
                        
                         turretRotationConfig.inverted(true);
+                        // Set soft limits for turret rotation
+                        turretRotationConfig.softLimit.forwardSoftLimit(Constants.TurretConstants.maxTurretAngleDegrees);
+                        turretRotationConfig.softLimit.forwardSoftLimitEnabled(true);
+                        turretRotationConfig.softLimit.reverseSoftLimit(Constants.TurretConstants.minTurretAngleDegrees);
+                        turretRotationConfig.softLimit.reverseSoftLimitEnabled(true);
+                        
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
                                 .inverted(false)

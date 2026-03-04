@@ -3,6 +3,7 @@ package frc.robot.commands;
 
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.Constants;
+import frc.robot.Configs.Turret;
 import frc.robot.subsystems.DriveTrain;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -65,7 +66,7 @@ public class SetTurretAngleOdometryRelative extends Command {
             desiredTheta -= 180;
         }
         m_turretSubsystem.setRobotRelativeSetpoint(desiredTheta);
-        TurretSubsystem.getInstance().calculateTurretMotion();
+        System.out.println(desiredTheta);
     }
 
     @Override

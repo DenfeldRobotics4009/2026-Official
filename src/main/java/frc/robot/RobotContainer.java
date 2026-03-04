@@ -190,6 +190,14 @@ SmartDashboard.putData("Field", m_field);
         Constants.AgitatorConstants.agitatorSpeed,
         Constants.AgitatorConstants.assistorSpeed
       ));
+
+    // Reverse Agitator: operator right bumper
+    new JoystickButton(m_operatorController, Button.kRightBumper.value)
+      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
+        -Constants.AgitatorConstants.kickerSpeed,
+        -Constants.AgitatorConstants.agitatorSpeed,
+        -Constants.AgitatorConstants.assistorSpeed
+      ));
   
     // Rev Flywheel with shot profile: Operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
@@ -206,6 +214,11 @@ SmartDashboard.putData("Field", m_field);
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
       new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
         getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+    );
+
+    // Cancel AutoAim: operator Y
+    new JoystickButton(m_operatorController, Button.kY.value).onTrue(
+      new RunCommand(() -> m_turretSubsystem.getCurrentCommand().cancel())
     );
 
     // Spin Turret CCW: operator x

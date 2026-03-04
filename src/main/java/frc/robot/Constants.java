@@ -182,7 +182,7 @@ public final class Constants {
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
 
-    public static final double maxTurretSpeed = 0.4; // TODO: tune
+    public static final double maxTurretSpeed = 0.05; // TODO: tune
     public static final double maxTurretAngleDegrees = 80;//83.373;
     public static final double minTurretAngleDegrees = -258;//-262.33;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);

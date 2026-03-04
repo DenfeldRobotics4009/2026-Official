@@ -46,7 +46,7 @@ public class IntakeSubsystem extends SubsystemBase{
             Constants.IntakeConstants.ArmMotorID, 
             MotorType.kBrushless
         );
-        this.armPidController = new PIDController(0.25, 0, 0.025);
+        this.armPidController = new PIDController(0.25, 0, 0.027);
         ArmMotor.configure(Configs.Intake.armConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         armPidController.enableContinuousInput(0, 2*Math.PI);
         // armPidController.setSetpoint(1.44);
@@ -142,7 +142,7 @@ public class IntakeSubsystem extends SubsystemBase{
             
         // If arm is in deadzone, set speed to 0
         } else if (
-        (intakeTarget == IntakeAngle.UP && armOutputPower < 0 && (getArmMotorAbsoluteEncoderValue() < Constants.IntakeConstants.deadzoneUP || getArmMotorAbsoluteEncoderValue() > 5 )) ||
+        (intakeTarget == IntakeAngle.UP && (getArmMotorAbsoluteEncoderValue() < Constants.IntakeConstants.deadzoneUP || getArmMotorAbsoluteEncoderValue() > 5 )) ||
         (intakeTarget == IntakeAngle.DOWN && (getArmMotorAbsoluteEncoderValue() > Constants.IntakeConstants.deadzoneDOWN) && getArmMotorAbsoluteEncoderValue() < 5))  {
             ArmMotor.set(0);
            
@@ -162,7 +162,7 @@ public class IntakeSubsystem extends SubsystemBase{
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(-feedForward + correctionPower);
-        } else if ((intakeTarget == IntakeAngle.UP && followerOutputPower < 0 &&
+        } else if ((intakeTarget == IntakeAngle.UP &&
         (getArmFollowerAbsoluteEncoderValue() < 0.05 || getArmFollowerAbsoluteEncoderValue() > 5 )) ||
         (intakeTarget == IntakeAngle.DOWN && (getArmFollowerAbsoluteEncoderValue() > 1.44) && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(0);
