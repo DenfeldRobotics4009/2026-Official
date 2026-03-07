@@ -33,19 +33,19 @@ public class SetTurretAngleOdometryRelative extends Command {
     @Override
     public void execute() {
         // Calculate desired angle by subtracting robot theta from target theta.
-
-        ChassisSpeeds currentRobotSpeeds = DriveTrain.getInstance().getRobotRelativeSpeeds();
-        double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond;
-        double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond;
-
         Pose2d currentRobotPose2d = DriveTrain.getInstance().getPose();
-
         double rTheta = currentRobotPose2d.getRotation().getDegrees();
-
         double turretXOffset = ((Constants.DriveConstants.kWheelBase / 2) - Constants.TurretConstants.turretOffsetX);
         double turretYOffset = ((Constants.DriveConstants.kTrackWidth / -2) - Constants.TurretConstants.turretOffsety);
-        double tY = targetPose.getY() - robotYSpeed;
-        double tX = targetPose.getX() - robotXSpeed;
+
+        ChassisSpeeds currentRobotSpeeds = DriveTrain.getInstance().getRobotRelativeSpeeds();
+        double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond * Math.cos(Math.toRadians(rTheta)) - turretYOffset * Math.sin(Math.toRadians(rTheta));
+        double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond * Math.cos(Math.toRadians(rTheta)) + turretXOffset * Math.sin(Math.toRadians(rTheta));
+
+        double shotFriction = SmartDashboard.getNumber("Shot Friction", 1);
+
+        double tY = targetPose.getY() - (robotYSpeed * shotFriction);
+        double tX = targetPose.getX() - (robotXSpeed * shotFriction);
         double rY = currentRobotPose2d.getY() + (turretYOffset * Math.cos(Math.toRadians(rTheta))) + turretXOffset * Math.sin(Math.toRadians(rTheta));
         double rX = currentRobotPose2d.getX() + (turretXOffset * Math.cos(Math.toRadians(rTheta))) - turretYOffset * Math.sin(Math.toRadians(rTheta));
 

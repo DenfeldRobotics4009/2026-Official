@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.1537375178316684,
-        "y": 6.1245934379457925
+        "x": 0.7785164051355205,
+        "y": 5.917574893009986
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.334878744650499,
-        "y": 5.516476462196862
+        "x": 2.1111982881597715,
+        "y": 5.878758915834522
       },
       "isLocked": false,
-      "linkedName": "Depot 1 End"
+      "linkedName": "Depot Intake end"
     },
     {
       "anchor": {
-        "x": 2.124136947218259,
-        "y": 2.3465049928673327
+        "x": 2.0465049928673325,
+        "y": 5.917574893009986
       },
       "prevControl": {
-        "x": 2.680499286733238,
-        "y": 2.3076890156918695
+        "x": 1.6842225392296721,
+        "y": 5.904636233951498
       },
       "nextControl": null,
       "isLocked": false,
@@ -30,8 +30,8 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.24670131947221283,
-      "rotationDegrees": 90.0
+      "waypointRelativePos": 0.590509666080841,
+      "rotationDegrees": 0.0
     }
   ],
   "constraintZones": [],
@@ -47,13 +47,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": 44.999999999999844
   },
   "reversed": false,
   "folder": "Depot Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -14.0362434679265
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }
