@@ -13,6 +13,7 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.PrecisionModeCommand;
@@ -80,6 +81,8 @@ public class RobotContainer {
   
   private final SendableChooser<Command> autoChooser;
 
+  private double profileModifier = 1;
+
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
@@ -103,9 +106,9 @@ SmartDashboard.putData("Field", m_field);
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
     NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
-    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
+    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
     SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
-    SmartDashboard.putNumber("Distance to Hub", 0);
+    // SmartDashboard.putNumber("Distance to Hub", 0);
     
 
     // Configure the button bindings
@@ -138,7 +141,7 @@ SmartDashboard.putData("Field", m_field);
 
     new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
       new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1)
     );
 
     // AGITATOR MOTOR
@@ -198,11 +201,21 @@ SmartDashboard.putData("Field", m_field);
         -Constants.AgitatorConstants.agitatorSpeed,
         -Constants.AgitatorConstants.assistorSpeed
       ));
+
+    // Bump down shot profile: Operator left stick
+    new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
+      new RunCommand(() -> profileModifier -= 0.04)
+    );
+
+    // Bump up shot profile: Operator right stick
+    new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
+      new RunCommand(() -> profileModifier += 0.04)
+    );
   
     // Rev Flywheel with shot profile: Operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
       new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, profileModifier)
     );
 
     // Rev Flywheel with constant shot
@@ -214,11 +227,6 @@ SmartDashboard.putData("Field", m_field);
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
       new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
         getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    );
-
-    // Cancel AutoAim: operator Y
-    new JoystickButton(m_operatorController, Button.kY.value).onTrue(
-      new RunCommand(() -> m_turretSubsystem.getCurrentCommand().cancel())
     );
 
     // Spin Turret CCW: operator x
@@ -240,16 +248,31 @@ SmartDashboard.putData("Field", m_field);
       new RaiseIntakeForShootinCommand()
     );
 
+    // // Rumble controllers if camera can see tag
+    // if (m_vision.camera1.getAllUnreadResults().isEmpty() || m_vision.camera2.getAllUnreadResults().isEmpty()) {
+    //   m_operatorController.setRumble(RumbleType.kBothRumble, 0.3);
+    //   m_driverController.setRumble(RumbleType.kBothRumble, 0.3);
+    // } else {
+    //   m_operatorController.setRumble(RumbleType.kBothRumble, 0);
+    //   m_driverController.setRumble(RumbleType.kBothRumble, 0);
+    // }
+
 
     // Driver Controls
 
-  new Trigger(() -> {return m_driverController.getLeftTriggerAxis() >= 0.1;})
+    // Intake: driver left trigger
+    new Trigger(() -> {return m_driverController.getLeftTriggerAxis() >= 0.1;})
       .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
-  );
+    );
 
     // Precision mode: driver right bumper
     new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
       new PrecisionModeCommand()
+    );
+
+    // Lock swerve in X shape: driver X
+    new JoystickButton(m_driverController, Button.kX.value).whileTrue(
+      new RunCommand(() -> m_robotDrive.setX())
     );
 
     // Zero heading: driver start

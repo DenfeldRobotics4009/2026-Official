@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.719315263908701,
-        "y": 1.9842225392296724
+        "x": 3.1,
+        "y": 6.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.9429957203994292,
-        "y": -0.08596291012838808
+        "x": 2.3236804564907283,
+        "y": 4.029814550641939
       },
       "isLocked": false,
       "linkedName": "RightTrenchEndOfSHOOTING"
@@ -48,7 +48,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 52.50000000000001
+    "rotation": -52.50000000000001
   },
   "useDefaultConstraints": true
 }

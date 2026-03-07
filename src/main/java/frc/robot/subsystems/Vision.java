@@ -49,10 +49,10 @@ public class Vision extends SubsystemBase {
         return instance;
     }
 
-    private PhotonCamera camera1;
+    public PhotonCamera camera1;
         private final PhotonPoseEstimator photonEstimator1;
 
-    private PhotonCamera camera2;
+    public PhotonCamera camera2;
         private final PhotonPoseEstimator photonEstimator2;
     private Matrix<N3, N1> curStdDevs1 = kSingleTagStdDevs;
     private Matrix<N3, N1> curStdDevs2 = kSingleTagStdDevs;
@@ -114,6 +114,8 @@ public class Vision extends SubsystemBase {
                     });
         }
 
+        SmartDashboard.putBoolean("Cam1 Has Tag", !cam1Results.isEmpty());
+        SmartDashboard.putBoolean("Cam2 Has Tag", !cam2Results.isEmpty());
         return;
     }
 

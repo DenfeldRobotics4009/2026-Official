@@ -5,7 +5,7 @@
     "data": {
       "commands": [
         {
-          "type": "race",
+          "type": "parallel",
           "data": {
             "commands": [
               {
@@ -15,21 +15,9 @@
                 }
               },
               {
-                "type": "named",
-                "data": {
-                  "name": "FeedShooterCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "ShootCommand"
-                }
-              },
-              {
                 "type": "wait",
                 "data": {
-                  "waitTime": 2.0
+                  "waitTime": 1.0
                 }
               }
             ]
@@ -67,7 +55,32 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "ManualIntakeCommand"
+                  "name": "TurretAutoAimOdometryCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 2.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "ProfileShootCommand"
                 }
               },
               {
@@ -77,18 +90,49 @@
                 }
               },
               {
+                "type": "wait",
+                "data": {
+                  "waitTime": 3.5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "RaiseIntakeForShootinCommand"
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
                 "type": "named",
                 "data": {
-                  "name": "ShootCommand"
+                  "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "FeedShooterCommand"
                 }
               },
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 20.0
+                  "waitTime": 7.0
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ToggleIntakePositionCommand"
           }
         }
       ]

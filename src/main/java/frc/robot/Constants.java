@@ -182,7 +182,7 @@ public final class Constants {
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
 
-    public static final double maxTurretSpeed = 0.05; // TODO: tune
+    public static final double maxTurretSpeed = 0.45; // TODO: tune
     public static final double maxTurretAngleDegrees = 80;//83.373;
     public static final double minTurretAngleDegrees = -258;//-262.33;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
@@ -195,8 +195,8 @@ public final class Constants {
     // public static final Pose2d hubPosRedPractice = new Pose2d(new Translation2d(12,4.65), new Rotation2d());
     // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
 
-      public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.71), new Rotation2d());
-    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+      public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.2), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.62,4.029), new Rotation2d());
 
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;

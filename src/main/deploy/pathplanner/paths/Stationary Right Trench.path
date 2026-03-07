@@ -16,16 +16,16 @@
     },
     {
       "anchor": {
-        "x": 2.719315263908701,
-        "y": 1.9842225392296724
+        "x": 3.1,
+        "y": 1.984
       },
       "prevControl": {
-        "x": 2.469315263908701,
-        "y": 1.9842225392296724
+        "x": 2.85,
+        "y": 1.984
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "RightTrenchEndOfSHOOTING"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],

@@ -21,11 +21,11 @@ public class ShootCommand extends Command {
 
     @Override
     public void end(boolean interrupted) {
-     
+    TurretSubsystem.getInstance().setFlywheelSpeed(0);
     }
     @Override
     public void execute() {
-        // double flywheelEditableSpeed = SmartDashboard.getNumber("flywheelTargetSpeed", flywheelTargetSpeed);
+        double flywheelEditableSpeed = SmartDashboard.getNumber("flywheelTargetSpeed", flywheelTargetSpeed);
         m_turretSubsystem.setFlywheelSpeed(flywheelTargetSpeed);
     }
 

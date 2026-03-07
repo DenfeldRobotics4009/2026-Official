@@ -126,6 +126,10 @@ public class TurretSubsystem extends SubsystemBase{
 
     }
 
+    public void stopTurretMotorFromSpinning() {
+        turretMotor.set(0);
+    }
+
     public void setRobotRelativeSetpoint(double turretAngle) {
         double validDegrees = validateDegrees(turretAngle);
         turretPidController.setSetpoint(validDegrees);
@@ -158,7 +162,6 @@ public class TurretSubsystem extends SubsystemBase{
     public void periodic() {
        
         pushToSmartDashboard();
-        calculateTurretMotion();
        // System.out.println("Current Position: " + getTurretEncoderValue());
     }
 
