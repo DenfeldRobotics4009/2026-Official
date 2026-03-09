@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.1,
+        "x": 3.69,
         "y": 6.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.9947503566333804,
+        "x": 2.5847503566333803,
         "y": 6.111654778887304
       },
       "isLocked": false,
-      "linkedName": "Stationary Left bump"
+      "linkedName": null
     },
     {
       "anchor": {
-        "x": 0.7785164051355205,
-        "y": 5.917574893009986
+        "x": 0.75,
+        "y": 6.1
       },
       "prevControl": {
-        "x": 1.904179743223965,
-        "y": 5.878758915834522
+        "x": 1.8756633380884447,
+        "y": 6.061184022824536
       },
       "nextControl": null,
       "isLocked": false,
@@ -40,7 +40,7 @@
       "minWaypointRelativePos": 0.6166932482721948,
       "maxWaypointRelativePos": 1.0,
       "constraints": {
-        "maxVelocity": 1.0,
+        "maxVelocity": 0.5,
         "maxAcceleration": 3.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
@@ -67,7 +67,7 @@
   "folder": "Depot Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -52.50000000000001
+    "rotation": 0.0
   },
   "useDefaultConstraints": false
 }

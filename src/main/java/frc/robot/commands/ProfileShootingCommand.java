@@ -49,9 +49,9 @@ public class ProfileShootingCommand extends Command {
         double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond * Math.cos(Math.toRadians(rTheta)) - turretYOffset * Math.sin(Math.toRadians(rTheta));
         double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond * Math.cos(Math.toRadians(rTheta)) + turretXOffset * Math.sin(Math.toRadians(rTheta));
 
-        double shotFriction = SmartDashboard.getNumber("Shot Friction", 1);
-        double targetX = targetPose.getX() - (robotXSpeed * shotFriction);
-        double targetY = targetPose.getY() - (robotYSpeed * shotFriction);
+        double shotFriction = SmartDashboard.getNumber("Shot Friction", 0);
+        double targetX = targetPose.getX();
+        double targetY = targetPose.getY();
 
         double xDisSqr = Math.pow(robotX - targetX,2);
         double yDisSqr = Math.pow(robotY - targetY,2);

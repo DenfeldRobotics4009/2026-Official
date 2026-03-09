@@ -3,34 +3,34 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 0.7785164051355205,
-        "y": 5.917574893009986
+        "x": 0.75,
+        "y": 6.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.1111982881597715,
-        "y": 5.878758915834522
+        "x": 2.082681883024251,
+        "y": 6.061184022824536
       },
       "isLocked": false,
       "linkedName": "Depot Intake end"
     },
     {
       "anchor": {
-        "x": 2.0465049928673325,
-        "y": 5.917574893009986
+        "x": 3.1,
+        "y": 6.1
       },
       "prevControl": {
-        "x": 1.6842225392296721,
-        "y": 5.904636233951498
+        "x": 2.7377175463623398,
+        "y": 6.087061340941512
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Depot 2 End"
+      "linkedName": "Stationary Left bump"
     }
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.590509666080841,
+      "waypointRelativePos": 0.212653778558877,
       "rotationDegrees": 0.0
     }
   ],
@@ -47,7 +47,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 44.999999999999844
+    "rotation": -45.65412455673927
   },
   "reversed": false,
   "folder": "Depot Paths",

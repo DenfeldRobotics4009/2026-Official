@@ -28,6 +28,7 @@ public class SetTurretAngleOdometryRelative extends Command {
     @Override
     public void end(boolean interrupted) {
         TurretSubsystem.getInstance().stopTurretMotorFromSpinning();
+        SmartDashboard.putNumber("Turret Power", 0);
     }
 
     @Override
@@ -42,10 +43,10 @@ public class SetTurretAngleOdometryRelative extends Command {
         double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond * Math.cos(Math.toRadians(rTheta)) - turretYOffset * Math.sin(Math.toRadians(rTheta));
         double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond * Math.cos(Math.toRadians(rTheta)) + turretXOffset * Math.sin(Math.toRadians(rTheta));
 
-        double shotFriction = SmartDashboard.getNumber("Shot Friction", 1);
+        double shotFriction = SmartDashboard.getNumber("Shot Friction", 0);
 
-        double tY = targetPose.getY() - (robotYSpeed * shotFriction);
-        double tX = targetPose.getX() - (robotXSpeed * shotFriction);
+        double tY = targetPose.getY();
+        double tX = targetPose.getX();
         double rY = currentRobotPose2d.getY() + (turretYOffset * Math.cos(Math.toRadians(rTheta))) + turretXOffset * Math.sin(Math.toRadians(rTheta));
         double rX = currentRobotPose2d.getX() + (turretXOffset * Math.cos(Math.toRadians(rTheta))) - turretYOffset * Math.sin(Math.toRadians(rTheta));
 

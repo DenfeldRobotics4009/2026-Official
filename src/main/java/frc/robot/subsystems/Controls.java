@@ -9,8 +9,8 @@ public class Controls {
     public Trigger getOperatePOVTrigger(int direction) {
         return new Trigger(() -> {return operateController.getPOV() == direction;});
     }
-        public final XboxController testController = new XboxController(2);
-    public Trigger gettestPOVTrigger(int direction) {
-        return new Trigger(() -> {return testController.getPOV() == direction;});
-    }
+    //     public final XboxController testController = new XboxController(2);
+    // public Trigger gettestPOVTrigger(int direction) {
+    //     return new Trigger(() -> {return testController.getPOV() == direction;});
+    // }
 }

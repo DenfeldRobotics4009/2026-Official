@@ -75,7 +75,7 @@ public class RobotContainer {
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
   XboxController m_operatorController = m_controlsSubsystem.operateController;
-  XboxController m_testController = m_controlsSubsystem.testController;
+  // XboxController m_testController = m_controlsSubsystem.testController;
 
   private final Field2d m_field = new Field2d();
   
@@ -88,7 +88,7 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-SmartDashboard.putNumber("Shot Friction", 1);
+SmartDashboard.putNumber("Shot Friction", 0);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
     NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
@@ -140,10 +140,10 @@ SmartDashboard.putNumber("Shot Friction", 1);
 
     // TESTING CONTROLS
 
-    new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
-      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1)
-    );
+    // new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
+    //   new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+    //   getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1)
+    // );
 
     // AGITATOR MOTOR
     // new JoystickButton(m_testController, Button.kA.value).whileTrue(
