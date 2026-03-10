@@ -130,11 +130,12 @@ public class IntakeSubsystem extends SubsystemBase{
         if (getArmMotorAbsoluteEncoderValue() > 5 && armOutputPower < 0) {
             ArmMotor.set(0);
             
-        // Don't drive motor the wrong way to get to down setpoint
+        // Don't drive arm motor the wrong way to get to down setpoint
         } else if (getArmMotorAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmMotorAbsoluteEncoderValue() < 5 && armOutputPower > 0) {
             ArmMotor.set(0);
        
-        // If arm and follower motors are off by too much and both encoders are within range, only run feedforward to correct offset
+        // If arm and follower motors are off by too much and both encoders are within range,
+        // only run feedforward to arm motor to correct offset
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
@@ -154,18 +155,28 @@ public class IntakeSubsystem extends SubsystemBase{
         double correctionPower = correctionPidController.calculate(getArmFollowerAbsoluteEncoderValue(), getArmMotorAbsoluteEncoderValue());
         double followerOutputPower = armPower - feedForward + correctionPower;
         
+        // Stop follower motor if outside of range
         if (getArmFollowerAbsoluteEncoderValue() > 5 && followerOutputPower < 0) {
             ArmfollowerMotor.set(0);
+
+        // Don't drive follower motor the wrong way to get to down setpoint
         } else if (getArmFollowerAbsoluteEncoderValue() > IntakeAngle.DOWN.getEncoderValue() && getArmFollowerAbsoluteEncoderValue() < 5 && followerOutputPower > 0) {
             ArmfollowerMotor.set(0);
+
+        // If arm and follower motors are off by too much and both encoders are within range,
+        // only run feedforward and correctional power to follower motor to correct offset
         } else if (Math.abs(getArmFollowerAbsoluteEncoderValue() - getArmMotorAbsoluteEncoderValue()) > Constants.IntakeConstants.armOffsetTolerance 
         && (getArmMotorAbsoluteEncoderValue() > 0 && getArmMotorAbsoluteEncoderValue() < 5) 
         && (getArmFollowerAbsoluteEncoderValue() > 0 && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(-feedForward + correctionPower);
+
+        // If follwer is in deadzone, set speed to 0
         } else if ((intakeTarget == IntakeAngle.UP &&
         (getArmFollowerAbsoluteEncoderValue() < 0.05 || getArmFollowerAbsoluteEncoderValue() > 5 )) ||
         (intakeTarget == IntakeAngle.DOWN && (getArmFollowerAbsoluteEncoderValue() > 1.44) && getArmFollowerAbsoluteEncoderValue() < 5)) {
             ArmfollowerMotor.set(0);
+
+        // Power follower motor with pid
         } else {
             ArmfollowerMotor.set(followerOutputPower);
         }
