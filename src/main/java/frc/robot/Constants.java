@@ -4,9 +4,6 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.Meters;
-
-import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.path.PathConstraints;
 
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
@@ -39,21 +36,20 @@ import edu.wpi.first.math.util.Units;
  */
 public final class Constants {
       public static class Vision {
-        public static final String kCameraName = "YOUR CAMERA NAME";
         // Camera transforms from robot center
-        public static final Transform3d kRobotToCam1 =
-                new Transform3d(new Translation3d(0.3048, -0.0508, 0.2159), new Rotation3d(0, 0, 0));
+        public static final Transform3d kRobotToCam1 = 
+                new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
         public static final Transform3d kRobotToCam2 =
-                new Transform3d(new Translation3d(-0.3048, -0.1651, 0.2159), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
-                AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
+                AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
 
         // The standard deviations of our vision estimated poses, which affect correction rate
         // (Fake values. Experiment and determine estimation noise on an actual robot.)
-        public static final Matrix<N3, N1> kSingleTagStdDevs = VecBuilder.fill(4, 4, 8);
-        public static final Matrix<N3, N1> kMultiTagStdDevs = VecBuilder.fill(0.5, 0.5, 1);
+        public static final Matrix<N3, N1> kSingleTagStdDevs = VecBuilder.fill(8, 8, 16);
+        public static final Matrix<N3, N1> kMultiTagStdDevs = VecBuilder.fill(0.5, 0.5, 4); 
     }
 
     
@@ -67,9 +63,9 @@ public final class Constants {
     public static final PathConstraints pathConstraints = new PathConstraints(3, 5, 2*Math.PI, 3*Math.PI);
 
     // Chassis configuration
-    public static final double kTrackWidth = Units.inchesToMeters(24.75);
+    public static final double kTrackWidth = Units.inchesToMeters(23.75); //TODO: find width and yeah
     // Distance between centers of right and left wheels on robot
-    public static final double kWheelBase = Units.inchesToMeters(24.75);
+    public static final double kWheelBase = Units.inchesToMeters(23.5);
     // Distance between front and back wheels on robot
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
         new Translation2d(kWheelBase / 2, kTrackWidth / 2),
@@ -116,14 +112,24 @@ public final class Constants {
         / kDrivingMotorReduction;
   }
   public static final class IntakeConstants {
-    public static final int IntakeRotationMotorID = 10;
-    public static final int IntakeFollowerMotorID = 11;
-    public static final int IntakeMotorID = 12;
-    public static final double enumIntakeUP = 0; 
-    public static final double enumIntakeDOWN = -1; 
+    public static final int ArmMotorID = 11;
+    public static final int ArmFollowerMotorID = 10;
+    public static final int FuelIntakingMotorID = 12; 
+    public static final double enumIntakeUP = 0.05;
+    public static final double enumIntakeDOWN = 1.15; 
+    public static final double enumIntakeMiddle = 0.6;
+
+    public static final double deadzoneUP = 0.2;
+    public static final double deadzoneDOWN = 1.15;
     
-    public static final double intakeSpeed = .35;
+    public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
+
+    public static final double armRotationSpeedDown = 0.08;
+    public static final double armRotationSpeedUp = -0.2;
+
+    public static final double armkF = 0.175; // TODO: tune
+    public static final double armOffsetTolerance = 0.1;
   }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
@@ -131,7 +137,7 @@ public final class Constants {
   }
 
   public static final class AutoConstants {
-    public static final double kMaxSpeedMetersPerSecond = 3;
+    public static final double kMaxSpeedMetersPerSecond = 3; //TODO: find max speed and whatnot
     public static final double kMaxAccelerationMetersPerSecondSquared = 3;
     public static final double kMaxAngularSpeedRadiansPerSecond = Math.PI;
     public static final double kMaxAngularSpeedRadiansPerSecondSquared = Math.PI;
@@ -150,15 +156,7 @@ public final class Constants {
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 5676;
   }
-  public static final class HopperConstants {
-    public static final int HopperMotorID = 13;
-    // switch IN value to 23 and OUT value to 0 on for the encoder value
-    public static final double enumIntakeIN = 0;
-    public static final double enumIntakeOUT = -24; // TODO: tune
 
-    public static final double maxExtension = 0;
-    public static final double maxSpeed = 0;
-  }
   public static final class ClimberConstants {
     public static final int ClimberMotorID = 14;
     
@@ -167,31 +165,52 @@ public final class Constants {
 
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
+
+    public static final double climberSpeedUp = 0.05;
+    public static final double climberSpeedDown = -0.05;    
   }
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
+    public static final double autoFlywheelSpeed =  3000;
+    public static final double turretOffsetX = 0.1715;
+    public static final double turretOffsety = -0.1745;
 
     public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
-    // Min and max must be greater then 360 degrees away
-    public static final double maxTurretAngleDegrees = 270;
-    public static final double minTurretAngleDegrees = -270;
-    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(12,4.0), new Rotation2d());
-    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+    public static final double startAngle = 0;
+
+    public static final double maxTurretSpeed = 0.45; // TODO: tune
+    public static final double maxTurretAngleDegrees = 80;//83.373;
+    public static final double minTurretAngleDegrees = -258;//-262.33;
+    public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
+
+    public static final Transform3d turretToCamera = new Transform3d(
+        new Translation3d(0.0, 0.127, 0.0), 
+        new Rotation3d(Math.toRadians(-10.0), 0.0, 0.0) 
+    );
+
+    // public static final Pose2d hubPosRedPractice = new Pose2d(new Translation2d(12,4.65), new Rotation2d());
+    // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
+
+    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
+
+    public static final double shotTimeSeconds = 1;
+    public static final double rotationalFeedforwards = 0;
   }
 
   public static final class AgitatorConstants{
-    public static final int feederID = 17;
+    public static final int kickerID = 17;
     public static final int agitatorID = 18;
-    public static final int kickerID = 19;
+    public static final int assistorID = 19;
 
-    public static final double feederSpeed = 2;
-    public static final double agitatorSpeed = -0.85;
-    public static final double kickerSpeed = -0.3;
 
+    public static final double kickerSpeed = 3500;
+    public static final double agitatorSpeed = -0.98;
+    public static final double assistorSpeed = 0.2;
   }
 
 }

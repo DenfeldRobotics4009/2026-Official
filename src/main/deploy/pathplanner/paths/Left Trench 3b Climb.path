@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.556604850213979,
-        "y": 7.263195435092724
+        "x": 3.5991440798858774,
+        "y": 7.327888730385164
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.9337803138373753,
-        "y": 7.379643366619116
+        "x": -0.023680456490726698,
+        "y": 7.444336661911556
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 start"
@@ -58,8 +58,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,

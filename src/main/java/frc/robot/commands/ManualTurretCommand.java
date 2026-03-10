@@ -1,9 +1,7 @@
 package frc.robot.commands;
 
 
-import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.TurretSubsystem;
-import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class ManualTurretCommand extends Command {

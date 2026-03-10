@@ -4,66 +4,54 @@
 
 package frc.robot;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.controller.ProfiledPIDController;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.trajectory.Trajectory;
-import edu.wpi.first.math.trajectory.TrajectoryConfig;
-import edu.wpi.first.math.trajectory.TrajectoryGenerator;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.XboxController.Button;
-import frc.robot.Configs.Intake;
-import frc.robot.Constants.AutoConstants;
-import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.ManualHopperTargetCommand;
 import frc.robot.commands.PrecisionModeCommand;
-import frc.robot.commands.SetIntakePosition;
-import frc.robot.commands.ResetHeading;
-import frc.robot.commands.SetIntakePosition;
-import frc.robot.commands.ToggleClimberTargetCommand;
-import frc.robot.commands.ToggleHopperTargetCommand;
+import frc.robot.commands.ProfileShootingCommand;
+import frc.robot.commands.RaiseIntakeForShootinCommand;
+import frc.robot.commands.SetClimberSpeedCommand;
+import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
-import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
-import frc.robot.subsystems.Vision.EstimateConsumer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
-import edu.wpi.first.wpilibj2.command.SwerveControllerCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
-import frc.robot.commands.IntakeCommand;
+import frc.robot.commands.ManualIntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
-
+import frc.robot.commands.SpinAgitatorCommand;
+import frc.robot.commands.SpinKickerCommand;
+import frc.robot.commands.SpinAssistorCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
+import frc.robot.subsystems.ClimberSubsystem;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
 
 import org.json.simple.parser.ParseException;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
-import com.pathplanner.lib.commands.PathfindThenFollowPath;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FileVersionException;
 
@@ -77,38 +65,52 @@ public class RobotContainer {
   // The robot's subsystems
   private final DriveTrain m_robotDrive = DriveTrain.getInstance();
   private final IntakeSubsystem m_intake = IntakeSubsystem.getInstance();
-  private final HopperSubsystem m_hopperSubsystem = HopperSubsystem.getInstance();
   private final Controls m_controlsSubsystem = new Controls();
-  private final Vision m_vision = new Vision(null);
+  @SuppressWarnings("unused")
+  private final Vision m_vision = Vision.getInstance();
   private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
+  private final ClimberSubsystem m_climberSubsystem = ClimberSubsystem.getInstance();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
   XboxController m_operatorController = m_controlsSubsystem.operateController;
+  // XboxController m_testController = m_controlsSubsystem.testController;
 
   private final Field2d m_field = new Field2d();
   
   private final SendableChooser<Command> autoChooser;
+
+  private double profileModifier = 1;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-    NamedCommands.registerCommand("ToggleHopperCommand",new ToggleHopperTargetCommand());
-    NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
-    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, 0, 0, 0));
-    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake));
+SmartDashboard.putNumber("Shot Friction", 0);
+    // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
+    NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
+    NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
+    NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
+    NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
-    NamedCommands.registerCommand("ToggleIntakePositionCommand",new SetIntakePosition());
+    NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
+    NamedCommands.registerCommand("RaiseIntakeForShootinCommand", new RaiseIntakeForShootinCommand());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
-    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, 0));
-
+    NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
+    NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
+    NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
+    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
+    SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
+    // SmartDashboard.putNumber("Distance to Hub", 0);
+    
 
     // Configure the button bindings
     configureButtonBindings();
@@ -136,27 +138,94 @@ SmartDashboard.putData("Field", m_field);
 
   private void configureButtonBindings() {
 
-    // Operator Controls
+    // TESTING CONTROLS
 
-    // Run Intake: operator left trigger
-    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;})
-      .whileTrue(new IntakeCommand(m_intake));
+    // new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(
+    //   new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+    //   getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1)
+    // );
+
+    // AGITATOR MOTOR
+    // new JoystickButton(m_testController, Button.kA.value).whileTrue(
+    //   new SpinAgitatorCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.agitatorSpeed
+    // ));
+
+    //     // KICKER MOTOR
+    // new JoystickButton(m_testController, Button.kB.value).whileTrue(
+    //   new SpinKickerCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.kickerSpeed
+    // ));
+
+
+    //     // ASSISTOR MOTOR
+    // new JoystickButton(m_testController, Button.kX.value).whileTrue(
+    //   new SpinAssistorCommand(m_agitatorSubsystem,
+    //   Constants.AgitatorConstants.assistorSpeed
+    // ));
+
+
+  // new Trigger(() -> {return m_testController.getRightTriggerAxis() >= 0.1;}).whileTrue(
+  //   new ManualIntakeCommand(m_intake, 0.1)
+  //  );
+  // new Trigger(() -> {return m_testController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
+  //   new ManualIntakeCommand(m_intake, -0.1)
+  //  );
+
+
+
+
+    // Operator Controls
+    // TODO: Add Buttons For Climber Up & Down
+
+    // Raise Climber: operator up dpad
+    m_controlsSubsystem.getOperatePOVTrigger(0).whileTrue(
+      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp)
+    );
+    // Lower Climber: operator down dpad
+    m_controlsSubsystem.getOperatePOVTrigger(180).whileTrue(
+      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown)
+    );
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
       .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
-        Constants.AgitatorConstants.feederSpeed,
+        Constants.AgitatorConstants.kickerSpeed,
         Constants.AgitatorConstants.agitatorSpeed,
-        Constants.AgitatorConstants.kickerSpeed
+        Constants.AgitatorConstants.assistorSpeed
       ));
 
-    // Rev Flywheel: operator left bumper
-    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
-    ).whileFalse(new ShootCommand(m_turretSubsystem, 0));
+    // Reverse Agitator: operator right bumper
+    new JoystickButton(m_operatorController, Button.kRightBumper.value)
+      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
+        -Constants.AgitatorConstants.kickerSpeed,
+        -Constants.AgitatorConstants.agitatorSpeed,
+        -Constants.AgitatorConstants.assistorSpeed
+      ));
 
-    // Auto-aim Turret: operator right bumper
-    new JoystickButton(m_operatorController, Button.kRightBumper.value).whileTrue(
+    // Bump down shot profile: Operator left stick
+    new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
+      new RunCommand(() -> profileModifier -= 0.04)
+    );
+
+    // Bump up shot profile: Operator right stick
+    new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
+      new RunCommand(() -> profileModifier += 0.04)
+    );
+  
+    // Rev Flywheel with shot profile: Operator left trigger
+    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
+      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
+      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, profileModifier)
+    );
+
+    // Rev Flywheel with constant shot
+    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+     new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    );
+
+    // AutoAim Turret: Operator A
+    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
       new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
         getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
     );
@@ -170,61 +239,81 @@ SmartDashboard.putData("Field", m_field);
       new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
 
-    // Toggle Hopper: operator up dpad
-    m_controlsSubsystem.getOperatePOVTrigger(0).onTrue(
-      new ToggleClimberTargetCommand()
+
+    // // Toggle Intake: operator left dpad
+    m_controlsSubsystem.getOperatePOVTrigger(270).onTrue(
+      new ToggleIntakePosition()
+    );
+    // // Toggle Intake WHILE SHOOTING: operator right dpad
+    m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
+      new RaiseIntakeForShootinCommand()
     );
 
-    // Toggle Intake: operator down dpad
-    m_controlsSubsystem.getOperatePOVTrigger(180).onTrue(
-      new SetIntakePosition()
-    );
+    // // Rumble controllers if camera can see tag
+    // if (m_vision.camera1.getAllUnreadResults().isEmpty() || m_vision.camera2.getAllUnreadResults().isEmpty()) {
+    //   m_operatorController.setRumble(RumbleType.kBothRumble, 0.3);
+    //   m_driverController.setRumble(RumbleType.kBothRumble, 0.3);
+    // } else {
+    //   m_operatorController.setRumble(RumbleType.kBothRumble, 0);
+    //   m_driverController.setRumble(RumbleType.kBothRumble, 0);
+    // }
+
 
     // Driver Controls
+
+    // Intake: driver left trigger
+    new Trigger(() -> {return m_driverController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
+    );
 
     // Precision mode: driver right bumper
     new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
       new PrecisionModeCommand()
     );
 
+    // Lock swerve in X shape: driver X
+    new JoystickButton(m_driverController, Button.kX.value).whileTrue(
+      new RunCommand(() -> m_robotDrive.setX())
+    );
+
     // Zero heading: driver start
     new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
-      new ResetHeading()
+      new ZeroHeading()
     );
 
     // Auto Align
     // Left: driver x button
-      try {
-        new JoystickButton(m_driverController, Button.kX.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kX.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
-    // Center: driver y button
-      try {
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    // // Center: driver y button
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kY.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
-    // Right: driver b button
-      try {
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(
-          AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
-                Constants.DriveConstants.pathConstraints)
-        );
-      } catch (FileVersionException | IOException | ParseException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+    // // Right: driver b button
+    //   try {
+    //     new JoystickButton(m_driverController, Button.kB.value).onTrue(
+    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
+    //             Constants.DriveConstants.pathConstraints)
+    //     );
+    //   } catch (FileVersionException | IOException | ParseException e) {
+    //     // TODO Auto-generated catch block
+    //     e.printStackTrace();
+    //   }
 
       // Cancel auto align - driver A
       // new JoystickButton(m_driverController, Button.kA.value).whileTrue(

@@ -23,154 +23,46 @@
  */
 
 package frc.robot.subsystems;
-
 import static frc.robot.Constants.Vision.*;
-
-import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Robot;
-
-import org.littletonrobotics.junction.AutoLog;
-import org.littletonrobotics.junction.LogFileUtil;
-import org.littletonrobotics.junction.LoggedRobot;
-import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.networktables.NT4Publisher;
-import org.littletonrobotics.junction.wpilog.WPILOGReader;
-import org.littletonrobotics.junction.wpilog.WPILOGWriter;
-import org.littletonrobotics.junction.AutoLogOutput;
-
 import java.util.List;
 import java.util.Optional;
-
-import javax.naming.spi.DirStateFactory.Result;
-
 import org.photonvision.EstimatedRobotPose;
 import org.photonvision.PhotonCamera;
 import org.photonvision.PhotonPoseEstimator;
-import org.photonvision.PhotonPoseEstimator.PoseStrategy;
-import org.photonvision.PhotonUtils;
-import org.photonvision.estimation.TargetModel;
-import org.photonvision.simulation.PhotonCameraSim;
-import org.photonvision.simulation.SimCameraProperties;
-import org.photonvision.simulation.VisionSystemSim;
 import org.photonvision.targeting.PhotonPipelineResult;
 import org.photonvision.targeting.PhotonTrackedTarget;
-import org.photonvision.targeting.TargetCorner;
 
 public class Vision extends SubsystemBase {
         // creates a singleton for the AprilTagOdometry subsystem
     private static Vision instance;
 
-    public static  Vision getInstance(EstimateConsumer estConsumer) {
+    public static  Vision getInstance() {
         if (instance == null) {
-            instance = new Vision(estConsumer);
+            instance = new Vision();
         }
         return instance;
     }
 
-    private PhotonCamera camera1;
+    public PhotonCamera camera1;
         private final PhotonPoseEstimator photonEstimator1;
 
-    private PhotonCamera camera2;
+    public PhotonCamera camera2;
         private final PhotonPoseEstimator photonEstimator2;
-
-    private final EstimateConsumer estConsumer;
-    private Matrix<N3, N1> curStdDevs1;
-    private Matrix<N3, N1> curStdDevs2;
-
-        // Simulation
-        private PhotonCameraSim cameraSim;
-        private VisionSystemSim visionSim;
+    private Matrix<N3, N1> curStdDevs1 = kSingleTagStdDevs;
+    private Matrix<N3, N1> curStdDevs2 = kSingleTagStdDevs;
     
-        /**
-         * @param estConsumer Lamba that will accept a pose estimate and pass it to your desired {@link
-         *     edu.wpi.first.math.estimator.SwerveDrivePoseEstimator}
-         */
-        public Vision(EstimateConsumer estConsumer) {
-            
-            this.estConsumer = estConsumer;
-            camera1 = new PhotonCamera("camera1");
-            camera2 = new PhotonCamera("camera2");
+    public Vision() {
+
+        camera1 = new PhotonCamera("camera1");
+        camera2 = new PhotonCamera("camera2");
         photonEstimator1 = new PhotonPoseEstimator(kTagLayout, kRobotToCam1);
         photonEstimator2 = new PhotonPoseEstimator(kTagLayout, kRobotToCam2);
-
-        // // ----- Simulation
-        // if (Robot.isSimulation()) {
-        //     // Create the vision system simulation which handles cameras and targets on the field.
-        //     visionSim = new VisionSystemSim("main");
-        //     // Add all the AprilTags inside the tag layout as visible targets to this simulated field.
-        //     visionSim.addAprilTags(kTagLayout);
-        //     // Create simulated camera properties. These can be set to mimic your actual camera.
-        //     var cameraProp = new SimCameraProperties();
-        //     cameraProp.setCalibration(960, 720, Rotation2d.fromDegrees(90));
-        //     cameraProp.setCalibError(0.35, 0.10);
-        //     cameraProp.setFPS(15);
-        //     cameraProp.setAvgLatencyMs(50);
-        //     cameraProp.setLatencyStdDevMs(15);
-        //     // Create a PhotonCameraSim which will update the linked PhotonCamera's values with visible
-        //     // targets.
-        //     cameraSim = new PhotonCameraSim(camera1, cameraProp);
-        //     // Add the simulated camera to view the targets on this simulated field.
-        //     visionSim.addCamera(cameraSim, kRobotToCam);
-
-        //     cameraSim.enableDrawWireframe(true);
-        // }
-    }
-@AutoLogOutput
-    public Optional<EstimatedRobotPose> estimateCoprocMultiTagPoseCam1(
-            PhotonPipelineResult cameraResult) {
-        if (cameraResult.getMultiTagResult().isEmpty() ||
-         (cameraResult.getTimestampSeconds() < 0) ||
-          !cameraResult.hasTargets()){
-
-            return Optional.empty();
-          }
-
-        var best_tf = cameraResult.getMultiTagResult().get().estimatedPose.best;
-        var best =
-                Pose3d.kZero
-                        .plus(best_tf) // field-to-camera
-                        .relativeTo(photonEstimator1.getFieldTags().getOrigin())
-                        .plus(photonEstimator1.getRobotToCameraTransform().inverse()); // field-to-robot
-        return Optional.of(
-                new EstimatedRobotPose(
-                        best,
-                        cameraResult.getTimestampSeconds(),
-                        cameraResult.getTargets(),
-                        PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR));
-    }
-@AutoLogOutput
-    public Optional<EstimatedRobotPose> estimateCoprocMultiTagPoseCam2(
-            PhotonPipelineResult cameraResult) {
-        if (cameraResult.getMultiTagResult().isEmpty() ||
-         (cameraResult.getTimestampSeconds() < 0) ||
-          !cameraResult.hasTargets()){
-
-            return Optional.empty();
-          }
-
-        var best_tf = cameraResult.getMultiTagResult().get().estimatedPose.best;
-        var best =
-                Pose3d.kZero
-                        .plus(best_tf) // field-to-camera
-                        .relativeTo(photonEstimator2.getFieldTags().getOrigin())
-                        .plus(photonEstimator2.getRobotToCameraTransform().inverse()); // field-to-robot
-        return Optional.of(
-                new EstimatedRobotPose(
-                        best,
-                        cameraResult.getTimestampSeconds(),
-                        cameraResult.getTargets(),
-                        PoseStrategy.MULTI_TAG_PNP_ON_COPROCESSOR));
     }
 
     String table = "Vision/";
@@ -189,71 +81,41 @@ public class Vision extends SubsystemBase {
 
         // add vision measurement for cam1Results
         for (var result : cam1Results) {
-            visionEst =  estimateCoprocMultiTagPoseCam1(result);
-            SmartDashboard.putBoolean(table + "hasVisionEst", visionEst.isEmpty());
+            visionEst =  photonEstimator1.estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst1", !visionEst.isEmpty());
             
             if (visionEst.isEmpty()) {
                 visionEst = photonEstimator1.estimateLowestAmbiguityPose(result);
-            } else {
-                // SmartDashboard.putNumber(table + "X", visionEst.get().estimatedPose.getX());
-                // SmartDashboard.putNumber(table + "Y", visionEst.get().estimatedPose.getY());
-            }
+            } 
             updateEstimationStdDevsCam1(visionEst, result.getTargets());
-
-            if (Robot.isSimulation()) {
-                visionEst.ifPresentOrElse(
-                        est ->
-                                getSimDebugField()
-                                        .getObject("VisionEstimation")
-                                        .setPose(est.estimatedPose.toPose2d()),
-                        () -> {
-                            getSimDebugField().getObject("VisionEstimation").setPoses();
-                        });
-                       
-            }
 
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-                        var estStdDevs = getEstimationStdDevs1();
-                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
+
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevs1());
                     });
         }
 
         // add vision measurement for cam2Results
         for (var result : cam2Results) {
-            visionEst =  estimateCoprocMultiTagPoseCam2(result);
-            SmartDashboard.putBoolean(table + "hasVisionEst2", visionEst.isEmpty());
+            visionEst =  photonEstimator2.estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst2", !visionEst.isEmpty());
             
             if (visionEst.isEmpty()) {
                 visionEst = photonEstimator2.estimateLowestAmbiguityPose(result);
-            } else {
-                SmartDashboard.putNumber(table + "X", visionEst.get().estimatedPose.getX());
-                SmartDashboard.putNumber(table + "Y", visionEst.get().estimatedPose.getY());
             }
             updateEstimationStdDevsCam2(visionEst, result.getTargets());
-
-            if (Robot.isSimulation()) {
-                visionEst.ifPresentOrElse(
-                        est ->
-                                getSimDebugField()
-                                        .getObject("VisionEstimation")
-                                        .setPose(est.estimatedPose.toPose2d()),
-                        () -> {
-                            getSimDebugField().getObject("VisionEstimation").setPoses();
-                        });
-                       
-            }
 
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-                        var estStdDevs = getEstimationStdDevs2();
-                        Pose2d poseWithGyroRotation = new Pose2d(est.estimatedPose.getTranslation().toTranslation2d(), Rotation2d.fromDegrees(DriveTrain.getInstance().getHeading()));
-                        DriveTrain.getInstance().addVisionMeasurement(poseWithGyroRotation, est.timestampSeconds, estStdDevs);
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevs2());
                     });
         }
 
+        SmartDashboard.putBoolean("Cam1 Has Tag", !cam1Results.isEmpty());
+        SmartDashboard.putBoolean("Cam2 Has Tag", !cam2Results.isEmpty());
         return;
     }
 
@@ -346,39 +208,10 @@ public class Vision extends SubsystemBase {
             }
         }
     }
-    @AutoLogOutput
-    /**
-     * Returns the latest standard deviations of the estimated pose from {@link
-     * #getEstimatedGlobalPose()}, for use with {@link
-     * edu.wpi.first.math.estimator.SwerveDrivePoseEstimator SwerveDrivePoseEstimator}. This should
-     * only be used when there are targets visible.
-     */
     public Matrix<N3, N1> getEstimationStdDevs1() {
         return curStdDevs1;
     }
     public Matrix<N3, N1> getEstimationStdDevs2() {
         return curStdDevs2;
-    }
-
-    // ----- Simulation
-
-    public void simulationPeriodic(Pose2d robotSimPose) {
-        visionSim.update(robotSimPose);
-    }
-
-    /** Reset pose history of the robot in the vision system simulation. */
-    public void resetSimPose(Pose2d pose) {
-        if (Robot.isSimulation()) visionSim.resetRobotPose(pose);
-    }
-
-    /** A Field2d for visualizing our robot and objects on the field. */
-    public Field2d getSimDebugField() {
-        if (!Robot.isSimulation()) return null;
-        return visionSim.getDebugField();
-    }
-      
-    @FunctionalInterface
-    public static interface EstimateConsumer {
-        public void accept(Pose2d pose, double timestamp, Matrix<N3, N1> estimationStdDevs);
     }
 }

@@ -4,9 +4,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.AbsoluteEncoderConfig;
 import com.revrobotics.spark.config.AlternateEncoderConfig;
-import com.revrobotics.spark.config.EncoderConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.AlternateEncoderConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ModuleConstants;
@@ -32,13 +30,13 @@ public final class Configs {
                         shooterFlywheelConfig.encoder.velocityConversionFactor(1);
                         shooterFlywheelConfig.encoder.positionConversionFactor(1);
                        
+                        turretRotationConfig.inverted(true);
+                        // Set soft limits for turret rotation
+                        // turretRotationConfig.softLimit.forwardSoftLimit(Constants.TurretConstants.maxTurretAngleDegrees);
+                        // turretRotationConfig.softLimit.forwardSoftLimitEnabled(true);
+                        // turretRotationConfig.softLimit.reverseSoftLimit(Constants.TurretConstants.minTurretAngleDegrees);
+                        // turretRotationConfig.softLimit.reverseSoftLimitEnabled(true);
 
-                        // Turret configs
-                        turretRotationConfig.closedLoop
-                        //Delete .feedbacksensor if not using absolute encoder
-                                .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                                .pid(0.025, 0, 0.00015);
-                        turretRotationConfig.inverted(false);
                         turretRotationConfig.alternateEncoder
                                 .countsPerRevolution(8192)
                                 .inverted(false)
@@ -49,17 +47,22 @@ public final class Configs {
                 }
         }
         public static final class Agitator {
-                public static final SparkMaxConfig feederConfig = new SparkMaxConfig();
                 public static final SparkMaxConfig kickerConfig = new SparkMaxConfig();
                 
                 static {
                         //TODO: slime out owen
-                        feederConfig.closedLoop
-                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                                .pid(0.1, 0, 0); 
-                        feederConfig.inverted(false);
                         kickerConfig.closedLoop
-                                .pid(0.1, 0, 0);
+                                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                                .pid(0.0, 0, 0.00001) // TODO: tune these
+                        .feedForward
+                                .kV(0.00185);
+                        kickerConfig.inverted(false);
+                        kickerConfig.encoder.velocityConversionFactor(1);
+                        kickerConfig.encoder.positionConversionFactor(1);
+                        kickerConfig.closedLoop.maxMotion
+                                .cruiseVelocity(6784)
+                                .maxAcceleration(5000)
+                                .allowedProfileError(10);
                 }
         }
         public static final class MAXSwerveModule {
@@ -114,45 +117,35 @@ public final class Configs {
                 }
         }
     
-        public static final class Hopper {
-                public static final SparkMaxConfig hopperConfig = new SparkMaxConfig();
-                
-                static {     
-
-                        hopperConfig.closedLoop
-                        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
-                        .pid(0.01, 0, 0);
-                        hopperConfig.inverted(false);
-
-                        hopperConfig.alternateEncoder
-                        .countsPerRevolution(8192)
-                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
-
-                }
-        }
-
         public static final class Climber {
                 public static final SparkMaxConfig climberConfig = new SparkMaxConfig();
 
                 static {
                         climberConfig.closedLoop
-                        .pid(0, 0, 0);
+                        .pid(0, 0, 0); // TODO: tune and foid
                 }
         }
 
         public static final class Intake {
-                public static final SparkMaxConfig intakeConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig armConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig armFollowerConfig = new SparkMaxConfig();
 
                 static {
-                        intakeConfig.closedLoop
-                        .pid(0.05, 0, 0);
-                        intakeConfig.inverted(false);
+                        armConfig.inverted(false);
 
-                        intakeConfig.alternateEncoder
-                        .countsPerRevolution(8192)
+                        armConfig.absoluteEncoder
+                        .positionConversionFactor(2 * Math.PI)
+                        .inverted(true)
                         // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
-                        .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
+
+                        armFollowerConfig.inverted(true);
+
+                        armFollowerConfig.absoluteEncoder
+                        .positionConversionFactor(2 * Math.PI)
+                        .inverted(true)
+                        // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
                 }
         }
 }

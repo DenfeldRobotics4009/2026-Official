@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.1,
+        "y": 6.1
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.3236804564907283,
+        "y": 4.029814550641939
+      },
+      "isLocked": false,
+      "linkedName": "RightTrenchEndOfSHOOTING"
+    },
+    {
+      "anchor": {
+        "x": 3.7414693295292434,
+        "y": 0.6903566333808839
+      },
+      "prevControl": {
+        "x": 4.37546362339515,
+        "y": 0.7550499286733237
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "Right Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -52.50000000000001
+  },
+  "useDefaultConstraints": true
+}

@@ -5,27 +5,27 @@ import frc.robot.subsystems.AgitatorSubsystem;
 
 public class FeedShooterCommand extends Command{
     private AgitatorSubsystem m_agitatorSubsystem;
-    private double feederSpeed;
-    private double agitatorSpeed;
     private double kickerSpeed;
-        public FeedShooterCommand(AgitatorSubsystem agitatorSubsystem, double feederSpeed, double agitatorSpeed, double kickerSpeed ) {
+    private double agitatorSpeed;
+    private double assistorSpeed;
+        public FeedShooterCommand(AgitatorSubsystem agitatorSubsystem, double kickerSpeed, double agitatorSpeed, double assistorSpeed ) {
         this.m_agitatorSubsystem = agitatorSubsystem;
-        this.feederSpeed = feederSpeed;
-        this.agitatorSpeed = agitatorSpeed;
         this.kickerSpeed = kickerSpeed;
+        this.agitatorSpeed = agitatorSpeed;
+        this.assistorSpeed = assistorSpeed;
     }
 
     @Override
     public void end(boolean interrupted) {
-        m_agitatorSubsystem.setFeederSpeed(0);
-        m_agitatorSubsystem.setAgitatorSpeed(0);
         m_agitatorSubsystem.setKickerSpeed(0);
+        m_agitatorSubsystem.setAgitatorSpeed(0);
+        m_agitatorSubsystem.setAssistorSpeed(0);
     }
     @Override
     public void execute() {
-        m_agitatorSubsystem.setFeederSpeed(feederSpeed);
-        m_agitatorSubsystem.setAgitatorSpeed(agitatorSpeed);
         m_agitatorSubsystem.setKickerSpeed(kickerSpeed);
+        m_agitatorSubsystem.setAgitatorSpeed(agitatorSpeed);
+        m_agitatorSubsystem.setAssistorSpeed(assistorSpeed);
     }
 
     @Override

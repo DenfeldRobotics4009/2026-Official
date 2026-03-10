@@ -11,6 +11,12 @@
               {
                 "type": "named",
                 "data": {
+                  "name": "ToggleIntakePositionCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
                   "name": "FeedShooterCommand"
                 }
               },
@@ -61,6 +67,12 @@
               {
                 "type": "named",
                 "data": {
+                  "name": "ManualIntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
                   "name": "FeedShooterCommand"
                 }
               },
@@ -73,7 +85,7 @@
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 4.0
+                  "waitTime": 10.0
                 }
               }
             ]

@@ -3,39 +3,44 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6250213980028523,
-        "y": 5.982268188302426
+        "x": 3.69,
+        "y": 6.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.6250213980028523,
-        "y": 5.982268188302426
+        "x": 2.5847503566333803,
+        "y": 6.111654778887304
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.1537375178316684,
-        "y": 6.1245934379457925
+        "x": 0.75,
+        "y": 6.1
       },
       "prevControl": {
-        "x": 1.3090014265335228,
-        "y": 4.520199714693296
+        "x": 1.8756633380884447,
+        "y": 6.061184022824536
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Depot 1 End"
+      "linkedName": "Depot Intake end"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.2390158172231977,
+      "rotationDegrees": 0.0
+    }
+  ],
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 0.7640075973409338,
+      "minWaypointRelativePos": 0.6166932482721948,
       "maxWaypointRelativePos": 1.0,
       "constraints": {
-        "maxVelocity": 1.0,
+        "maxVelocity": 0.5,
         "maxAcceleration": 3.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
@@ -47,8 +52,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 2.0,
+    "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -56,7 +61,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -14.0362434679265
+    "rotation": 0.0
   },
   "reversed": false,
   "folder": "Depot Paths",
@@ -64,5 +69,5 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

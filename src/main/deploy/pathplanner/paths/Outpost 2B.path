@@ -8,7 +8,7 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.7100998573466473,
+        "x": 1.7100998573466475,
         "y": 0.8844365192582018
       },
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 24.923511995026175
+    "rotation": 132.78110349009359
   },
   "reversed": false,
   "folder": "Outpost Paths",

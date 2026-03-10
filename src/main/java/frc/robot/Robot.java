@@ -4,25 +4,26 @@
 
 package frc.robot;
 
+import org.opencv.core.Mat;
+import org.opencv.core.Point;
+import org.opencv.core.Scalar;
+import org.opencv.imgproc.Imgproc;
+
+import edu.wpi.first.cameraserver.CameraServer;
+import edu.wpi.first.cscore.CvSink;
+import edu.wpi.first.cscore.CvSource;
+import edu.wpi.first.cscore.UsbCamera;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.commands.ToggleHopperTargetCommand;
 import frc.robot.subsystems.DriveTrain;
-import frc.robot.subsystems.HopperSubsystem;
-import frc.robot.subsystems.Vision;
-import frc.robot.subsystems.HopperSubsystem.HopperSetpoint;
-
-import org.littletonrobotics.junction.AutoLog;
-import org.littletonrobotics.junction.LogFileUtil;
-import org.littletonrobotics.junction.LoggedRobot;
-import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.networktables.NT4Publisher;
-import org.littletonrobotics.junction.wpilog.WPILOGReader;
-import org.littletonrobotics.junction.wpilog.WPILOGWriter;
+import frc.robot.subsystems.TurretSubsystem;
 
 /**
  * The VM is configured to automatically run this class, and to call the functions corresponding to
@@ -32,8 +33,10 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
  */
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
+  Thread m_visionThread;
 
   private RobotContainer m_robotContainer;
+  
   private final Field2d m_field = new Field2d();
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -41,11 +44,44 @@ public class Robot extends TimedRobot {
    */
   @Override
   public void robotInit() {
+      m_visionThread =
+      new Thread(
+        () -> {
+        UsbCamera camera0 = CameraServer.startAutomaticCapture(0);
+        //UsbCamera camera1 = CameraServer.startAutomaticCapture(1);
+        camera0.setResolution(320, 240);
+        //camera1.setResolution(640, 480);
+
+        CvSink cvSink0 = CameraServer.getVideo(camera0);
+        //CvSink cvSink1 = CameraServer.getVideo(camera1);
+        CvSource outputStream = CameraServer.putVideo("Rectangle", 320, 240);
+
+        Mat mat = new Mat();
+
+        while (!Thread.interrupted()) {
+          if (cvSink0.grabFrame(mat) == 0) {
+            outputStream.notifyError(cvSink0.getError());
+            continue;
+          }
+          // if (cvSink1.grabFrame(mat) == 0) {
+          //   outputStream.notifyError(cvSink1.getError());
+          //   continue;
+          // }
+          Imgproc.rectangle(
+            mat, new Point(100, 100), new Point(400, 400), new Scalar(255, 255, 255), 5);
+
+            outputStream.putFrame(mat);
+        }
+
+        });
+
+    m_visionThread.setDaemon(true);
+    m_visionThread.start();
+    
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
     SmartDashboard.putData("Field", m_field);
-    HopperSubsystem.getInstance().setHopperTarget(HopperSetpoint.IN);
   }
 
   /**

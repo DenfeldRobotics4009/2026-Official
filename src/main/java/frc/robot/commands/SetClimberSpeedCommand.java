@@ -1,0 +1,25 @@
+package frc.robot.commands;
+
+import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.ClimberSubsystem;
+
+public class SetClimberSpeedCommand extends Command{
+    private ClimberSubsystem climber;
+    private double speed;
+
+    public SetClimberSpeedCommand(ClimberSubsystem climber, double speed){
+        this.climber = climber;
+        this.speed = speed;
+    }
+
+    @Override
+    public void execute () {
+        climber.setClimberSpeed(speed);
+    }
+
+    @Override
+    public boolean isFinished() {
+     return false;   
+    }
+    
+}

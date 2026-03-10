@@ -5,25 +5,19 @@
     "data": {
       "commands": [
         {
-          "type": "race",
+          "type": "parallel",
           "data": {
             "commands": [
               {
                 "type": "named",
                 "data": {
-                  "name": "FeedShooterCommand"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "ShootCommand"
+                  "name": "ToggleIntakePositionCommand"
                 }
               },
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 2.0
+                  "waitTime": 1.5
                 }
               }
             ]
@@ -61,47 +55,22 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "FeedShooterCommand"
+                  "name": "TurretAutoAimOdometryCommand"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "ShootCommand"
+                  "name": "ProfileShootCommand"
                 }
               },
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 4.0
+                  "waitTime": 2.0
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Left Trench 3a Cycle"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "IntakeCommand"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Left Trench 4a Cycle"
           }
         },
         {
@@ -111,22 +80,65 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "FeedShooterCommand"
+                  "name": "ProfileShootCommand"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "ShootCommand"
+                  "name": "IntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "FeedShooterCommand"
                 }
               },
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 4.0
+                  "waitTime": 3.5
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "RaiseIntakeForShootinCommand"
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "FeedShooterCommand"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 7.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ToggleIntakePositionCommand"
           }
         }
       ]

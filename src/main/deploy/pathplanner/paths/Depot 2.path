@@ -3,43 +3,43 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.1537375178316684,
-        "y": 6.1245934379457925
+        "x": 0.75,
+        "y": 6.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.334878744650499,
-        "y": 5.516476462196862
+        "x": 2.082681883024251,
+        "y": 6.061184022824536
       },
       "isLocked": false,
-      "linkedName": "Depot 1 End"
+      "linkedName": "Depot Intake end"
     },
     {
       "anchor": {
-        "x": 2.124136947218259,
-        "y": 2.3465049928673327
+        "x": 3.1,
+        "y": 6.1
       },
       "prevControl": {
-        "x": 2.680499286733238,
-        "y": 2.3076890156918695
+        "x": 2.7377175463623398,
+        "y": 6.087061340941512
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Depot 2 End"
+      "linkedName": "Stationary Left bump"
     }
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.24670131947221283,
-      "rotationDegrees": 90.0
+      "waypointRelativePos": 0.212653778558877,
+      "rotationDegrees": 0.0
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -47,13 +47,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": -45.65412455673927
   },
   "reversed": false,
   "folder": "Depot Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -14.0362434679265
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

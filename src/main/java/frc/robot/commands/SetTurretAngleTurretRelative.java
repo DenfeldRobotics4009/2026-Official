@@ -1,15 +1,20 @@
 package frc.robot.commands;
 
 
-import frc.robot.subsystems.TurretSubsystem;
-import frc.robot.subsystems.DriveTrain;
 import frc.robot.Constants;
+import frc.robot.Constants.TurretConstants;
+import frc.robot.RobotContainer;
+import frc.robot.subsystems.TurretSubsystem;
 
-import com.revrobotics.spark.SparkBase.ControlType;
+import java.util.Optional;
+
+import org.photonvision.targeting.PhotonTrackedTarget;
 
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class SetTurretAngleTurretRelative extends Command {
@@ -28,17 +33,39 @@ public class SetTurretAngleTurretRelative extends Command {
 
     @Override
     public void execute() {
-        // Calculate desired angle by subtracting transform theta from target theta.
-        Transform2d camToTag = m_turretSubsystem.getTurretToTargetTransform3d();
-        double tY = camToTag.getY();
-        double tX = camToTag.getX();
+        //get the tag position
+        Optional<PhotonTrackedTarget> maybeTarget = m_turretSubsystem.getBestHubTarget();
+        if (maybeTarget.isEmpty()) {
+            return; // no target, do nothing or fallback
+        }
+        PhotonTrackedTarget target = maybeTarget.get();
+        Transform3d cameraToTag = target.getBestCameraToTarget();
+        Optional<Pose3d> maybeTagPose = Constants.Vision.kTagLayout.getTagPose(target.getFiducialId());
+        if (maybeTagPose.isEmpty()) {
+            return; // unknown tag id
+        }
+        Pose3d tagPoseField = maybeTagPose.get(); 
+        //get camera position field ralative
+        Pose3d cameraPoseField = tagPoseField.transformBy(cameraToTag.inverse());
+        //get the turrets position field relative
+        Pose3d turretPoseField = cameraPoseField.transformBy(TurretConstants.turretToCamera.inverse());
 
-        double tTheta = Math.toDegrees(Math.atan(tY / tX));
-        double currentTheta = m_turretSubsystem.getTurretEncoderValue();
+        Pose2d hubPose = (RobotContainer.currentAlliance == Alliance.Red) ? Constants.TurretConstants.hubPosRed : Constants.TurretConstants.hubPosBlue;
 
-        double desiredTheta = currentTheta + tTheta;
+        // turret center position (field)
+        double turretX = turretPoseField.getX();
+        double turretY = turretPoseField.getY();
 
-        m_turretSubsystem.setTurretTurretRelativeSetpoint(desiredTheta);
+        // target (hub) position (field)
+        double hubX = hubPose.getX();
+        double hubY = hubPose.getY();
+
+        // compute bearing in field frame
+        double bearingFieldRad = Math.atan2(hubY - turretY, hubX - turretX); // radians
+        double bearingFieldDeg = Math.toDegrees(bearingFieldRad);
+
+        // Option A: send field-relative bearing to turret (your API will convert)
+        m_turretSubsystem.setFieldRelativeSetpoint(bearingFieldDeg);
         
     }
 
