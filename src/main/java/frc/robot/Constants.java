@@ -37,10 +37,14 @@ import edu.wpi.first.math.util.Units;
 public final class Constants {
       public static class Vision {
         // Camera transforms from robot center
-        public static final Transform3d kRobotToCam1 = 
+        public static final Transform3d kRobotToLeftCam = 
                 new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
-        public static final Transform3d kRobotToCam2 =
+        public static final Transform3d kRobotToRightCam =
                 new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
+        public static final Transform3d kRobotToFrontCam =
+                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
+        public static final Transform3d kRobotToBackCam =
+                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -209,7 +213,7 @@ public final class Constants {
 
 
     public static final double kickerSpeed = 3500;
-    public static final double agitatorSpeed = -0.98;
+    public static final double agitatorSpeed = -0.5;
     public static final double assistorSpeed = 0.2;
   }
 
