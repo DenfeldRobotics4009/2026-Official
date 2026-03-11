@@ -181,6 +181,10 @@ public final class Constants {
     public static final double turretOffsetX = 0.1715;
     public static final double turretOffsety = -0.1745;
 
+    public static final int hoodID = 20;
+    public static final double maxHoodAngleDegrees = 45;
+    public static final double minHoodAngleDegrees = 0;
+
     public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;

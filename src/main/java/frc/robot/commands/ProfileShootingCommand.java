@@ -29,10 +29,13 @@ public class ProfileShootingCommand extends Command {
         shotProfileMap.put(4.26, 3275.0);
         shotProfileMap.put(5.66, 3625.0);
 
+
+
     }
     @Override
     public void end(boolean interrupted) {
         m_turretSubsystem.setFlywheelSpeed(0);
+        m_turretSubsystem.setHoodSetpoint(0);
     }
 
 
@@ -50,12 +53,14 @@ public class ProfileShootingCommand extends Command {
         double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond * Math.cos(Math.toRadians(rTheta)) + turretXOffset * Math.sin(Math.toRadians(rTheta));
 
         double shotFriction = SmartDashboard.getNumber("Shot Friction", 0);
-        double targetX = (targetPose.getX() - robotXSpeed) * shotFriction;
-        double targetY = (targetPose.getY() - robotYSpeed) * shotFriction;
+        double targetX = targetPose.getX() - (robotXSpeed * shotFriction);
+        double targetY = targetPose.getY() - (robotYSpeed * shotFriction);
 
         double xDisSqr = Math.pow(robotX - targetX,2);
         double yDisSqr = Math.pow(robotY - targetY,2);
         double DistanceToHub = Math.sqrt(xDisSqr+yDisSqr);
+
+        boolean canHitHub = true;
 
         SmartDashboard.putNumber("Distance to Hub", DistanceToHub);
         String table = "ProfileShooting/";
@@ -63,9 +68,28 @@ public class ProfileShootingCommand extends Command {
         SmartDashboard.putNumber(table + "Y", targetPose.getY());
         SmartDashboard.putNumber(table + "TurretPosX", robotX);
         SmartDashboard.putNumber(table + "TurretPosY", robotY);
+        SmartDashboard.putBoolean("Can reach hub", canHitHub);
 
         m_turretSubsystem.setFlywheelSpeed((shotProfileMap.get(Math.sqrt(xDisSqr+yDisSqr))) * modifier);
         SmartDashboard.putNumber( table + "final flywheel speed", (shotProfileMap.get(Math.sqrt(xDisSqr+yDisSqr))) * modifier);
+
+        double gxsqr = Constants.TurretConstants.gravity * Math.pow(DistanceToHub, 2);
+        double yvsqr = 2 * Constants.TurretConstants.yPos * Math.pow(DistanceToHub, 2);
+        double insidesqrt = Math.sqrt(Math.pow(DistanceToHub, 4) - Constants.TurretConstants.gravity*(gxsqr+yvsqr));
+        double finalHoodAngle = Constants.TurretConstants.minHoodAngleDegrees;
+
+        if (Double.isNaN(insidesqrt)) {
+            canHitHub = false;
+            finalHoodAngle = Constants.TurretConstants.minHoodAngleDegrees;
+        } else {
+            double topOfFraction = Math.pow(DistanceToHub, 2) + insidesqrt;
+            double bottomOfFraction = Constants.TurretConstants.gravity * DistanceToHub;
+            double insideArcTan = topOfFraction / bottomOfFraction;
+            // math is hard
+            finalHoodAngle = Math.toDegrees(Math.atan(insideArcTan));
+            m_turretSubsystem.setHoodSetpoint(finalHoodAngle);
+        }
+    
     }
 
     @Override

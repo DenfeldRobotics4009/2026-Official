@@ -39,6 +39,9 @@ public class TurretSubsystem extends SubsystemBase{
     private SparkMax turretMotor;
     private PIDController turretPidController;
 
+    private SparkMax hoodMotor;
+    public final SparkClosedLoopController hoodClosedLoopController;
+
     private double flywheelSetpoint = 0.0;
     
     private static TurretSubsystem instance;
@@ -60,17 +63,19 @@ public class TurretSubsystem extends SubsystemBase{
         this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
-        
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
 
         turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         turretMotor.getAlternateEncoder().setPosition(Constants.TurretConstants.startAngle);
-
         turretPidController = new PIDController(0.02, 0, 0.000375);
+
+        this.hoodMotor = new SparkMax(
+            Constants.TurretConstants.hoodID, MotorType.kBrushless);
+        this.hoodClosedLoopController = hoodMotor.getClosedLoopController();
+        hoodMotor.configure(Configs.Turret.hoodConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         
     }
 
@@ -126,8 +131,27 @@ public class TurretSubsystem extends SubsystemBase{
 
     }
 
+    public double validateHoodDegrees(double desiredAngle) {
+        final double max = Constants.TurretConstants.maxHoodAngleDegrees;
+        final double min = Constants.TurretConstants.minHoodAngleDegrees;
+        double finalAngle;
+        if (desiredAngle > max) {
+            finalAngle = max;
+        } else if (desiredAngle < min) {
+            finalAngle = min;
+        } else {
+            finalAngle = desiredAngle;
+        }
+        finalAngle = Math.max(min, Math.min(max, finalAngle));
+        return finalAngle;
+    }
+
     public void stopTurretMotorFromSpinning() {
         turretMotor.set(0);
+    }
+
+    public void setHoodSetpoint(double hoodAngle) {
+        hoodClosedLoopController.setSetpoint(validateHoodDegrees(hoodAngle), ControlType.kPosition);
     }
 
     public void setRobotRelativeSetpoint(double turretAngle) {
