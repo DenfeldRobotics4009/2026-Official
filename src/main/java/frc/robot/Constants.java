@@ -161,7 +161,7 @@ public final class Constants {
     public static final int ClimberMotorID = 14;
     
     public static final double enumClimberDOWN = 0;
-    public static final double enumClimberUP = -24; // TODO: tune
+    public static final double enumClimberUP = 0; // TODO: tune
 
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;

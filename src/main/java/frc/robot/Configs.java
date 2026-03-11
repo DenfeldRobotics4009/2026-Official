@@ -123,6 +123,10 @@ public final class Configs {
                 static {
                         climberConfig.closedLoop
                         .pid(0, 0, 0); // TODO: tune and foid
+                        climberConfig.absoluteEncoder
+                        .positionConversionFactor(1)
+                        .inverted(false)
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
                 }
         }
 
