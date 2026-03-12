@@ -39,8 +39,8 @@ public class TurretSubsystem extends SubsystemBase{
     private SparkMax turretMotor;
     private PIDController turretPidController;
 
-    private SparkMax hoodMotor;
-    public final SparkClosedLoopController hoodClosedLoopController;
+    // private SparkMax hoodMotor;
+    // public final SparkClosedLoopController hoodClosedLoopController;
 
     private double flywheelSetpoint = 0.0;
     
@@ -72,10 +72,11 @@ public class TurretSubsystem extends SubsystemBase{
         turretMotor.getAlternateEncoder().setPosition(Constants.TurretConstants.startAngle);
         turretPidController = new PIDController(0.02, 0, 0.000375);
 
-        this.hoodMotor = new SparkMax(
-            Constants.TurretConstants.hoodID, MotorType.kBrushless);
-        this.hoodClosedLoopController = hoodMotor.getClosedLoopController();
-        hoodMotor.configure(Configs.Turret.hoodConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        // this.hoodMotor = new SparkMax(
+        //     Constants.TurretConstants.hoodID, MotorType.kBrushless);
+        // this.hoodClosedLoopController = hoodMotor.getClosedLoopController();
+        // hoodMotor.configure(Configs.Turret.hoodConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        // hoodClosedLoopController.setSetpoint(Constants.TurretConstants.minHoodAngleDegrees, ControlType.kPosition);
         
     }
 
@@ -150,9 +151,9 @@ public class TurretSubsystem extends SubsystemBase{
         turretMotor.set(0);
     }
 
-    public void setHoodSetpoint(double hoodAngle) {
-        hoodClosedLoopController.setSetpoint(validateHoodDegrees(hoodAngle), ControlType.kPosition);
-    }
+    // public void setHoodSetpoint(double hoodAngle) {
+    //     hoodClosedLoopController.setSetpoint(validateHoodDegrees(hoodAngle), ControlType.kPosition);
+    // }
 
     public void setRobotRelativeSetpoint(double turretAngle) {
         double validDegrees = validateDegrees(turretAngle);
