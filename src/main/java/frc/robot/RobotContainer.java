@@ -41,7 +41,7 @@ import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.ShootCommand;
 import frc.robot.commands.SpinAgitatorCommand;
 import frc.robot.commands.SpinKickerCommand;
-import frc.robot.commands.ToggleClimberTargetCommand;
+// import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.SpinAssistorCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
 import frc.robot.subsystems.ClimberSubsystem;
@@ -241,9 +241,9 @@ SmartDashboard.putNumber("Shot Friction", 0);
     );
 
     // Toggle Climber: operator y
-    new JoystickButton(m_operatorController, Button.kY.value).onTrue(
-      new ToggleClimberTargetCommand()
-    );
+    // new JoystickButton(m_operatorController, Button.kY.value).onTrue(
+    //   new ToggleClimberTargetCommand()
+    // );
 
 
     // // Toggle Intake: operator left dpad

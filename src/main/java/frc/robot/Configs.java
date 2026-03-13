@@ -18,7 +18,7 @@ public final class Configs {
                         // Flywheel configs
                         shooterFlywheelConfig.closedLoop
                         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                        .pid(0.0005, 0, 0.00001)
+                        .pid(0.001, 0, 0.03)
                         .feedForward
                                 .kV(0.00185);
                                 // Set MAXMotion parameters

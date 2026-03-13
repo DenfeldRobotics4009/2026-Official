@@ -35,7 +35,7 @@ public class ProfileShootingCommand extends Command {
     @Override
     public void end(boolean interrupted) {
         m_turretSubsystem.setFlywheelSpeed(0);
-        m_turretSubsystem.setHoodSetpoint(0);
+        // m_turretSubsystem.setHoodSetpoint(0);
     }
 
 
@@ -87,7 +87,7 @@ public class ProfileShootingCommand extends Command {
             double insideArcTan = topOfFraction / bottomOfFraction;
             // math is hard
             finalHoodAngle = Math.toDegrees(Math.atan(insideArcTan));
-            m_turretSubsystem.setHoodSetpoint(finalHoodAngle);
+            // m_turretSubsystem.setHoodSetpoint(finalHoodAngle);
         }
     
     }
