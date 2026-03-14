@@ -3,16 +3,16 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6767760342368048,
-        "y": 0.5609700427960058
+        "x": 3.0169044222539223,
+        "y": 0.8844365192582018
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.955934379457918,
-        "y": 0.5997860199714693
+        "x": 1.2960627674750356,
+        "y": 0.9232524964336652
       },
       "isLocked": false,
-      "linkedName": "Right Trench 1 start"
+      "linkedName": "right trench 2 end"
     },
     {
       "anchor": {
@@ -38,7 +38,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 4.0,
+    "maxVelocity": 1.0,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -53,7 +53,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 143.42696902148072
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

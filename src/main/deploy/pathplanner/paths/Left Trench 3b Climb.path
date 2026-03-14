@@ -3,62 +3,37 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5991440798858774,
-        "y": 7.327888730385164
+        "x": 1.9556,
+        "y": 5.955
       },
       "prevControl": null,
       "nextControl": {
-        "x": -0.023680456490726698,
-        "y": 7.444336661911556
+        "x": 1.6712838801711838,
+        "y": 5.555292439372327
       },
       "isLocked": false,
-      "linkedName": "Left Trench 1 start"
+      "linkedName": "left trench 2 end"
     },
     {
       "anchor": {
-        "x": 1.8265477888730377,
-        "y": 1.7642653352353794
+        "x": 0.9208416547788869,
+        "y": 4.662524964336662
       },
       "prevControl": {
-        "x": 2.5122967189728955,
-        "y": 1.7642653352353794
-      },
-      "nextControl": {
-        "x": 0.9200102654246929,
-        "y": 1.7642653352353794
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 1.2443081312410837,
-        "y": 2.838174037089873
-      },
-      "prevControl": {
-        "x": 1.309001426533523,
-        "y": 1.7125106990014276
+        "x": 0.920841654778887,
+        "y": 6.525691868758916
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": null
     }
   ],
-  "rotationTargets": [
-    {
-      "waypointRelativePos": 0.18629173989456022,
-      "rotationDegrees": -125.00000000000001
-    },
-    {
-      "waypointRelativePos": 0.5,
-      "rotationDegrees": 90.0
-    }
-  ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 4.0,
+    "maxVelocity": 1.0,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -67,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": -90.56170533256653
   },
   "reversed": false,
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 0.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

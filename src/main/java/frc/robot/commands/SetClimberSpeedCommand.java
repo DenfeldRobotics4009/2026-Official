@@ -18,6 +18,11 @@ public class SetClimberSpeedCommand extends Command{
     }
 
     @Override
+    public void end (boolean interrupted) {
+        climber.setClimberSpeed(0);
+    }
+
+    @Override
     public boolean isFinished() {
      return false;   
     }

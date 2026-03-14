@@ -83,6 +83,7 @@ public class RobotContainer {
   private final SendableChooser<Command> autoChooser;
 
   private double profileModifier = 1;
+  private double intakeMiddleSetpoint = Constants.IntakeConstants.enumIntakeMiddleFromUp;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -111,6 +112,8 @@ SmartDashboard.putNumber("Shot Friction", 0);
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
     SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
     // SmartDashboard.putNumber("Distance to Hub", 0);
+
+    SmartDashboard.putNumber("Intake Offset", IntakeSubsystem.offset);
     
 
     // Configure the button bindings
@@ -137,6 +140,7 @@ SmartDashboard.putNumber("Shot Friction", 0);
         SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
+  @SuppressWarnings("static-access")
   private void configureButtonBindings() {
 
     // TESTING CONTROLS
@@ -253,6 +257,14 @@ SmartDashboard.putNumber("Shot Friction", 0);
     // // Toggle Intake WHILE SHOOTING: operator right dpad
     m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
       new RaiseIntakeForShootinCommand()
+    );
+
+    // Adjust middle intake setpoint
+    new JoystickButton(m_operatorController, Button.kStart.value).onTrue(
+      new RunCommand(() -> IntakeSubsystem.offset += 0.1)
+    );
+    new JoystickButton(m_operatorController, Button.kBack.value).onTrue(
+      new RunCommand(() -> IntakeSubsystem.offset -= 0.1)
     );
 
     // // Rumble controllers if camera can see tag
