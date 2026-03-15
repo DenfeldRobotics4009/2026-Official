@@ -22,11 +22,12 @@ public class ProfileShootingCommand extends Command {
         this.m_driveTrain = driveTrain;
         this.targetPose = targetPose;
         this.modifier = modifier;
-        shotProfileMap.put(2.8194, 2975.0);
-        shotProfileMap.put(2.4638, 2685.0);
-        shotProfileMap.put(1.905, 2600.0);
-        shotProfileMap.put(1.702, 2557.0);
-        shotProfileMap.put(2.6797, 2816.0);
+        shotProfileMap.put(2.8194, 3200.0);
+        shotProfileMap.put(2.4638, 2890.0);
+        shotProfileMap.put(1.905, 2825.0);
+        shotProfileMap.put(1.702, 2780.0);
+        shotProfileMap.put(2.6797, 3075.0);
+        shotProfileMap.put(4.156, 3655.0);
 
 
     }

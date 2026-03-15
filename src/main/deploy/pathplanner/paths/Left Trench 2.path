@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.952598351561262,
-        "y": 7.1366403550483435
+        "x": 8.347631954350925,
+        "y": 7.41845934379458
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 end"
@@ -38,7 +38,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 2.0,
+    "maxVelocity": 1.75,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,

@@ -120,12 +120,12 @@ public final class Constants {
     public static final int ArmFollowerMotorID = 10;
     public static final int FuelIntakingMotorID = 12; 
     public static final double enumIntakeUP = 0.15; //0.05;
-    public static final double enumIntakeDOWN = 1.5; //1.15; 
+    public static final double enumIntakeDOWN = 1.65; //1.15; 
     public static final double enumIntakeMiddleFromUp = 0.6;
     public static final double enumIntakeMiddleFromDown = 0.6; 
 
     public static final double deadzoneUP = 0.22; //0.2;
-    public static final double deadzoneDOWN = 1.5; //1.15;
+    public static final double deadzoneDOWN = 1.6; //1.15;
     
     public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
@@ -133,7 +133,7 @@ public final class Constants {
     public static final double armRotationSpeedDown = 0.08;
     public static final double armRotationSpeedUp = -0.2;
 
-    public static final double armkF = 0.19; //0.175; // TODO: tune
+    public static final double armkF = 0.3; //0.175; // TODO: tune
     public static final double armOffsetTolerance = 0.1;
     public static final double armZeroOffset = 0.19;
   }

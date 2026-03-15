@@ -1,0 +1,31 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Left Trench 1b"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Left Trench 2b"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Left Trench 3a Depot"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": "Trench Autos",
+  "choreoAuto": false
+}

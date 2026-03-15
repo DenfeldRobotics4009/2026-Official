@@ -46,7 +46,7 @@ public class IntakeSubsystem extends SubsystemBase{
                     Constants.IntakeConstants.ArmMotorID, 
                     MotorType.kBrushless
                 );
-                this.armPidController = new PIDController(0.25, 0, 0.027);
+                this.armPidController = new PIDController(0.26, 0.04, 0.027);
                 ArmMotor.configure(Configs.Intake.armConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
                 armPidController.enableContinuousInput(0, 2*Math.PI);
                 // armPidController.setSetpoint(1.44);

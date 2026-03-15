@@ -1,0 +1,63 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.5991440798858774,
+        "y": 7.327888730385164
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 8.153552068473608,
+        "y": 7.780741797432238
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 1 C"
+    },
+    {
+      "anchor": {
+        "x": 8.172555555555556,
+        "y": 4.71711111111111
+      },
+      "prevControl": {
+        "x": 7.860733333333334,
+        "y": 7.2799000000000005
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Left Trench 1 end"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.2882249560632648,
+      "rotationDegrees": 2.4793775648261653
+    },
+    {
+      "waypointRelativePos": 0.4165202108963075,
+      "rotationDegrees": 112.03081599281312
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.5,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 77.47119229084866
+  },
+  "reversed": false,
+  "folder": "Left Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 3.052882514792489
+  },
+  "useDefaultConstraints": false
+}

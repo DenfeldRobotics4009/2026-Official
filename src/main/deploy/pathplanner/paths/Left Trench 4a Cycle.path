@@ -8,7 +8,7 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.5068045649072748,
+        "x": 0.506804564907275,
         "y": 7.86957709621176
       },
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": -177.95459151111294
   },
   "reversed": false,
   "folder": "Left Trench Paths",

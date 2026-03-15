@@ -7,13 +7,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "Pid Tuning Path"
+            "pathName": "Right Trench 1"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Right Trench 2"
           }
         }
       ]
     }
   },
   "resetOdom": true,
-  "folder": "Test Autos",
+  "folder": "Trench Autos",
   "choreoAuto": false
 }
