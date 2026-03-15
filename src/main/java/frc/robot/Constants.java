@@ -206,7 +206,8 @@ public final class Constants {
     // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
 
     public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
-    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,4.2), new Rotation2d());
+    //public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
 
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;

@@ -46,7 +46,7 @@ public class SetTurretAngleOdometryRelative extends Command {
         double rY = currentRobotPose2d.getY() + (turretYOffset * Math.cos(Math.toRadians(rTheta))) + turretXOffset * Math.sin(Math.toRadians(rTheta));
         double rX = currentRobotPose2d.getX() + (turretXOffset * Math.cos(Math.toRadians(rTheta))) - turretYOffset * Math.sin(Math.toRadians(rTheta));
 
-        double shotFriction = SmartDashboard.getNumber("Shot Friction", 0);
+        double shotFriction = SmartDashboard.getNumber("Shot Friction", 2);
         double tY = targetPose.getY() - (robotYSpeed * shotFriction);
         double tX = targetPose.getX() - (robotXSpeed * shotFriction);
 

@@ -8,6 +8,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
 import frc.robot.Constants;
@@ -48,5 +49,9 @@ public class AgitatorSubsystem extends SubsystemBase{
 
     public void setAssistorSpeed(double assistorSpeed){
         assistorMotor.set(assistorSpeed);
+    }
+
+    public void periodic() {
+        SmartDashboard.putNumber("Kicker Speed", kickerMotor.getEncoder().getVelocity());
     }
 }

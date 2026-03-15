@@ -22,13 +22,11 @@ public class ProfileShootingCommand extends Command {
         this.m_driveTrain = driveTrain;
         this.targetPose = targetPose;
         this.modifier = modifier;
-        shotProfileMap.put(2.3, 2700.0);
-        shotProfileMap.put(3.01, 2850.0);
-        shotProfileMap.put(3.2, 3000.0);
-        shotProfileMap.put(3.4, 3050.0);
-        shotProfileMap.put(4.26, 3275.0);
-        shotProfileMap.put(5.66, 3625.0);
-
+        shotProfileMap.put(2.8194, 2975.0);
+        shotProfileMap.put(2.4638, 2685.0);
+        shotProfileMap.put(1.905, 2600.0);
+        shotProfileMap.put(1.702, 2557.0);
+        shotProfileMap.put(2.6797, 2816.0);
 
 
     }
@@ -52,7 +50,7 @@ public class ProfileShootingCommand extends Command {
         double robotXSpeed = currentRobotSpeeds.vxMetersPerSecond * Math.cos(Math.toRadians(rTheta)) - turretYOffset * Math.sin(Math.toRadians(rTheta));
         double robotYSpeed = currentRobotSpeeds.vyMetersPerSecond * Math.cos(Math.toRadians(rTheta)) + turretXOffset * Math.sin(Math.toRadians(rTheta));
 
-        double shotFriction = SmartDashboard.getNumber("Shot Friction", 0);
+        double shotFriction = SmartDashboard.getNumber("Shot Friction", 2);
         double targetX = targetPose.getX() - (robotXSpeed * shotFriction);
         double targetY = targetPose.getY() - (robotYSpeed * shotFriction);
 
