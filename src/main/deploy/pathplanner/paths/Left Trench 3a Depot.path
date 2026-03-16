@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.9556,
-        "y": 5.954655555555555
+        "x": 1.9171184022824534,
+        "y": 6.538630527817404
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.5926001847250624,
-        "y": 5.954655555555555
+        "x": 1.9045141226818827,
+        "y": 5.764046298938027
       },
       "isLocked": false,
       "linkedName": "left trench 2 end"
@@ -28,7 +28,12 @@
       "linkedName": "Left Trench 3a end"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.5,
+      "rotationDegrees": 0.0
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
@@ -48,7 +53,7 @@
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": -49.76364169072639
   },
   "useDefaultConstraints": false
 }

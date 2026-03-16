@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5991440798858774,
-        "y": 7.327888730385164
+        "x": 3.6120827389443653,
+        "y": 7.405520684736091
       },
       "prevControl": null,
       "nextControl": {
-        "x": 8.153552068473608,
-        "y": 7.780741797432238
+        "x": 8.011226818830243,
+        "y": 7.4702139800285305
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 C"
@@ -30,11 +30,11 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.2882249560632648,
-      "rotationDegrees": 2.4793775648261653
+      "waypointRelativePos": 0.23374340949033337,
+      "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 0.4165202108963075,
+      "waypointRelativePos": 0.43585237258347775,
       "rotationDegrees": 112.03081599281312
     }
   ],
@@ -57,7 +57,7 @@
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 3.052882514792489
+    "rotation": 0.0
   },
   "useDefaultConstraints": false
 }
