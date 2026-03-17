@@ -285,7 +285,7 @@ SmartDashboard.putNumber("Shot Friction", 2);
     );
 
     // Precision mode: driver right bumper
-    new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
+    new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
       new PrecisionModeCommand()
     );
 
@@ -294,8 +294,8 @@ SmartDashboard.putNumber("Shot Friction", 2);
       new RunCommand(() -> m_robotDrive.setX())
     );
 
-    // Zero heading: driver start
-    new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
+    // Zero heading: driver y
+    new JoystickButton(m_driverController, Button.kY.value).onTrue(
       new ZeroHeading()
     );
 
