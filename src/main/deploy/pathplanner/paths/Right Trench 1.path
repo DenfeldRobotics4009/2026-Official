@@ -30,8 +30,8 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.469244288224958,
-      "rotationDegrees": 180.0
+      "waypointRelativePos": 0.35431654676259,
+      "rotationDegrees": 0.0
     },
     {
       "waypointRelativePos": 0.6449912126537776,
@@ -57,7 +57,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 0.0
   },
   "useDefaultConstraints": false
 }

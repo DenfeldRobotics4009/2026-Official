@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.0169044222539223,
-        "y": 0.8844365192582018
+        "x": 1.9559343794579171,
+        "y": 1.5960627674750367
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.2960627674750356,
-        "y": 0.9232524964336652
+        "x": 1.6814639726663914,
+        "y": 1.5960627674750367
       },
       "isLocked": false,
       "linkedName": "right trench 2 end"
@@ -17,11 +17,27 @@
     {
       "anchor": {
         "x": 1.2184308131241082,
+        "y": 1.803081312410841
+      },
+      "prevControl": {
+        "x": 1.218430813124108,
+        "y": 1.2969828888856956
+      },
+      "nextControl": {
+        "x": 1.2184308131241084,
+        "y": 2.2171184022824524
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.2184308131241082,
         "y": 2.8122967189728967
       },
       "prevControl": {
-        "x": 1.2443081312410842,
-        "y": 1.8160199714693306
+        "x": 1.2184308131241082,
+        "y": 2.3950375019853456
       },
       "nextControl": null,
       "isLocked": false,
@@ -30,7 +46,7 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.4780316344463953,
+      "waypointRelativePos": 0.95,
       "rotationDegrees": 90.0
     }
   ],
@@ -53,7 +69,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 143.42696902148072
+    "rotation": 47.29061004263858
   },
   "useDefaultConstraints": false
 }

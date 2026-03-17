@@ -16,12 +16,28 @@
     },
     {
       "anchor": {
-        "x": 3.0169044222539223,
-        "y": 0.8844365192582018
+        "x": 4.647175463623395,
+        "y": 0.6515406562054205
       },
       "prevControl": {
-        "x": 5.552881597717544,
-        "y": 0.34101283880171074
+        "x": 7.221968616262483,
+        "y": 0.5997860199714706
+      },
+      "nextControl": {
+        "x": 1.930482596370568,
+        "y": 0.7061475480094958
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.9559343794579171,
+        "y": 1.5960627674750367
+      },
+      "prevControl": {
+        "x": 1.503081312410842,
+        "y": 1.2725962910128386
       },
       "nextControl": null,
       "isLocked": false,
@@ -30,11 +46,11 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.5571177504393662,
+      "waypointRelativePos": 0.6187050359712324,
       "rotationDegrees": 180.0
     },
     {
-      "waypointRelativePos": 0.8980667838312852,
+      "waypointRelativePos": 1.2553956834532465,
       "rotationDegrees": 180.0
     }
   ],
@@ -51,7 +67,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 143.42696902148072
+    "rotation": 47.29061004263858
   },
   "reversed": false,
   "folder": "Right Trench Paths",
