@@ -193,8 +193,8 @@ public final class Constants {
     public static final double startAngle = 0;
 
     public static final double maxTurretSpeed = 0.45; // TODO: tune
-    public static final double maxTurretAngleDegrees = 80;
-    public static final double minTurretAngleDegrees = -258;
+    public static final double maxTurretAngleDegrees = 81;
+    public static final double minTurretAngleDegrees = -256;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
 
     public static final Transform3d turretToCamera = new Transform3d(
