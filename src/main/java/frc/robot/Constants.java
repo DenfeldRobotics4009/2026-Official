@@ -38,13 +38,13 @@ public final class Constants {
       public static class Vision {
         // Camera transforms from robot center
         public static final Transform3d kRobotToLeftCam = 
-                new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
+                new Transform3d(new Translation3d(0.0512, 0.2978, 0.), new Rotation3d(0, 0, Math.PI /2));
         public static final Transform3d kRobotToRightCam =
-                new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
+                new Transform3d(new Translation3d(0.0635, -0.301, 0.42545), new Rotation3d(0, 0, -(Math.PI / 2)));
         public static final Transform3d kRobotToFrontCam =
-                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.0243, -0.2873, 0.48895), new Rotation3d(0, 0, 0));
         public static final Transform3d kRobotToBackCam =
-                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.02876, 0.219, 0.47625), new Rotation3d(0, 0, Math.PI));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -193,8 +193,8 @@ public final class Constants {
     public static final double startAngle = 0;
 
     public static final double maxTurretSpeed = 0.45; // TODO: tune
-    public static final double maxTurretAngleDegrees = 80;//83.373;
-    public static final double minTurretAngleDegrees = -258;//-262.33;
+    public static final double maxTurretAngleDegrees = 80;
+    public static final double minTurretAngleDegrees = -258;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
 
     public static final Transform3d turretToCamera = new Transform3d(
