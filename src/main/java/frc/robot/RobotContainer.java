@@ -28,10 +28,12 @@ import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.AimTurretCommand;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualIntakeCommand;
@@ -210,18 +212,19 @@ SmartDashboard.putNumber("Shot Friction", 2);
 
     // Bump down shot profile: Operator left stick
     new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
-      new RunCommand(() -> profileModifier -= 0.04)
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(25))
     );
 
     // Bump up shot profile: Operator right stick
     new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
-      new RunCommand(() -> profileModifier += 0.04)
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(-25))
     );
+
+    
   
-    // Rev Flywheel with shot profile: Operator left trigger
+    // Aim Turret and rev flywheel: operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
-      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, profileModifier)
+      new AimTurretCommand(m_turretSubsystem)
     );
 
     // Rev Flywheel with constant shot
@@ -383,7 +386,7 @@ SmartDashboard.putNumber("Shot Friction", 2);
 
   public static Alliance currentAlliance = Alliance.Red;
 
-  public Alliance getCurrentAlliance() {
+  public static Alliance getCurrentAlliance() {
     Optional<Alliance> alliance = DriverStation.getAlliance();
     currentAlliance = alliance.get();
     return alliance.get();

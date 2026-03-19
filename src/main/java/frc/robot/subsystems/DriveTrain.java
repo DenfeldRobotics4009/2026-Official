@@ -76,7 +76,7 @@ public class DriveTrain extends SubsystemBase {
   private final SwerveDrivePoseEstimator poseEstimator;
   
   // The gyro sensor
-  private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
+  public final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
 
   /** Creates a new DriveSubsystem. */
   public DriveTrain() {
@@ -175,6 +175,10 @@ public void driveRobotRelative(ChassisSpeeds speed) {
       m_frontRight.getState(),
       m_rearLeft.getState(),
       m_rearRight.getState());
+    }
+
+    public ChassisSpeeds getFieldRelativeSpeeds() {
+      return ChassisSpeeds.fromRobotRelativeSpeeds(getRobotRelativeSpeeds(), getHeadingAsRotation2D());
     }
 
   /**

@@ -29,7 +29,13 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
+import frc.robot.ShotCalculator;
+import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.TurretConstants;
+import frc.robot.ProjectileSimulator;
+import frc.robot.ProjectileSimulator.GeneratedLUT;
+import frc.robot.ProjectileSimulator.LUTEntry;
+import frc.robot.ProjectileSimulator.SimParameters;
 
 public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
@@ -47,6 +53,8 @@ public class TurretSubsystem extends SubsystemBase{
     private static TurretSubsystem instance;
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
+
+    public ShotCalculator calc;
     
 
     public static  TurretSubsystem getInstance() {
@@ -77,7 +85,48 @@ public class TurretSubsystem extends SubsystemBase{
         // this.hoodClosedLoopController = hoodMotor.getClosedLoopController();
         // hoodMotor.configure(Configs.Turret.hoodConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         // hoodClosedLoopController.setSetpoint(Constants.TurretConstants.minHoodAngleDegrees, ControlType.kPosition);
+
+        SimParameters params = new SimParameters(
+        0.215,   // ball mass kg
+        0.1501,  // ball diameter m
+        0.47,    // drag coeff (smooth sphere)
+        0.2,     // Magnus coeff
+        1.225,   // air density kg/m^3
+        0.43,    // exit height from floor, measure from CAD
+        0.1016,  // wheel diameter, measure with calipers
+        1.83,    // target height, from game manual
+        0.6,     // slip factor (0=no grip, 1=perfect), tune on robot
+        .0,    // launch angle degrees from horizontal
+        0.001,   // sim timestep
+        1500, 6500,
+        25, 15.0  // RPM range, search iters, max sim time
+    );
+    ProjectileSimulator sim = new ProjectileSimulator(params);
+    GeneratedLUT lut = sim.generateLUT();
+    for (LUTEntry entry : lut.entries()) {
+        if (entry.reachable()) {
+            System.out.printf("%.2fm -> %.0f RPM, %.3fs TOF%n",
+                entry.distanceM(), entry.rpm(), entry.tof());
+        }
+    }
         
+        ShotCalculator.Config config = new ShotCalculator.Config();
+        config.launcherOffsetX = Constants.TurretConstants.turretOffsetX;  // meters forward of robot center
+        config.launcherOffsetY = Constants.TurretConstants.turretOffsety;   // meters left of center
+        config.phaseDelayMs = 25;
+        config.mechLatencyMs = 25;
+        config.maxTiltDeg = 5;
+        config.headingSpeedScalar = 1;
+        config.headingReferenceDistance = 3;
+    
+        calc = new ShotCalculator(config);
+    
+        // load your shooter LUT (from ProjectileSimulator or hand-tuned)
+        for (var entry : lut.entries()) {
+            if (entry.reachable()) {
+                calc.loadLUTEntry(entry.distanceM(), entry.rpm(), entry.tof());
+            }
+        }
     }
 
     public double getTurretEncoderValue() {
@@ -167,6 +216,22 @@ public class TurretSubsystem extends SubsystemBase{
         turretPidController.setSetpoint(validDegrees);
     }
 
+    public void calculateShotProfile() {
+        ShotCalculator.ShotInputs inputs = new ShotCalculator.ShotInputs(
+        DriveTrain.getInstance().getPose(), DriveTrain.getInstance().getFieldRelativeSpeeds(), DriveTrain.getInstance().getRobotRelativeSpeeds(),
+        (onBlueAlliance()? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed).getTranslation(),
+        onBlueAlliance()? new Translation2d(-1, 0) : new Translation2d(1,0),
+        0.9,
+        DriveTrain.getInstance().m_gyro.getPitch(),
+        DriveTrain.getInstance().m_gyro.getRoll()
+    );
+    ShotCalculator.LaunchParameters result = calc.calculate(inputs);
+    if (result.isValid() && result.confidence() > 50) {
+        setFlywheelSpeed(result.rpm());
+        setFieldRelativeSetpoint(result.driveAngle().getDegrees());
+    }
+    }
+
     public void calculateTurretMotion(){
         double turretPower = turretPidController.calculate(getTurretEncoderValue());
         turretPower = Math.max(-TurretConstants.maxTurretSpeed, Math.min(TurretConstants.maxTurretSpeed, turretPower));
@@ -183,11 +248,17 @@ public class TurretSubsystem extends SubsystemBase{
         setTurretSpeed(turretPower);
     }
 
+    private boolean onBlueAlliance() {
+        return RobotContainer.getCurrentAlliance() == Alliance.Blue;
+    }
+
     @Override
     public void periodic() {
        
         pushToSmartDashboard();
        // System.out.println("Current Position: " + getTurretEncoderValue());
+
+
     }
 
 
