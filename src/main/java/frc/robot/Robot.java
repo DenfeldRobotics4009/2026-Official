@@ -33,7 +33,7 @@ import frc.robot.subsystems.TurretSubsystem;
  */
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
-  Thread m_visionThread;
+  // Thread m_visionThread;
 
   private RobotContainer m_robotContainer;
   
@@ -44,39 +44,39 @@ public class Robot extends TimedRobot {
    */
   @Override
   public void robotInit() {
-      m_visionThread =
-      new Thread(
-        () -> {
-        UsbCamera camera0 = CameraServer.startAutomaticCapture(0);
-        //UsbCamera camera1 = CameraServer.startAutomaticCapture(1);
-        camera0.setResolution(320, 240);
-        //camera1.setResolution(640, 480);
+    //   m_visionThread =
+    //   new Thread(
+    //     () -> {
+    //     UsbCamera camera0 = CameraServer.startAutomaticCapture(0);
+    //     //UsbCamera camera1 = CameraServer.startAutomaticCapture(1);
+    //     camera0.setResolution(320, 240);
+    //     //camera1.setResolution(640, 480);
 
-        CvSink cvSink0 = CameraServer.getVideo(camera0);
-        //CvSink cvSink1 = CameraServer.getVideo(camera1);
-        CvSource outputStream = CameraServer.putVideo("Rectangle", 320, 240);
+    //     CvSink cvSink0 = CameraServer.getVideo(camera0);
+    //     //CvSink cvSink1 = CameraServer.getVideo(camera1);
+    //     CvSource outputStream = CameraServer.putVideo("Rectangle", 320, 240);
 
-        Mat mat = new Mat();
+    //     Mat mat = new Mat();
 
-        while (!Thread.interrupted()) {
-          if (cvSink0.grabFrame(mat) == 0) {
-            outputStream.notifyError(cvSink0.getError());
-            continue;
-          }
-          // if (cvSink1.grabFrame(mat) == 0) {
-          //   outputStream.notifyError(cvSink1.getError());
-          //   continue;
-          // }
-          Imgproc.rectangle(
-            mat, new Point(100, 100), new Point(400, 400), new Scalar(255, 255, 255), 5);
+    //     while (!Thread.interrupted()) {
+    //       if (cvSink0.grabFrame(mat) == 0) {
+    //         outputStream.notifyError(cvSink0.getError());
+    //         continue;
+    //       }
+    //       // if (cvSink1.grabFrame(mat) == 0) {
+    //       //   outputStream.notifyError(cvSink1.getError());
+    //       //   continue;
+    //       // }
+    //       Imgproc.rectangle(
+    //         mat, new Point(100, 100), new Point(400, 400), new Scalar(255, 255, 255), 5);
 
-            outputStream.putFrame(mat);
-        }
+    //         outputStream.putFrame(mat);
+    //     }
 
-        });
+    //     });
 
-    m_visionThread.setDaemon(true);
-    m_visionThread.start();
+    // m_visionThread.setDaemon(true);
+    // m_visionThread.start();
     
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.

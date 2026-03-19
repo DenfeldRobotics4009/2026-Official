@@ -38,13 +38,13 @@ public final class Constants {
       public static class Vision {
         // Camera transforms from robot center
         public static final Transform3d kRobotToLeftCam = 
-                new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
+                new Transform3d(new Translation3d(0.0512, 0.2978, 0.), new Rotation3d(0, 0, Math.PI /2));
         public static final Transform3d kRobotToRightCam =
-                new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
+                new Transform3d(new Translation3d(0.0635, -0.301, 0.42545), new Rotation3d(0, 0, -(Math.PI / 2)));
         public static final Transform3d kRobotToFrontCam =
-                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.0243, -0.2873, 0.48895), new Rotation3d(0, 0, 0));
         public static final Transform3d kRobotToBackCam =
-                new Transform3d(new Translation3d(0, 0, 0), new Rotation3d(0, 0, 0));
+                new Transform3d(new Translation3d(0.02876, 0.219, 0.47625), new Rotation3d(0, 0, Math.PI));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -133,7 +133,7 @@ public final class Constants {
     public static final double armRotationSpeedDown = 0.08;
     public static final double armRotationSpeedUp = -0.2;
 
-    public static final double armkF = 0.3; //0.175; // TODO: tune
+    public static final double armkF = 0.075; //0.175; // TODO: tune
     public static final double armOffsetTolerance = 0.1;
     public static final double armZeroOffset = 0.19;
   }
@@ -172,8 +172,8 @@ public final class Constants {
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
 
-    public static final double climberSpeedUp = 0.5;
-    public static final double climberSpeedDown = -0.5;    
+    public static final double climberSpeedUp = 0.99;
+    public static final double climberSpeedDown = -0.99;    
   }
 
   public static final class TurretConstants {
@@ -193,8 +193,8 @@ public final class Constants {
     public static final double startAngle = 0;
 
     public static final double maxTurretSpeed = 0.45; // TODO: tune
-    public static final double maxTurretAngleDegrees = 80;//83.373;
-    public static final double minTurretAngleDegrees = -258;//-262.33;
+    public static final double maxTurretAngleDegrees = 79;
+    public static final double minTurretAngleDegrees = -256;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
 
     public static final Transform3d turretToCamera = new Transform3d(
@@ -205,9 +205,11 @@ public final class Constants {
     // public static final Pose2d hubPosRedPractice = new Pose2d(new Translation2d(12,4.65), new Rotation2d());
     // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
 
-    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
-    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,4.2), new Rotation2d());
+    // public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
+    // public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,4.2), new Rotation2d());
     //public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(FieldConstants.LinesVertical.hubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
+    public static final Pose2d hubPosRed = new Pose2d(FieldConstants.LinesVertical.oppHubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
 
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;
