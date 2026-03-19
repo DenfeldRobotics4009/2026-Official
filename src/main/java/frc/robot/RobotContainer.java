@@ -90,7 +90,7 @@ public class RobotContainer {
    */
   public RobotContainer() {
 SmartDashboard.putData("Field", m_field);
-SmartDashboard.putNumber("Shot Friction", 2);
+SmartDashboard.putNumber("Shot Friction", 1.3);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
     NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
@@ -187,9 +187,16 @@ SmartDashboard.putNumber("Shot Friction", 2);
     m_controlsSubsystem.getOperatePOVTrigger(0).whileTrue(
       new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp)
     );
+      m_controlsSubsystem.getOperatePOVTrigger(0).whileFalse(
+      new SetClimberSpeedCommand(m_climberSubsystem, 0)
+    );
+
     // Lower Climber: operator down dpad
     m_controlsSubsystem.getOperatePOVTrigger(180).whileTrue(
       new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown)
+    );
+    m_controlsSubsystem.getOperatePOVTrigger(180).whileFalse(
+      new SetClimberSpeedCommand(m_climberSubsystem, 0)
     );
 
     // Feed Shooter: operator right trigger

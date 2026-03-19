@@ -172,8 +172,8 @@ public final class Constants {
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
 
-    public static final double climberSpeedUp = 0.5;
-    public static final double climberSpeedDown = -0.5;    
+    public static final double climberSpeedUp = 0.99;
+    public static final double climberSpeedDown = -0.99;    
   }
 
   public static final class TurretConstants {
