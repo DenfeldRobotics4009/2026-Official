@@ -172,16 +172,16 @@ public final class Constants {
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
 
-    public static final double climberSpeedUp = 0.99;
-    public static final double climberSpeedDown = -0.99;    
+    public static final double climberSpeedUp = 0.5;
+    public static final double climberSpeedDown = -0.5;    
   }
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
     public static final double autoFlywheelSpeed =  3000;
-    public static final double turretOffsetX = 0.1715;
-    public static final double turretOffsety = -0.1745;
+    public static final double turretOffsetX = 0.1707;
+    public static final double turretOffsety = -0.168;
 
     public static final int hoodID = 20;
     public static final double maxHoodAngleDegrees = 45;

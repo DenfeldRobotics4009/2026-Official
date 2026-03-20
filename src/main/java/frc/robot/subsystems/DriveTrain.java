@@ -38,7 +38,7 @@ import org.littletonrobotics.junction.AutoLogOutput;
 
 public class DriveTrain extends SubsystemBase {
 
-  public Field2d m_field = new Field2d(); 
+
   private static DriveTrain instance;
 
     public static  DriveTrain getInstance() {
@@ -136,8 +136,6 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void periodic() {
     // Update the odometry in the periodic block
-    SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), new Rotation2d(getHeading()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getHeadingAsRotation2D(), getModulePositions());

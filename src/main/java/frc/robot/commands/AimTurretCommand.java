@@ -23,12 +23,14 @@ public class AimTurretCommand extends Command {
 
     @Override
     public void end(boolean interrupted) {
+        TurretSubsystem.getInstance().stopTurretMotorFromSpinning();
         m_turretSubsystem.setFlywheelSpeed(0);
     }
 
     @Override
     public void execute() {
         m_turretSubsystem.calculateShotProfile();
+        m_turretSubsystem.calculateTurretMotion();
     }
 
     @Override

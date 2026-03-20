@@ -198,7 +198,6 @@ public class ProjectileSimulator {
     double heightTolerance = 0.02; // 2cm
     double lo = params.rpmMin();
     double hi = params.rpmMax();
-
     // Quick feasibility check: can max RPM even reach this distance?
     TrajectoryResult maxCheck = simulate(hi, distanceM);
     if (!maxCheck.reachedTarget()) {

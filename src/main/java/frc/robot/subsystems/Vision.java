@@ -109,8 +109,7 @@ public class Vision extends SubsystemBase {
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-                        Pose2d poseWithGyroRotation = new Pose2d(est.estimatedPose.getTranslation().toTranslation2d(), Rotation2d.fromDegrees(DriveTrain.getInstance().getHeading()));
-                        DriveTrain.getInstance().addVisionMeasurement(poseWithGyroRotation, est.timestampSeconds, getEstimationStdDevsLeft());
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsLeft());
                     });
         }
 
@@ -127,8 +126,8 @@ public class Vision extends SubsystemBase {
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-                        Pose2d poseWithGyroRotation = new Pose2d(est.estimatedPose.getTranslation().toTranslation2d(), Rotation2d.fromDegrees(DriveTrain.getInstance().getHeading()));
-                        DriveTrain.getInstance().addVisionMeasurement(poseWithGyroRotation, est.timestampSeconds, getEstimationStdDevsLeft());
+    
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsLeft());
                     });
         }
 

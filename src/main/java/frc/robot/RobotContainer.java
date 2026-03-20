@@ -16,6 +16,9 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.OIConstants;
+import frc.robot.ProjectileSimulator.GeneratedLUT;
+import frc.robot.ProjectileSimulator.LUTEntry;
+import frc.robot.ProjectileSimulator.SimParameters;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ProfileShootingCommand;
 import frc.robot.commands.RaiseIntakeForShootinCommand;
@@ -71,7 +74,7 @@ public class RobotContainer {
   private final Controls m_controlsSubsystem = new Controls();
   @SuppressWarnings("unused")
   private final Vision m_vision = Vision.getInstance();
-  private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+  private TurretSubsystem m_turretSubsystem = null;
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
   private final ClimberSubsystem m_climberSubsystem = ClimberSubsystem.getInstance();
 
@@ -91,6 +94,30 @@ public class RobotContainer {
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
+            SimParameters params = new SimParameters(
+            0.215,   // ball mass kg
+            0.1501,  // ball diameter mnot wo
+            0.47,    // drag coeff (smooth sphere)
+            0.2,     // Magnus coeff
+            1.225,   // air density kg/m^3
+            0.47803,    // exit height from floor, measure from CAD
+            0.1016,  // wheel diameter, measure with calipers
+            1.83,    // target height, from game manual
+            0.58,     // slip factor (0=no grip, 1=perfect), tune on robot
+            79,  // launch angle degrees from horizontal
+            0.001,   // sim timestep
+            1500, 6500,
+            25, 5  // RPM range, search iters, max sim time
+        );
+            ProjectileSimulator sim = new ProjectileSimulator(params);
+        GeneratedLUT lut = sim.generateLUT();
+        for (LUTEntry entry : lut.entries()) {
+            if (entry.reachable()) {
+                System.out.printf("%.2fm -> %.0f RPM, %.3fs TOF%n",
+                    entry.distanceM(), entry.rpm(), entry.tof());
+            }
+        }
+      m_turretSubsystem = TurretSubsystem.getInstance(lut);
 SmartDashboard.putData("Field", m_field);
 SmartDashboard.putNumber("Shot Friction", 1.3);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
