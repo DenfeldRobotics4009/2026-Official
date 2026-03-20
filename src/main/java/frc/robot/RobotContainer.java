@@ -103,7 +103,7 @@ public class RobotContainer {
             0.47803,    // exit height from floor, measure from CAD
             0.1016,  // wheel diameter, measure with calipers
             1.83,    // target height, from game manual
-            0.5865,     // slip factor (0=no grip, 1=perfect), tune on robot
+            0.58,     // slip factor (0=no grip, 1=perfect), tune on robot
             79,  // launch angle degrees from horizontal
             0.001,   // sim timestep
             1500, 6500,
@@ -246,12 +246,12 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
 
     // Bump down shot profile: Operator left stick
     new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
-      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(25))
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(50))
     );
 
     // Bump up shot profile: Operator right stick
     new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
-      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(-25))
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(-50))
     );
 
     
