@@ -223,7 +223,7 @@ public final class Constants {
 
     public static final double kickerSpeed = 3500;
     public static final double agitatorSpeed = -0.98;
-    public static final double assistorSpeed = 0.2;
+    public static final double assistorSpeed = 0.5;
   }
 
 }

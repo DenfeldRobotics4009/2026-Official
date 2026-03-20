@@ -57,7 +57,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     public ShotCalculator calc;
     public Field2d m_field = new Field2d(); 
-    
+    public boolean adjusted = false;
 
     public static TurretSubsystem getInstance(GeneratedLUT lut) {
         if (instance == null) {
@@ -224,6 +224,20 @@ public class TurretSubsystem extends SubsystemBase{
         setFlywheelSpeed(result.rpm());
         setFieldRelativeSetpoint(result.driveAngle().getDegrees());
     }
+
+    // account for flywheel/ramp position
+    if (DriveTrain.getInstance().getPose().getRotation().getDegrees() <= 80 &&
+        DriveTrain.getInstance().getPose().getRotation().getDegrees() >= -80 &&
+        adjusted == false) {
+            calc.adjustOffset(185);
+            adjusted = true;
+        } else if ((DriveTrain.getInstance().getPose().getRotation().getDegrees() > 45 ||
+        DriveTrain.getInstance().getPose().getRotation().getDegrees() < -45) &&
+        adjusted == true) {
+            calc.adjustOffset(-185);
+            adjusted = false;
+        }
+
     SmartDashboard.putNumber("Target turret angle", result.driveAngle().getDegrees());
     SmartDashboard.putNumber("Target flywheel rpm", result.rpm());
     SmartDashboard.putBoolean("Result is valid", result.isValid());
@@ -241,6 +255,8 @@ public class TurretSubsystem extends SubsystemBase{
             setTurretSpeed(0);
             return;
         }
+        
+        
         SmartDashboard.putNumber("Turret Power", turretPower);
         setTurretSpeed(turretPower);
     }
@@ -254,7 +270,7 @@ public class TurretSubsystem extends SubsystemBase{
        
         pushToSmartDashboard();
        // System.out.println("Current Position: " + getTurretEncoderValue());
-    SmartDashboard.putData("Field", m_field);
+    SmartDashboard.putData("TurretField", m_field);
     m_field.setRobotPose(getTurretPose2d().getX(), getTurretPose2d().getY(), getTurretPose2d().getRotation());
 
 
