@@ -132,8 +132,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
     NamedCommands.registerCommand("RaiseIntakeForShootinCommand", new RaiseIntakeForShootinCommand());
-    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
-    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
+    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new AimTurretCommand(m_turretSubsystem));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));

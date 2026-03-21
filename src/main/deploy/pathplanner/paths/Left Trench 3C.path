@@ -1,0 +1,95 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.220199714693295,
+        "y": 7.405520684736091
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.708145506419401,
+        "y": 7.431398002853067
+      },
+      "isLocked": false,
+      "linkedName": "left trench 2 end"
+    },
+    {
+      "anchor": {
+        "x": 6.769115549215405,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 6.224388305783556,
+        "y": 7.396128835711403
+      },
+      "nextControl": {
+        "x": 7.519557774607703,
+        "y": 7.41845934379458
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.170213980028531,
+        "y": 3.9767760342368046
+      },
+      "prevControl": {
+        "x": 8.027642843556823,
+        "y": 4.3121973044460296
+      },
+      "nextControl": {
+        "x": 6.312785116500238,
+        "y": 3.6413547640275796
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.070427960057061,
+        "y": 5.063623395149786
+      },
+      "prevControl": {
+        "x": 6.264507845934379,
+        "y": 4.2614265335235375
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Left Trench 3C end"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.8014059753954424,
+      "rotationDegrees": 180.0
+    },
+    {
+      "waypointRelativePos": 1.2126537785588822,
+      "rotationDegrees": 90.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -83.29016319224299
+  },
+  "reversed": false,
+  "folder": "Left Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "useDefaultConstraints": true
+}

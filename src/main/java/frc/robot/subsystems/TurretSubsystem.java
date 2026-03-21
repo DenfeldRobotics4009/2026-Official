@@ -123,7 +123,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     // set flywheel velocity setpoint using closed loop controller
     public void setFlywheelSpeed(double targetSpeed){
-        flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kMAXMotionVelocityControl);
+        flywheelClosedLoopController.setSetpoint(Math.min(targetSpeed, 3100), ControlType.kMAXMotionVelocityControl);
     }
     
 
@@ -231,8 +231,8 @@ public class TurretSubsystem extends SubsystemBase{
         adjusted == false) {
             calc.adjustOffset(185);
             adjusted = true;
-        } else if ((DriveTrain.getInstance().getPose().getRotation().getDegrees() > 45 ||
-        DriveTrain.getInstance().getPose().getRotation().getDegrees() < -45) &&
+        } else if ((DriveTrain.getInstance().getPose().getRotation().getDegrees() > 80 ||
+        DriveTrain.getInstance().getPose().getRotation().getDegrees() < -80) &&
         adjusted == true) {
             calc.adjustOffset(-185);
             adjusted = false;

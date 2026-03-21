@@ -3,41 +3,41 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 8.172555555555556,
-        "y": 4.71711111111111
+        "x": 8.244122681883024,
+        "y": 4.584893009985735
       },
       "prevControl": null,
       "nextControl": {
-        "x": 7.610128388017117,
-        "y": 7.237318116975748
+        "x": 7.700699001426532,
+        "y": 6.435121255349501
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 end"
     },
     {
       "anchor": {
-        "x": 4.634236804564908,
+        "x": 5.358801711840228,
         "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 6.7949928673323825,
-        "y": 7.41845934379458
+        "x": 7.90771754636234,
+        "y": 7.35376604850214
       },
       "nextControl": {
-        "x": 3.1222222445812458,
-        "y": 7.396466705334991
+        "x": 4.801952675129914,
+        "y": 7.416827264161681
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.9171184022824534,
-        "y": 6.538630527817404
+        "x": 4.220199714693295,
+        "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 1.917118402282454,
-        "y": 7.35376604850214
+        "x": 4.4686706483617,
+        "y": 7.37791280321738
       },
       "nextControl": null,
       "isLocked": false,
@@ -47,18 +47,28 @@
   "rotationTargets": [
     {
       "waypointRelativePos": 0.7,
-      "rotationDegrees": 0.0
-    },
-    {
-      "waypointRelativePos": 1.2759226713532614,
-      "rotationDegrees": 0.0
+      "rotationDegrees": 180.0
     }
   ],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.08080808080809998,
+      "maxWaypointRelativePos": 0.8378522062732662,
+      "constraints": {
+        "maxVelocity": 1.5,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.5,
+    "maxVelocity": 4.0,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -67,7 +77,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -49.76364169072639
+    "rotation": 180.0
   },
   "reversed": false,
   "folder": "Left Trench Paths",
@@ -75,5 +85,5 @@
     "velocity": 0,
     "rotation": 77.47119229084866
   },
-  "useDefaultConstraints": false
+  "useDefaultConstraints": true
 }

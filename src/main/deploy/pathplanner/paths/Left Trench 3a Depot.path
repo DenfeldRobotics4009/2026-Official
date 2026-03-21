@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.9171184022824534,
-        "y": 6.538630527817404
+        "x": 4.220199714693295,
+        "y": 7.405520684736091
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.9045141226818827,
-        "y": 5.764046298938027
+        "x": 4.207595435092724,
+        "y": 6.630936455856713
       },
       "isLocked": false,
       "linkedName": "left trench 2 end"
@@ -53,7 +53,7 @@
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -49.76364169072639
+    "rotation": 180.0
   },
   "useDefaultConstraints": false
 }

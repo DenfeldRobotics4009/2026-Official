@@ -5,15 +5,9 @@
     "data": {
       "commands": [
         {
-          "type": "deadline",
+          "type": "race",
           "data": {
             "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "Copy of Left Trench 1C"
-                }
-              },
               {
                 "type": "named",
                 "data": {
@@ -21,18 +15,38 @@
                 }
               },
               {
-                "type": "named",
+                "type": "sequential",
                 "data": {
-                  "name": "ToggleIntakePositionCommand"
+                  "commands": [
+                    {
+                      "type": "deadline",
+                      "data": {
+                        "commands": [
+                          {
+                            "type": "path",
+                            "data": {
+                              "pathName": "Copy of Left Trench 1C"
+                            }
+                          },
+                          {
+                            "type": "named",
+                            "data": {
+                              "name": "ToggleIntakePositionCommand"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "path",
+                      "data": {
+                        "pathName": "Left Trench 2"
+                      }
+                    }
+                  ]
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Left Trench 2"
           }
         },
         {
@@ -97,7 +111,7 @@
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 3.5
+                  "waitTime": 5.0
                 }
               }
             ]
@@ -108,17 +122,50 @@
           "data": {
             "commands": [
               {
-                "type": "path",
+                "type": "named",
                 "data": {
-                  "pathName": "Left Trench 3a Depot"
+                  "name": "IntakeCommand"
                 }
               },
               {
-                "type": "named",
+                "type": "sequential",
                 "data": {
-                  "name": "ProfileShootCommand"
+                  "commands": [
+                    {
+                      "type": "deadline",
+                      "data": {
+                        "commands": [
+                          {
+                            "type": "path",
+                            "data": {
+                              "pathName": "Left Trench 3C"
+                            }
+                          },
+                          {
+                            "type": "named",
+                            "data": {
+                              "name": "ToggleIntakePositionCommand"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "path",
+                      "data": {
+                        "pathName": "Left Trench 4C"
+                      }
+                    }
+                  ]
                 }
-              },
+              }
+            ]
+          }
+        },
+        {
+          "type": "race",
+          "data": {
+            "commands": [
               {
                 "type": "named",
                 "data": {
@@ -128,7 +175,13 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "FeedShooterCommand"
+                  "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 2.0
                 }
               },
               {
@@ -153,19 +206,25 @@
               {
                 "type": "named",
                 "data": {
+                  "name": "TurretAutoAimOdometryCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
                   "name": "FeedShooterCommand"
                 }
               },
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 7.0
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "TurretAutoAimOdometryCommand"
+                  "waitTime": 5.0
                 }
               }
             ]
