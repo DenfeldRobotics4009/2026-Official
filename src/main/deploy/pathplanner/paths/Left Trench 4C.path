@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.070427960057061,
-        "y": 5.063623395149786
+        "x": 5.7340228245363765,
+        "y": 5.814065620542083
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.096305278174036,
-        "y": 6.836219686162625
+        "x": 5.759900142653351,
+        "y": 7.586661911554922
       },
       "isLocked": false,
       "linkedName": "Left Trench 3C end"
@@ -32,11 +32,11 @@
     },
     {
       "anchor": {
-        "x": 4.220199714693295,
+        "x": 4.349586305278173,
         "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 4.4686706483617,
+        "x": 4.598057238946578,
         "y": 7.37791280321738
       },
       "nextControl": null,
@@ -77,7 +77,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 163.61045966596515
   },
   "reversed": false,
   "folder": "Left Trench Paths",

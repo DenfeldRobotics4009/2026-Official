@@ -4,23 +4,23 @@
     {
       "anchor": {
         "x": 8.244122681883024,
-        "y": 4.584893009985735
+        "y": 5.270641940085593
       },
       "prevControl": null,
       "nextControl": {
         "x": 8.062981455062209,
-        "y": 7.599600570610074
+        "y": 8.285349500709932
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 end"
     },
     {
       "anchor": {
-        "x": 4.220199714693295,
+        "x": 4.349586305278173,
         "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 5.243366381359962,
+        "x": 5.37275297194484,
         "y": 10.309365129180534
       },
       "nextControl": null,
@@ -47,7 +47,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 163.61045966596515
   },
   "reversed": false,
   "folder": "Left Trench Paths",

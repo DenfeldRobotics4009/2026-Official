@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.9559343794579171,
-        "y": 1.5960627674750367
+        "x": 4.453095577746077,
+        "y": 0.6386019971469341
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.6814639726663914,
-        "y": 1.5960627674750367
+        "x": 4.178625170954551,
+        "y": 0.6386019971469341
       },
       "isLocked": false,
       "linkedName": "right trench 2 end"
@@ -69,7 +69,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 47.29061004263858
+    "rotation": 180.0
   },
   "useDefaultConstraints": false
 }

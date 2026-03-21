@@ -211,6 +211,11 @@ public final class Constants {
     public static final Pose2d hubPosBlue = new Pose2d(FieldConstants.LinesVertical.hubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
     public static final Pose2d hubPosRed = new Pose2d(FieldConstants.LinesVertical.oppHubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
 
+    public static final Pose2d shuttlePoseBlueLeft = new Pose2d(2, 1.5, new Rotation2d());
+    public static final Pose2d shuttlePoseBlueRight = new Pose2d(2, 6.5, new Rotation2d());
+    public static final Pose2d shuttlePoseRedLeft = new Pose2d(14.5, 1.5, new Rotation2d());
+    public static final Pose2d shuttlePoseRedRight = new Pose2d(14.5, 6.5, new Rotation2d());
+
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;
   }

@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.220199714693295,
+        "x": 4.349586305278173,
         "y": 7.405520684736091
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.9358835948644786,
+        "x": 4.065270185449356,
         "y": 7.005813124108418
       },
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 163.61045966596515
   },
   "useDefaultConstraints": false
 }

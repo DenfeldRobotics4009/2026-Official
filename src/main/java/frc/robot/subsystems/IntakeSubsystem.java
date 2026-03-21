@@ -5,6 +5,7 @@ import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -23,7 +24,7 @@ public class IntakeSubsystem extends SubsystemBase{
     private PIDController armPidController;
     private PIDController correctionPidController;
 
-    private SparkMax FuelIntakingMotor;
+    private SparkFlex FuelIntakingMotor;
     public IntakeAngle intakeTarget;
     private static IntakeSubsystem instance;
 
@@ -64,7 +65,7 @@ public class IntakeSubsystem extends SubsystemBase{
                 ArmfollowerMotor.configure(Configs.Intake.armFollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         
         
-                this.FuelIntakingMotor = new SparkMax(
+                this.FuelIntakingMotor = new SparkFlex(
                     Constants.IntakeConstants.FuelIntakingMotorID, 
                     MotorType.kBrushless
                 );

@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6120827389443653,
+        "x": 3.5991440798858774,
         "y": 7.405520684736091
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.957703281027103,
+        "x": 4.944764621968615,
         "y": 7.366704707560627
       },
       "isLocked": false,
@@ -49,15 +49,47 @@
     {
       "anchor": {
         "x": 8.244122681883024,
-        "y": 4.584893009985735
+        "y": 5.270641940085593
       },
       "prevControl": {
         "x": 8.218245363766048,
-        "y": 5.374151212553497
+        "y": 6.059900142653355
+      },
+      "nextControl": {
+        "x": 8.27,
+        "y": 4.481383737517831
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 1 end"
+    },
+    {
+      "anchor": {
+        "x": 8.2,
+        "y": 5.270641940085593
+      },
+      "prevControl": {
+        "x": 8.225877318116973,
+        "y": 4.520199714693296
+      },
+      "nextControl": {
+        "x": 8.129096985113883,
+        "y": 7.32682937178312
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.349586305278173,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 4.815378031383736,
+        "y": 7.444336661911555
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Left Trench 1 end"
+      "linkedName": null
     }
   ],
   "rotationTargets": [
@@ -70,7 +102,21 @@
       "rotationDegrees": 93.20790321530643
     }
   ],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 4.334600760456221,
+      "maxWaypointRelativePos": 4.649646931015728,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
@@ -83,7 +129,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 77.47119229084866
+    "rotation": 159.44395478041648
   },
   "reversed": false,
   "folder": "Left Trench Paths",

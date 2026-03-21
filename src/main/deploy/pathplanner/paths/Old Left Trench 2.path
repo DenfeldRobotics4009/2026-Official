@@ -1,0 +1,93 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 8.244122681883024,
+        "y": 5.270641940085593
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.700699001426532,
+        "y": 7.120870185449359
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 1 end"
+    },
+    {
+      "anchor": {
+        "x": 4.569543509272467,
+        "y": 7.483152639087019
+      },
+      "prevControl": {
+        "x": 7.118984717429514,
+        "y": 7.483152639087019
+      },
+      "nextControl": {
+        "x": 3.133352353780313,
+        "y": 7.483152639087019
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.349586305278173,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 4.598057238946578,
+        "y": 7.37791280321738
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "left trench 2 end"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.7,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.1458699472759317,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.08080808080809998,
+      "maxWaypointRelativePos": 0.8378522062732662,
+      "constraints": {
+        "maxVelocity": 1.5,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 163.61045966596515
+  },
+  "reversed": false,
+  "folder": "Left Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 77.47119229084866
+  },
+  "useDefaultConstraints": true
+}

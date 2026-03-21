@@ -22,7 +22,6 @@ public class SetTurretAngleOdometryRelative extends Command {
         this.m_turretSubsystem = turretSubsystem;
         this.m_driveTrain = driveTrain;
         this.targetPose = targetPose;
-        addRequirements(m_turretSubsystem);
     }
 
     @Override

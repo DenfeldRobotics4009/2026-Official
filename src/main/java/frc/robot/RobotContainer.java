@@ -9,6 +9,8 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Joystick;
@@ -43,6 +45,7 @@ import frc.robot.commands.ManualIntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
+import frc.robot.commands.SetTurretForAutoCommand;
 import frc.robot.commands.ShootCommand;
 import frc.robot.commands.SpinAgitatorCommand;
 import frc.robot.commands.SpinKickerCommand;
@@ -125,6 +128,8 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
     NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
     Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
+    NamedCommands.registerCommand("ReverseFeeder",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
@@ -138,6 +143,8 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
     NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
+    NamedCommands.registerCommand("AimTurretLeft", new SetTurretForAutoCommand(m_turretSubsystem, -250, 3000));
+    NamedCommands.registerCommand("AimTurretRight", new SetTurretForAutoCommand(m_turretSubsystem, -90, 3000));
     SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
     // SmartDashboard.putNumber("Distance to Hub", 0);
 
@@ -167,6 +174,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
 
         SmartDashboard.putData("Auto Chooser", autoChooser);
   }
+
 
   @SuppressWarnings("static-access")
   private void configureButtonBindings() {
@@ -265,10 +273,12 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
     );
 
-    // AutoAim Turret: Operator A
+    // AutoAim Turret and rev flywheel for shuttling: Operator A
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
-        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, getShuttlePose())
+    );
+    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
     );
 
     // Spin Turret CCW: operator x
@@ -423,5 +433,23 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     Optional<Alliance> alliance = DriverStation.getAlliance();
     currentAlliance = alliance.get();
     return alliance.get();
+  }
+
+  public static Pose2d shuttlePose = new Pose2d();
+  private Pose2d getShuttlePose() {
+    if (getCurrentAlliance() == Alliance.Blue) {
+      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+        shuttlePose = Constants.TurretConstants.shuttlePoseBlueLeft;
+      } else {
+        shuttlePose = Constants.TurretConstants.shuttlePoseBlueRight;
+      }
+    } else if (getCurrentAlliance() == Alliance.Red) {
+      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+        shuttlePose = Constants.TurretConstants.shuttlePoseRedLeft;
+      } else {
+        shuttlePose = Constants.TurretConstants.shuttlePoseRedRight;
+      }
+    }
+    return shuttlePose;
   }
 }

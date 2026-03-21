@@ -13,7 +13,6 @@ public class ManualTurretCommand extends Command {
         this.m_turretSubsystem = turretSubsystem;
         this.speed = speed;
         
-        addRequirements(m_turretSubsystem);
     }
 
     @Override

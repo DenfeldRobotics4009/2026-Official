@@ -3,32 +3,61 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6767760342368048,
-        "y": 0.5609700427960058
+        "x": 4.453095577746077,
+        "y": 0.6386019971469341
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.164721825962911,
-        "y": 0.366890156918688
+        "x": 5.90222539229672,
+        "y": 0.6644793152639079
       },
       "isLocked": false,
-      "linkedName": "Right Trench 1 start"
+      "linkedName": "right trench 2 end"
     },
     {
       "anchor": {
-        "x": 7.791269614835947,
-        "y": 3.0710699001426542
+        "x": 7.390171184022824,
+        "y": 1.8936519258202575
       },
       "prevControl": {
-        "x": 7.674821683309556,
-        "y": 0.32807417974322517
+        "x": 7.01438746480093,
+        "y": 0.5983974042469253
+      },
+      "nextControl": {
+        "x": 7.998288159771757,
+        "y": 3.989714693295291
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.096305278174036,
+        "y": 2.864051355206848
+      },
+      "prevControl": {
+        "x": 6.083366619115549,
+        "y": 3.912082738944366
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "Right Trench 3a end"
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.1968365553602852,
+      "rotationDegrees": 180.0
+    },
+    {
+      "waypointRelativePos": 0.6221441124780291,
+      "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 1.2442882249560643,
+      "rotationDegrees": -68.86279424561936
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
@@ -42,13 +71,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -90.0
+    "rotation": 91.90915243299638
   },
   "reversed": false,
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 180.0
   },
   "useDefaultConstraints": true
 }
