@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.096305278174036,
-        "y": 2.864051355206848
+        "x": 4.453095577746077,
+        "y": 0.5868473609129818
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.1351212553495005,
-        "y": 1.6736947218259637
+        "x": 4.491911554921542,
+        "y": -0.6035092724679023
       },
       "isLocked": false,
       "linkedName": "Right Trench 3a end"
@@ -67,7 +67,7 @@
   "folder": "Right Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 91.90915243299638
+    "rotation": -178.09084756700386
   },
   "useDefaultConstraints": true
 }
