@@ -48,16 +48,16 @@
     },
     {
       "anchor": {
-        "x": 5.7340228245363765,
-        "y": 5.814065620542083
+        "x": 5.831967319413823,
+        "y": 5.845921410971339
       },
       "prevControl": {
-        "x": 5.59169757489301,
-        "y": 4.947175463623396
+        "x": 5.601844767282373,
+        "y": 4.998101482065998
       },
       "nextControl": {
-        "x": 5.861063254731212,
-        "y": 6.587857331728802
+        "x": 6.055453248605887,
+        "y": 6.669290623784205
       },
       "isLocked": false,
       "linkedName": "Left Trench 3C end"
@@ -106,7 +106,21 @@
       "rotationDegrees": -90.0
     }
   ],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 2.2248182762201805,
+      "maxWaypointRelativePos": 4.062824506749724,
+      "constraints": {
+        "maxVelocity": 3.5,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
