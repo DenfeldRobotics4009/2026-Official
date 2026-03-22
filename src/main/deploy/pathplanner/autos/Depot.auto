@@ -30,6 +30,12 @@
           }
         },
         {
+          "type": "path",
+          "data": {
+            "pathName": "Depot to mid"
+          }
+        },
+        {
           "type": "race",
           "data": {
             "commands": [
@@ -40,15 +46,9 @@
                 }
               },
               {
-                "type": "named",
-                "data": {
-                  "name": "ProfileShootCommand"
-                }
-              },
-              {
                 "type": "wait",
                 "data": {
-                  "waitTime": 3.0
+                  "waitTime": 2.0
                 }
               }
             ]
@@ -61,7 +61,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "ProfileShootCommand"
+                  "name": "TurretAutoAimOdometryCommand"
                 }
               },
               {
@@ -92,7 +92,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "ProfileShootCommand"
+                  "name": "TurretAutoAimOdometryCommand"
                 }
               },
               {
