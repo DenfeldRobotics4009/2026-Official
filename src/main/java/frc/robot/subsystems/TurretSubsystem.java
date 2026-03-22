@@ -123,7 +123,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     // set flywheel velocity setpoint using closed loop controller
     public void setFlywheelSpeed(double targetSpeed){
-        flywheelClosedLoopController.setSetpoint(Math.min(targetSpeed, 3100), ControlType.kMAXMotionVelocityControl);
+        flywheelClosedLoopController.setSetpoint(Math.min(targetSpeed, 3400), ControlType.kMAXMotionVelocityControl);
     }
     
 
