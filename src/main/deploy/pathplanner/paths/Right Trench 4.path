@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.8320399429386587,
+        "y": 0.5868473609129818
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.078638423896694,
+        "y": 0.627947107739322
+      },
+      "isLocked": false,
+      "linkedName": "Right Trench 3a end"
+    },
+    {
+      "anchor": {
+        "x": 4.466034236804564,
+        "y": 0.5868473609129818
+      },
+      "prevControl": {
+        "x": 4.216034236804564,
+        "y": 0.5868473609129818
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "reversed": false,
+  "folder": "Right Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -178.09084756700386
+  },
+  "useDefaultConstraints": true
+}
