@@ -1,0 +1,89 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.831967319413823,
+        "y": 5.845921410971339
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.857844637530798,
+        "y": 7.618517701984178
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 3C end"
+    },
+    {
+      "anchor": {
+        "x": 5.358801711840228,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 6.044550641940085,
+        "y": 7.405520684736091
+      },
+      "nextControl": {
+        "x": 4.801837899350126,
+        "y": 7.405520684736091
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.349586305278173,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 4.598057238946578,
+        "y": 7.37791280321738
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "left trench 2 end"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.7,
+      "rotationDegrees": 180.0
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.08080808080809998,
+      "maxWaypointRelativePos": 0.8378522062732662,
+      "constraints": {
+        "maxVelocity": 1.5,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 163.61045966596515
+  },
+  "reversed": false,
+  "folder": "Left Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -83.29016319224299
+  },
+  "useDefaultConstraints": true
+}

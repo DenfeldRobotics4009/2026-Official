@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.911440798858774,
-        "y": 7.573723252496434
+        "x": 8.153552068473608,
+        "y": 7.780741797432238
       },
       "isLocked": false,
       "linkedName": "Left Trench 1 start"
     },
     {
       "anchor": {
-        "x": 7.739514978601996,
-        "y": 4.74015691868759
+        "x": 8.244122681883024,
+        "y": 5.270641940085593
       },
       "prevControl": {
-        "x": 7.998288159771754,
-        "y": 7.2890727532097
+        "x": 7.9323004596608016,
+        "y": 7.833430828974484
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,7 +42,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 2.0,
+    "maxVelocity": 1.5,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -51,13 +51,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 98.13010235415582
+    "rotation": 77.47119229084866
   },
   "reversed": false,
   "folder": "Left Trench Paths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": -177.95459151111294
   },
   "useDefaultConstraints": false
 }

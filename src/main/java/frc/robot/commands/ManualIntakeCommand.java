@@ -9,7 +9,6 @@ public class ManualIntakeCommand extends Command{
 
     public ManualIntakeCommand(IntakeSubsystem intake){
         this.intake = intake;
-        addRequirements(intake);
     }
 
     @Override

@@ -12,14 +12,13 @@ public class ToggleIntakePosition extends Command{
 
     @Override
     public void execute () {
-        // If the intake is currently up, set intake target to down.
-        if (IntakeSubsystem.getInstance().getIntakeTarget() == IntakeAngle.UP) {
-   
-            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.DOWN);
         // If the intake is currently down, set intake target to up.
-        } else {
-        
+        if (IntakeSubsystem.getInstance().getIntakeTarget() == IntakeAngle.DOWN) {
+   
             IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.UP);
+        // If the intake is currently up, set intake target to down.
+        } else {
+            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.DOWN);
         }
 
     }

@@ -23,7 +23,6 @@ public class SetTurretAngleTurretRelative extends Command {
     public SetTurretAngleTurretRelative(TurretSubsystem turretSubsystem) {
         this.m_turretSubsystem = turretSubsystem;
         
-        addRequirements(m_turretSubsystem);
     }
 
     @Override

@@ -26,6 +26,8 @@ package frc.robot.subsystems;
 import static frc.robot.Constants.Vision.*;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -49,73 +51,122 @@ public class Vision extends SubsystemBase {
         return instance;
     }
 
-    public PhotonCamera camera1;
-        private final PhotonPoseEstimator photonEstimator1;
+    public PhotonCamera leftCam;
+        private final PhotonPoseEstimator leftCamPhotonEstimator;
 
-    public PhotonCamera camera2;
-        private final PhotonPoseEstimator photonEstimator2;
-    private Matrix<N3, N1> curStdDevs1 = kSingleTagStdDevs;
-    private Matrix<N3, N1> curStdDevs2 = kSingleTagStdDevs;
+    public PhotonCamera rightCam;
+        private final PhotonPoseEstimator rightCamPhotonEstimator;
+
+    public PhotonCamera frontCam;
+        private final PhotonPoseEstimator frontCamPhotonEstimator;
+
+    public PhotonCamera backCam;
+        private final PhotonPoseEstimator backCamPhotonEstimator;
+
+    private Matrix<N3, N1> curStdDevsLeft = kSingleTagStdDevs;
+    private Matrix<N3, N1> curStdDevsRight = kSingleTagStdDevs;
+    private Matrix<N3, N1> curStdDevsFront = kSingleTagStdDevs;
+    private Matrix<N3, N1> curStdDevsBack = kSingleTagStdDevs;
     
     public Vision() {
 
-        camera1 = new PhotonCamera("camera1");
-        camera2 = new PhotonCamera("camera2");
-        photonEstimator1 = new PhotonPoseEstimator(kTagLayout, kRobotToCam1);
-        photonEstimator2 = new PhotonPoseEstimator(kTagLayout, kRobotToCam2);
+        leftCam = new PhotonCamera("leftCam");
+        rightCam = new PhotonCamera("rightCam");
+        frontCam = new PhotonCamera("frontCam");
+        backCam = new PhotonCamera("backCam");
+        leftCamPhotonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToLeftCam);
+        rightCamPhotonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToRightCam);
+        frontCamPhotonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToFrontCam);
+        backCamPhotonEstimator = new PhotonPoseEstimator(kTagLayout, kRobotToBackCam);
     }
 
     String table = "Vision/";
 
     public void periodic() {
         Optional<EstimatedRobotPose> visionEst = Optional.empty();  
-        List<PhotonPipelineResult> cam1Results = camera1.getAllUnreadResults();
-        List<PhotonPipelineResult> cam2Results = camera2.getAllUnreadResults();
-        SmartDashboard.putNumber(table + "list1length", cam1Results.size());
-        SmartDashboard.putNumber(table + "list2length", cam2Results.size());
-        if (cam1Results.size() > 0) {
+        List<PhotonPipelineResult> leftCamResults = leftCam.getAllUnreadResults();
+        List<PhotonPipelineResult> rightCamResults = rightCam.getAllUnreadResults();
+        List<PhotonPipelineResult> frontCamResults = frontCam.getAllUnreadResults();
+        List<PhotonPipelineResult> backCamResults = backCam.getAllUnreadResults();
+        // SmartDashboard.putNumber(table + "list1length", cam1Results.size());
+        // SmartDashboard.putNumber(table + "list2length", cam2Results.size());
+        if (leftCamResults.size() > 0) {
             // SmartDashboard.putNumber(table + "area", results.get(0).getBestTarget().area);
         }
 
 // SmartDashboard.putBoolean(table + "is connected", camera1.isConnected());
 
-        // add vision measurement for cam1Results
-        for (var result : cam1Results) {
-            visionEst =  photonEstimator1.estimateCoprocMultiTagPose(result);
+        // add vision measurement for leftCamResults
+        for (var result : leftCamResults) {
+            visionEst =  leftCamPhotonEstimator.estimateCoprocMultiTagPose(result);
             SmartDashboard.putBoolean(table + "hasVisionEst1", !visionEst.isEmpty());
             
             if (visionEst.isEmpty()) {
-                visionEst = photonEstimator1.estimateLowestAmbiguityPose(result);
+                visionEst = leftCamPhotonEstimator.estimateLowestAmbiguityPose(result);
             } 
-            updateEstimationStdDevsCam1(visionEst, result.getTargets());
+            updateEstimationStdDevsLeftCam(visionEst, result.getTargets());
 
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-
-                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevs1());
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsLeft());
                     });
         }
 
-        // add vision measurement for cam2Results
-        for (var result : cam2Results) {
-            visionEst =  photonEstimator2.estimateCoprocMultiTagPose(result);
+        // add vision measurement for rightCamResults
+        for (var result : rightCamResults) {
+            visionEst =  rightCamPhotonEstimator.estimateCoprocMultiTagPose(result);
             SmartDashboard.putBoolean(table + "hasVisionEst2", !visionEst.isEmpty());
             
             if (visionEst.isEmpty()) {
-                visionEst = photonEstimator2.estimateLowestAmbiguityPose(result);
+                visionEst = rightCamPhotonEstimator.estimateLowestAmbiguityPose(result);
             }
-            updateEstimationStdDevsCam2(visionEst, result.getTargets());
+            updateEstimationStdDevsRightCam(visionEst, result.getTargets());
 
             visionEst.ifPresent(
                     est -> {
                         // Change our trust in the measurement based on the tags we can see
-                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevs2());
+    
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsLeft());
                     });
         }
 
-        SmartDashboard.putBoolean("Cam1 Has Tag", !cam1Results.isEmpty());
-        SmartDashboard.putBoolean("Cam2 Has Tag", !cam2Results.isEmpty());
+        // add vision measurement for frontCamResults
+        for (var result : frontCamResults) {
+            visionEst =  frontCamPhotonEstimator.estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst3", !visionEst.isEmpty());
+            
+            if (visionEst.isEmpty()) {
+                visionEst = frontCamPhotonEstimator.estimateLowestAmbiguityPose(result);
+            }
+            updateEstimationStdDevsFrontCam(visionEst, result.getTargets());
+
+            visionEst.ifPresent(
+                    est -> {
+                        // Change our trust in the measurement based on the tags we can see
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsFront());
+                    });
+        }
+
+        // add vision measurement for backCamResults
+        for (var result : backCamResults) {
+            visionEst =  backCamPhotonEstimator.estimateCoprocMultiTagPose(result);
+            SmartDashboard.putBoolean(table + "hasVisionEst3", !visionEst.isEmpty());
+            
+            if (visionEst.isEmpty()) {
+                visionEst = backCamPhotonEstimator.estimateLowestAmbiguityPose(result);
+            }
+            updateEstimationStdDevsBackCam(visionEst, result.getTargets());
+
+            visionEst.ifPresent(
+                    est -> {
+                        // Change our trust in the measurement based on the tags we can see
+                        DriveTrain.getInstance().addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, getEstimationStdDevsBack());
+                    });
+        }
+
+        // SmartDashboard.putBoolean("Cam1 Has Tag", !leftCamResults.isEmpty());
+        // SmartDashboard.putBoolean("Cam2 Has Tag", !rightCamResults.isEmpty());
         return;
     }
 
@@ -126,11 +177,11 @@ public class Vision extends SubsystemBase {
      * @param estimatedPose The estimated pose to guess standard deviations for.
      * @param targets All targets in this camera frame
      */
-    private void updateEstimationStdDevsCam1(
+    private void updateEstimationStdDevsLeftCam(
             Optional<EstimatedRobotPose> estimatedPose, List<PhotonTrackedTarget> targets) {
         if (estimatedPose.isEmpty()) {
             // No pose input. Default to single-tag std devs
-            curStdDevs1 = kSingleTagStdDevs;
+            curStdDevsLeft = kSingleTagStdDevs;
 
         } else {
             // Pose present. Start running Heuristic
@@ -140,7 +191,7 @@ public class Vision extends SubsystemBase {
 
             // Precalculation - see how many tags we found, and calculate an average-distance metric
             for (var tgt : targets) {
-                var tagPose = photonEstimator1.getFieldTags().getTagPose(tgt.getFiducialId());
+                var tagPose = leftCamPhotonEstimator.getFieldTags().getTagPose(tgt.getFiducialId());
                 if (tagPose.isEmpty()) continue;
                 numTags++;
                 avgDist +=
@@ -153,7 +204,7 @@ public class Vision extends SubsystemBase {
 
             if (numTags == 0) {
                 // No tags visible. Default to single-tag std devs
-                curStdDevs1 = kSingleTagStdDevs;
+                curStdDevsLeft = kSingleTagStdDevs;
             } else {
                 // One or more tags visible, run the full heuristic.
                 avgDist /= numTags;
@@ -163,15 +214,15 @@ public class Vision extends SubsystemBase {
                 if (numTags == 1 && avgDist > 4)
                     estStdDevs = VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
                 else estStdDevs = estStdDevs.times(1 + (avgDist * avgDist / 30));
-                curStdDevs1 = estStdDevs;
+                curStdDevsLeft = estStdDevs;
             }
         }
     }
-    private void updateEstimationStdDevsCam2(
+    private void updateEstimationStdDevsRightCam(
             Optional<EstimatedRobotPose> estimatedPose, List<PhotonTrackedTarget> targets) {
         if (estimatedPose.isEmpty()) {
             // No pose input. Default to single-tag std devs
-            curStdDevs2 = kSingleTagStdDevs;
+            curStdDevsRight = kSingleTagStdDevs;
 
         } else {
             // Pose present. Start running Heuristic
@@ -181,7 +232,7 @@ public class Vision extends SubsystemBase {
 
             // Precalculation - see how many tags we found, and calculate an average-distance metric
             for (var tgt : targets) {
-                var tagPose = photonEstimator2.getFieldTags().getTagPose(tgt.getFiducialId());
+                var tagPose = rightCamPhotonEstimator.getFieldTags().getTagPose(tgt.getFiducialId());
                 if (tagPose.isEmpty()) continue;
                 numTags++;
                 avgDist +=
@@ -194,7 +245,7 @@ public class Vision extends SubsystemBase {
 
             if (numTags == 0) {
                 // No tags visible. Default to single-tag std devs
-                curStdDevs2 = kSingleTagStdDevs;
+                curStdDevsRight = kSingleTagStdDevs;
             } else {
                 // One or more tags visible, run the full heuristic.
                 avgDist /= numTags;
@@ -204,14 +255,102 @@ public class Vision extends SubsystemBase {
                 if (numTags == 1 && avgDist > 4)
                     estStdDevs = VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
                 else estStdDevs = estStdDevs.times(1 + (avgDist * avgDist / 30));
-                curStdDevs2 = estStdDevs;
+                curStdDevsRight = estStdDevs;
             }
         }
     }
-    public Matrix<N3, N1> getEstimationStdDevs1() {
-        return curStdDevs1;
+    private void updateEstimationStdDevsFrontCam(
+            Optional<EstimatedRobotPose> estimatedPose, List<PhotonTrackedTarget> targets) {
+        if (estimatedPose.isEmpty()) {
+            // No pose input. Default to single-tag std devs
+            curStdDevsFront = kSingleTagStdDevs;
+
+        } else {
+            // Pose present. Start running Heuristic
+            var estStdDevs = kSingleTagStdDevs;
+            int numTags = 0;
+            double avgDist = 0;
+
+            // Precalculation - see how many tags we found, and calculate an average-distance metric
+            for (var tgt : targets) {
+                var tagPose = frontCamPhotonEstimator.getFieldTags().getTagPose(tgt.getFiducialId());
+                if (tagPose.isEmpty()) continue;
+                numTags++;
+                avgDist +=
+                        tagPose
+                                .get()
+                                .toPose2d()
+                                .getTranslation()
+                                .getDistance(estimatedPose.get().estimatedPose.toPose2d().getTranslation());
+            }
+
+            if (numTags == 0) {
+                // No tags visible. Default to single-tag std devs
+                curStdDevsFront = kSingleTagStdDevs;
+            } else {
+                // One or more tags visible, run the full heuristic.
+                avgDist /= numTags;
+                // Decrease std devs if multiple targets are visible
+                if (numTags > 1) estStdDevs = kMultiTagStdDevs;
+                // Increase std devs based on (average) distance
+                if (numTags == 1 && avgDist > 4)
+                    estStdDevs = VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
+                else estStdDevs = estStdDevs.times(1 + (avgDist * avgDist / 30));
+                curStdDevsFront = estStdDevs;
+            }
+        }
     }
-    public Matrix<N3, N1> getEstimationStdDevs2() {
-        return curStdDevs2;
+    private void updateEstimationStdDevsBackCam(
+            Optional<EstimatedRobotPose> estimatedPose, List<PhotonTrackedTarget> targets) {
+        if (estimatedPose.isEmpty()) {
+            // No pose input. Default to single-tag std devs
+            curStdDevsBack = kSingleTagStdDevs;
+
+        } else {
+            // Pose present. Start running Heuristic
+            var estStdDevs = kSingleTagStdDevs;
+            int numTags = 0;
+            double avgDist = 0;
+
+            // Precalculation - see how many tags we found, and calculate an average-distance metric
+            for (var tgt : targets) {
+                var tagPose = backCamPhotonEstimator.getFieldTags().getTagPose(tgt.getFiducialId());
+                if (tagPose.isEmpty()) continue;
+                numTags++;
+                avgDist +=
+                        tagPose
+                                .get()
+                                .toPose2d()
+                                .getTranslation()
+                                .getDistance(estimatedPose.get().estimatedPose.toPose2d().getTranslation());
+            }
+
+            if (numTags == 0) {
+                // No tags visible. Default to single-tag std devs
+                curStdDevsBack = kSingleTagStdDevs;
+            } else {
+                // One or more tags visible, run the full heuristic.
+                avgDist /= numTags;
+                // Decrease std devs if multiple targets are visible
+                if (numTags > 1) estStdDevs = kMultiTagStdDevs;
+                // Increase std devs based on (average) distance
+                if (numTags == 1 && avgDist > 4)
+                    estStdDevs = VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
+                else estStdDevs = estStdDevs.times(1 + (avgDist * avgDist / 30));
+                curStdDevsBack = estStdDevs;
+            }
+        }
+    }
+    public Matrix<N3, N1> getEstimationStdDevsLeft() {
+        return curStdDevsLeft;
+    }
+    public Matrix<N3, N1> getEstimationStdDevsRight() {
+        return curStdDevsRight;
+    }
+    public Matrix<N3, N1> getEstimationStdDevsFront() {
+        return curStdDevsFront;
+    }
+    public Matrix<N3, N1> getEstimationStdDevsBack() {
+        return curStdDevsBack;
     }
 }

@@ -6,14 +6,19 @@ import frc.robot.subsystems.IntakeSubsystem.IntakeAngle;
 
 public class RaiseIntakeForShootinCommand extends Command{
 
-
     public RaiseIntakeForShootinCommand(){
-
     }
 
     @Override
     public void execute () {
-        IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.MIDDLE);
+        // If the intake is currently down, set intake target to middle from down.
+        if (IntakeSubsystem.getInstance().getIntakeTarget() == IntakeAngle.DOWN) {
+   
+            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.MIDDLEfromDOWN);
+        // If the intake is currently up, set intake target to middle from up.
+        } else {
+            IntakeSubsystem.getInstance().setIntakeTarget(IntakeAngle.MIDDLEfromUP);
+        }
 
     }
 

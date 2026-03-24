@@ -16,7 +16,6 @@
 //             ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.UP);
 //         // If the intake is currently up, set intake target to down.
 //         } else {
-
 //             ClimberSubsystem.getInstance().setClimberTarget(ClimberSetpoint.DOWN);
 //         }
 

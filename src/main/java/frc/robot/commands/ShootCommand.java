@@ -26,7 +26,7 @@ public class ShootCommand extends Command {
     @Override
     public void execute() {
         double flywheelEditableSpeed = SmartDashboard.getNumber("flywheelTargetSpeed", flywheelTargetSpeed);
-        m_turretSubsystem.setFlywheelSpeed(flywheelTargetSpeed);
+        m_turretSubsystem.setFlywheelSpeed(flywheelEditableSpeed);
     }
 
     @Override

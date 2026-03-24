@@ -37,10 +37,14 @@ import edu.wpi.first.math.util.Units;
 public final class Constants {
       public static class Vision {
         // Camera transforms from robot center
-        public static final Transform3d kRobotToCam1 = 
-                new Transform3d(new Translation3d(0.0635, -0.301, 0.48895), new Rotation3d(0, 0, -(Math.PI /2)));
-        public static final Transform3d kRobotToCam2 =
-                new Transform3d(new Translation3d(0.0512, 0.2978, 0.498475), new Rotation3d(0, 0, Math.PI / 2));
+        public static final Transform3d kRobotToLeftCam = 
+                new Transform3d(new Translation3d(0.0512, 0.2978, 0.), new Rotation3d(0, 0, Math.PI /2));
+        public static final Transform3d kRobotToRightCam =
+                new Transform3d(new Translation3d(0.0635, -0.301, 0.42545), new Rotation3d(0, 0, -(Math.PI / 2)));
+        public static final Transform3d kRobotToFrontCam =
+                new Transform3d(new Translation3d(0.0243, -0.2873, 0.48895), new Rotation3d(0, 0, 0));
+        public static final Transform3d kRobotToBackCam =
+                new Transform3d(new Translation3d(0.02876, 0.219, 0.47625), new Rotation3d(0, 0, Math.PI));
 
         // The layout of the AprilTags on the field
         public static final AprilTagFieldLayout kTagLayout =
@@ -115,12 +119,13 @@ public final class Constants {
     public static final int ArmMotorID = 11;
     public static final int ArmFollowerMotorID = 10;
     public static final int FuelIntakingMotorID = 12; 
-    public static final double enumIntakeUP = 0.05;
-    public static final double enumIntakeDOWN = 1.15; 
-    public static final double enumIntakeMiddle = 0.6;
+    public static final double enumIntakeUP = 0.15; //0.05;
+    public static final double enumIntakeDOWN = 1.65; //1.15; 
+    public static final double enumIntakeMiddleFromUp = 0.6;
+    public static final double enumIntakeMiddleFromDown = 0.6; 
 
-    public static final double deadzoneUP = 0.2;
-    public static final double deadzoneDOWN = 1.15;
+    public static final double deadzoneUP = 0.22; //0.2;
+    public static final double deadzoneDOWN = 1.6; //1.15;
     
     public static final double intakeSpeed = -.95;
     public static final double outakeSpeed = -.2;
@@ -128,8 +133,9 @@ public final class Constants {
     public static final double armRotationSpeedDown = 0.08;
     public static final double armRotationSpeedUp = -0.2;
 
-    public static final double armkF = 0.175; // TODO: tune
+    public static final double armkF = 0.075; //0.175; // TODO: tune
     public static final double armOffsetTolerance = 0.1;
+    public static final double armZeroOffset = 0.19;
   }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
@@ -161,30 +167,35 @@ public final class Constants {
     public static final int ClimberMotorID = 14;
     
     public static final double enumClimberDOWN = 0;
-    public static final double enumClimberUP = -24; // TODO: tune
+    public static final double enumClimberUP = 0; // TODO: tune
 
     public static final double maxExtension = 0;
     public static final double maxSpeed = 0;
 
-    public static final double climberSpeedUp = 0.05;
-    public static final double climberSpeedDown = -0.05;    
+    public static final double climberSpeedUp = 0.5;
+    public static final double climberSpeedDown = -0.8;    
   }
 
   public static final class TurretConstants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
     public static final double autoFlywheelSpeed =  3000;
-    public static final double turretOffsetX = 0.1715;
-    public static final double turretOffsety = -0.1745;
+    public static final double shuttleFlywheelSpeed =  3600;
+    public static final double turretOffsetX = 0.1707;
+    public static final double turretOffsety = -0.168;
+
+    public static final int hoodID = 20;
+    public static final double maxHoodAngleDegrees = 45;
+    public static final double minHoodAngleDegrees = 0;
 
     public static final int turretID = 16;
     public static final double gravity = 9.8;
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
 
-    public static final double maxTurretSpeed = 0.45; // TODO: tune
-    public static final double maxTurretAngleDegrees = 80;//83.373;
-    public static final double minTurretAngleDegrees = -258;//-262.33;
+    public static final double maxTurretSpeed = 0.60; // TODO: tune
+    public static final double maxTurretAngleDegrees = 79;
+    public static final double minTurretAngleDegrees = -256;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
 
     public static final Transform3d turretToCamera = new Transform3d(
@@ -195,8 +206,16 @@ public final class Constants {
     // public static final Pose2d hubPosRedPractice = new Pose2d(new Translation2d(12,4.65), new Rotation2d());
     // public static final Pose2d hubPosBluePractice = new Pose2d(new Translation2d(4.6,4.0), new Rotation2d());
 
-    public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
-    public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
+    // public static final Pose2d hubPosRed = new Pose2d(new Translation2d(11.919,4.029), new Rotation2d());
+    // public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,4.2), new Rotation2d());
+    //public static final Pose2d hubPosBlue = new Pose2d(new Translation2d(4.22,3.53), new Rotation2d());
+    public static final Pose2d hubPosBlue = new Pose2d(FieldConstants.LinesVertical.hubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
+    public static final Pose2d hubPosRed = new Pose2d(FieldConstants.LinesVertical.oppHubCenter, FieldConstants.LinesHorizontal.center, new Rotation2d());
+
+    public static final Pose2d shuttlePoseBlueLeft = new Pose2d(2, 1.5, new Rotation2d());
+    public static final Pose2d shuttlePoseBlueRight = new Pose2d(2, 6.5, new Rotation2d());
+    public static final Pose2d shuttlePoseRedLeft = new Pose2d(14.5, 1.5, new Rotation2d());
+    public static final Pose2d shuttlePoseRedRight = new Pose2d(14.5, 6.5, new Rotation2d());
 
     public static final double shotTimeSeconds = 1;
     public static final double rotationalFeedforwards = 0;
@@ -209,8 +228,8 @@ public final class Constants {
 
 
     public static final double kickerSpeed = 3500;
-    public static final double agitatorSpeed = -0.98;
-    public static final double assistorSpeed = 0.2;
+    public static final double agitatorSpeed = -1;
+    public static final double assistorSpeed = 1;
   }
 
 }

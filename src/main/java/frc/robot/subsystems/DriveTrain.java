@@ -38,7 +38,7 @@ import org.littletonrobotics.junction.AutoLogOutput;
 
 public class DriveTrain extends SubsystemBase {
 
-  public Field2d m_field = new Field2d(); 
+
   private static DriveTrain instance;
 
     public static  DriveTrain getInstance() {
@@ -76,7 +76,7 @@ public class DriveTrain extends SubsystemBase {
   private final SwerveDrivePoseEstimator poseEstimator;
   
   // The gyro sensor
-  private final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
+  public final AHRS m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
 
   /** Creates a new DriveSubsystem. */
   public DriveTrain() {
@@ -136,8 +136,6 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void periodic() {
     // Update the odometry in the periodic block
-    SmartDashboard.putData("Field", m_field);
-    m_field.setRobotPose(getPose().getX(), getPose().getY(), new Rotation2d(getHeading()));
 
       // Update the odometry of the swerve drive using the wheel encoders and gyro.
       poseEstimator.update(getHeadingAsRotation2D(), getModulePositions());
@@ -146,9 +144,9 @@ public class DriveTrain extends SubsystemBase {
       /** Log various drivetrain values to the dashboard. */
      String table = "Drive/";
       Pose2d pose = getPose();
-      SmartDashboard.putNumber(table + "X", pose.getX());
-      SmartDashboard.putNumber(table + "Y", pose.getY());
-      SmartDashboard.putNumber(table + "Heading", getHeading());
+      SmartDashboard.putNumber(table + "Robot X", pose.getX());
+      SmartDashboard.putNumber(table + "Robot Y", pose.getY());
+      SmartDashboard.putNumber(table + "Robot Heading", getHeading());
   }
 
 public void driveRobotRelative(ChassisSpeeds speed) {
@@ -175,6 +173,10 @@ public void driveRobotRelative(ChassisSpeeds speed) {
       m_frontRight.getState(),
       m_rearLeft.getState(),
       m_rearRight.getState());
+    }
+
+    public ChassisSpeeds getFieldRelativeSpeeds() {
+      return ChassisSpeeds.fromRobotRelativeSpeeds(getRobotRelativeSpeeds(), getHeadingAsRotation2D());
     }
 
   /**

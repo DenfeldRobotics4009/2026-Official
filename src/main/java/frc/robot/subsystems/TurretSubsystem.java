@@ -24,12 +24,19 @@ import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Configs;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
+import frc.robot.ShotCalculator;
+import frc.robot.Constants.DriveConstants;
 import frc.robot.Constants.TurretConstants;
+import frc.robot.ProjectileSimulator;
+import frc.robot.ProjectileSimulator.GeneratedLUT;
+import frc.robot.ProjectileSimulator.LUTEntry;
+import frc.robot.ProjectileSimulator.SimParameters;
 
 public class TurretSubsystem extends SubsystemBase{
     private SparkFlex flywheelMotor;
@@ -39,39 +46,71 @@ public class TurretSubsystem extends SubsystemBase{
     private SparkMax turretMotor;
     private PIDController turretPidController;
 
+    // private SparkMax hoodMotor;
+    // public final SparkClosedLoopController hoodClosedLoopController;
+
     private double flywheelSetpoint = 0.0;
     
     private static TurretSubsystem instance;
 
     private PhotonCamera aimCamera = new PhotonCamera("AimCamera");
-    
 
-    public static  TurretSubsystem getInstance() {
+    public ShotCalculator calc;
+    public Field2d m_field = new Field2d(); 
+    public boolean adjusted = false;
+
+    public static TurretSubsystem getInstance(GeneratedLUT lut) {
         if (instance == null) {
-          instance = new TurretSubsystem();
+          instance = new TurretSubsystem(lut);
         }
+        return instance;
+    }
+
+    public static TurretSubsystem getInstance() {
         return instance;
     }
 
     
 
-    public TurretSubsystem() {
+    public TurretSubsystem(GeneratedLUT lut) {
 
         this.flywheelMotor = new SparkFlex(
             Constants.TurretConstants.turretFlywheelID, MotorType.kBrushless);
         this.flywheelClosedLoopController = flywheelMotor.getClosedLoopController();
-        
         flywheelMotor.configure(Configs.Turret.shooterFlywheelConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-        
 
         this.turretMotor = new SparkMax(
             Constants.TurretConstants.turretID, MotorType.kBrushless);
 
         turretMotor.configure(Configs.Turret.turretRotationConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         turretMotor.getAlternateEncoder().setPosition(Constants.TurretConstants.startAngle);
-
         turretPidController = new PIDController(0.02, 0, 0.000375);
+
+        // this.hoodMotor = new SparkMax(
+        //     Constants.TurretConstants.hoodID, MotorType.kBrushless);
+        // this.hoodClosedLoopController = hoodMotor.getClosedLoopController();
+        // hoodMotor.configure(Configs.Turret.hoodConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        // hoodClosedLoopController.setSetpoint(Constants.TurretConstants.minHoodAngleDegrees, ControlType.kPosition);
         
+        ShotCalculator.Config config = new ShotCalculator.Config();
+        config.launcherOffsetX = 0;  // meters forward of robot center
+        config.launcherOffsetY = 0;   // meters left of center
+        config.phaseDelayMs = 25;
+        config.mechLatencyMs = 25;
+        config.maxTiltDeg = 5;
+        config.headingSpeedScalar = 1;
+        config.headingReferenceDistance = 2;
+        config.headingMaxErrorRad = Math.PI *2;
+    
+        calc = new ShotCalculator(config);
+    
+        // load your shooter LUT (from ProjectileSimulator or hand-tuned)
+        for (var entry : lut.entries()) {
+            if (entry.reachable()) {
+                calc.loadLUTEntry(entry.distanceM(), entry.rpm(), entry.tof());
+                System.out.println("reachable");
+            }
+        }
     }
 
     public double getTurretEncoderValue() {
@@ -95,7 +134,7 @@ public class TurretSubsystem extends SubsystemBase{
     
 
     private void pushToSmartDashboard() {
-        SmartDashboard.putNumber("Current Flywheel Output", flywheelMotor.getAppliedOutput());
+        SmartDashboard.putNumber("Current Flywheel Applied Output", flywheelMotor.getAppliedOutput());
         SmartDashboard.putNumber("Flywheel Setpoint", flywheelSetpoint);
         
         SmartDashboard.putNumber("Flywheel Speed", flywheelMotor.getEncoder().getVelocity());
@@ -126,9 +165,28 @@ public class TurretSubsystem extends SubsystemBase{
 
     }
 
+    public double validateHoodDegrees(double desiredAngle) {
+        final double max = Constants.TurretConstants.maxHoodAngleDegrees;
+        final double min = Constants.TurretConstants.minHoodAngleDegrees;
+        double finalAngle;
+        if (desiredAngle > max) {
+            finalAngle = max;
+        } else if (desiredAngle < min) {
+            finalAngle = min;
+        } else {
+            finalAngle = desiredAngle;
+        }
+        finalAngle = Math.max(min, Math.min(max, finalAngle));
+        return finalAngle;
+    }
+
     public void stopTurretMotorFromSpinning() {
         turretMotor.set(0);
     }
+
+    // public void setHoodSetpoint(double hoodAngle) {
+    //     hoodClosedLoopController.setSetpoint(validateHoodDegrees(hoodAngle), ControlType.kPosition);
+    // }
 
     public void setRobotRelativeSetpoint(double turretAngle) {
         double validDegrees = validateDegrees(turretAngle);
@@ -136,10 +194,53 @@ public class TurretSubsystem extends SubsystemBase{
     }
 
     public void setFieldRelativeSetpoint(double turretAngle) {
-        double robotAngle = DriveTrain.getInstance().getHeading();
+        double robotAngle = DriveTrain.getInstance().getPose().getRotation().getDegrees();
         double targetAngle = turretAngle - robotAngle;
         double validDegrees = validateDegrees(targetAngle);
         turretPidController.setSetpoint(validDegrees);
+    }
+
+    public Pose2d getTurretPose2d() {
+        double turretXOffset = Constants.TurretConstants.turretOffsetX;
+        double turretYOffset = Constants.TurretConstants.turretOffsety;
+        double rTheta = DriveTrain.getInstance().getPose().getRotation().getDegrees();
+        double turretX = DriveTrain.getInstance().getPose().getX() + (turretXOffset * Math.cos(Math.toRadians(rTheta))) - turretYOffset * Math.sin(Math.toRadians(rTheta));
+        double turretY = DriveTrain.getInstance().getPose().getY() + (turretYOffset * Math.cos(Math.toRadians(rTheta))) + turretXOffset * Math.sin(Math.toRadians(rTheta));
+        Pose2d turretPose = new Pose2d(turretX, turretY, Rotation2d.fromDegrees(getTurretEncoderValue() + rTheta));
+        return turretPose;
+    }
+
+    public void calculateShotProfile() {
+        ShotCalculator.ShotInputs inputs = new ShotCalculator.ShotInputs(
+        getTurretPose2d(), DriveTrain.getInstance().getFieldRelativeSpeeds(), DriveTrain.getInstance().getRobotRelativeSpeeds(),
+        (onBlueAlliance()? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed).getTranslation(),
+        onBlueAlliance()? new Translation2d(1, 0) : new Translation2d(-1,0),
+        0.9,
+        DriveTrain.getInstance().m_gyro.getPitch(),
+        DriveTrain.getInstance().m_gyro.getRoll()
+    );
+    ShotCalculator.LaunchParameters result = calc.calculate(inputs);
+    if (result.isValid() && result.confidence() > 50) {
+        setFlywheelSpeed(result.rpm());
+        setFieldRelativeSetpoint(result.driveAngle().getDegrees());
+    }
+
+    // account for flywheel/ramp position
+    if (DriveTrain.getInstance().getPose().getRotation().getDegrees() <= 80 &&
+        DriveTrain.getInstance().getPose().getRotation().getDegrees() >= -80 &&
+        adjusted == false) {
+            calc.adjustOffset(185);
+            adjusted = true;
+        } else if ((DriveTrain.getInstance().getPose().getRotation().getDegrees() > 80 ||
+        DriveTrain.getInstance().getPose().getRotation().getDegrees() < -80) &&
+        adjusted == true) {
+            calc.adjustOffset(-185);
+            adjusted = false;
+        }
+
+    SmartDashboard.putNumber("Target turret angle", result.driveAngle().getDegrees());
+    SmartDashboard.putNumber("Target flywheel rpm", result.rpm());
+    SmartDashboard.putBoolean("Result is valid", result.isValid());
     }
 
     public void calculateTurretMotion(){
@@ -154,8 +255,14 @@ public class TurretSubsystem extends SubsystemBase{
             setTurretSpeed(0);
             return;
         }
-        SmartDashboard.putNumber("Turret Power", turretPower);
+        
+        
+        SmartDashboard.putNumber("Turret Power Calculation", turretPower);
         setTurretSpeed(turretPower);
+    }
+
+    private boolean onBlueAlliance() {
+        return RobotContainer.getCurrentAlliance() == Alliance.Blue;
     }
 
     @Override
@@ -163,6 +270,10 @@ public class TurretSubsystem extends SubsystemBase{
        
         pushToSmartDashboard();
        // System.out.println("Current Position: " + getTurretEncoderValue());
+    SmartDashboard.putData("TurretField", m_field);
+    m_field.setRobotPose(getTurretPose2d().getX(), getTurretPose2d().getY(), getTurretPose2d().getRotation());
+
+
     }
 
 

@@ -3,29 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5991440798858774,
-        "y": 7.327888730385164
+        "x": 2.0,
+        "y": 7.0
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.5916975748930104,
-        "y": 7.547845934379459
+        "x": 3.0,
+        "y": 7.0
       },
       "isLocked": false,
-      "linkedName": "Left Trench 1 start"
+      "linkedName": null
     },
     {
       "anchor": {
-        "x": 7.7653922967189715,
-        "y": 4.843666191155493
+        "x": 4.634236804564908,
+        "y": 4.03
       },
       "prevControl": {
-        "x": 7.739514978601996,
-        "y": 5.904636233951497
+        "x": 3.6342368045649076,
+        "y": 4.03
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Left Trench 3a end"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 90.0
+    "rotation": 0.0
   },
   "reversed": false,
-  "folder": "Left Trench Paths",
+  "folder": "Robot Tuning",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

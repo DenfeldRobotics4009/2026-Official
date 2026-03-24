@@ -101,6 +101,6 @@
     }
   },
   "resetOdom": true,
-  "folder": null,
+  "folder": "Simple Autos from LSR",
   "choreoAuto": false
 }

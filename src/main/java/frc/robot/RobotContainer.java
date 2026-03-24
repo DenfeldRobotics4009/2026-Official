@@ -9,6 +9,8 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Joystick;
@@ -16,10 +18,12 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import frc.robot.Constants.OIConstants;
+import frc.robot.ProjectileSimulator.GeneratedLUT;
+import frc.robot.ProjectileSimulator.LUTEntry;
+import frc.robot.ProjectileSimulator.SimParameters;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ProfileShootingCommand;
 import frc.robot.commands.RaiseIntakeForShootinCommand;
-import frc.robot.commands.SetClimberSpeedCommand;
 import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
 import frc.robot.subsystems.Controls;
@@ -28,23 +32,25 @@ import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.subsystems.Vision;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.commands.AimTurretCommand;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
 import frc.robot.commands.ManualIntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
+import frc.robot.commands.SetTurretForAutoCommand;
 import frc.robot.commands.ShootCommand;
 import frc.robot.commands.SpinAgitatorCommand;
 import frc.robot.commands.SpinKickerCommand;
+// import frc.robot.commands.ToggleClimberTargetCommand;
 import frc.robot.commands.SpinAssistorCommand;
 import frc.robot.subsystems.AgitatorSubsystem;
-import frc.robot.subsystems.ClimberSubsystem;
-
 import java.io.IOException;
 import java.util.Optional;
 
@@ -68,31 +74,56 @@ public class RobotContainer {
   private final Controls m_controlsSubsystem = new Controls();
   @SuppressWarnings("unused")
   private final Vision m_vision = Vision.getInstance();
-  private final TurretSubsystem m_turretSubsystem = TurretSubsystem.getInstance();
+  private TurretSubsystem m_turretSubsystem = null;
   private final AgitatorSubsystem m_agitatorSubsystem = AgitatorSubsystem.getInstance();
-  private final ClimberSubsystem m_climberSubsystem = ClimberSubsystem.getInstance();
+  // private final ClimberSubsystem m_climberSubsystem = ClimberSubsystem.getInstance();
 
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
   XboxController m_operatorController = m_controlsSubsystem.operateController;
   // XboxController m_testController = m_controlsSubsystem.testController;
-
-  private final Field2d m_field = new Field2d();
   
   private final SendableChooser<Command> autoChooser;
+  private boolean isCompetition = true;
 
   private double profileModifier = 1;
+  private double intakeMiddleSetpoint = Constants.IntakeConstants.enumIntakeMiddleFromUp;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
-SmartDashboard.putData("Field", m_field);
-SmartDashboard.putNumber("Shot Friction", 0);
+            SimParameters params = new SimParameters(
+            0.215,   // ball mass kg
+            0.1501,  // ball diameter mnot wo
+            0.47,    // drag coeff (smooth sphere)
+            0.2,     // Magnus coeff
+            1.225,   // air density kg/m^3
+            0.47803,    // exit height from floor, measure from CAD
+            0.1016,  // wheel diameter, measure with calipers
+            1.83,    // target height, from game manual
+            0.5875,     // slip factor (0=no grip, 1=perfect), tune on robot
+            79,  // launch angle degrees from horizontal
+            0.001,   // sim timestep
+            1500, 6500,
+            25, 5  // RPM range, search iters, max sim time
+        );
+            ProjectileSimulator sim = new ProjectileSimulator(params);
+        GeneratedLUT lut = sim.generateLUT();
+        for (LUTEntry entry : lut.entries()) {
+            if (entry.reachable()) {
+                System.out.printf("%.2fm -> %.0f RPM, %.3fs TOF%n",
+                    entry.distanceM(), entry.rpm(), entry.tof());
+            }
+        }
+      m_turretSubsystem = TurretSubsystem.getInstance(lut);
+SmartDashboard.putNumber("Shot Friction", 1.3);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
-    NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
-    NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
+    // NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
+    // NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
     NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
+    NamedCommands.registerCommand("ReverseFeeder",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
     Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
@@ -100,15 +131,14 @@ SmartDashboard.putNumber("Shot Friction", 0);
     NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
-    NamedCommands.registerCommand("RaiseIntakeForShootinCommand", new RaiseIntakeForShootinCommand());
-    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
-    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed));
+    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new AimTurretCommand(m_turretSubsystem));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
     NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
-    SmartDashboard.putNumber("flywheelTargetSpeed", Constants.TurretConstants.flywheelTargetSpeed);
+    NamedCommands.registerCommand("AimTurretLeft", new SetTurretForAutoCommand(m_turretSubsystem, -250, 3000));
+    NamedCommands.registerCommand("AimTurretRight", new SetTurretForAutoCommand(m_turretSubsystem, -90, 3000));
     // SmartDashboard.putNumber("Distance to Hub", 0);
     
 
@@ -128,7 +158,11 @@ SmartDashboard.putNumber("Shot Friction", 0);
             m_robotDrive));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
-        autoChooser = AutoBuilder.buildAutoChooser();
+        autoChooser = AutoBuilder.buildAutoChooserWithOptionsModifier(
+          (stream) -> isCompetition
+            ? stream.filter(auto -> auto.getName().startsWith("comp"))
+            : stream
+         );
 
         // Another option that allows you to specify the default auto by its name
         // autoChooser = AutoBuilder.buildAutoChooser("My Default Auto");
@@ -136,6 +170,8 @@ SmartDashboard.putNumber("Shot Friction", 0);
         SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
+
+  @SuppressWarnings("static-access")
   private void configureButtonBindings() {
 
     // TESTING CONTROLS
@@ -178,14 +214,21 @@ SmartDashboard.putNumber("Shot Friction", 0);
     // Operator Controls
     // TODO: Add Buttons For Climber Up & Down
 
-    // Raise Climber: operator up dpad
-    m_controlsSubsystem.getOperatePOVTrigger(0).whileTrue(
-      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp)
-    );
-    // Lower Climber: operator down dpad
-    m_controlsSubsystem.getOperatePOVTrigger(180).whileTrue(
-      new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown)
-    );
+    // // Raise Climber: operator up dpad
+    // m_controlsSubsystem.getOperatePOVTrigger(0).whileTrue(
+    //   new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp)
+    // );
+    //   m_controlsSubsystem.getOperatePOVTrigger(0).whileFalse(
+    //   new SetClimberSpeedCommand(m_climberSubsystem, 0)
+    // );
+
+    // // Lower Climber: operator down dpad
+    // m_controlsSubsystem.getOperatePOVTrigger(180).whileTrue(
+    //   new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown)
+    // );
+    // m_controlsSubsystem.getOperatePOVTrigger(180).whileFalse(
+    //   new SetClimberSpeedCommand(m_climberSubsystem, 0)
+    // );
 
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
@@ -205,18 +248,19 @@ SmartDashboard.putNumber("Shot Friction", 0);
 
     // Bump down shot profile: Operator left stick
     new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
-      new RunCommand(() -> profileModifier -= 0.04)
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(50))
     );
 
     // Bump up shot profile: Operator right stick
     new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
-      new RunCommand(() -> profileModifier += 0.04)
+      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(-50))
     );
+
+    
   
-    // Rev Flywheel with shot profile: Operator left trigger
+    // Aim Turret and rev flywheel: operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
-      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 
-      getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, profileModifier)
+      new AimTurretCommand(m_turretSubsystem)
     );
 
     // Rev Flywheel with constant shot
@@ -224,10 +268,12 @@ SmartDashboard.putNumber("Shot Friction", 0);
      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
     );
 
-    // AutoAim Turret: Operator A
+    // AutoAim Turret and rev flywheel for shuttling: Operator A
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, 
-        getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, getShuttlePose())
+    );
+    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.shuttleFlywheelSpeed)
     );
 
     // Spin Turret CCW: operator x
@@ -239,6 +285,11 @@ SmartDashboard.putNumber("Shot Friction", 0);
       new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
 
+    // Toggle Climber: operator y
+    // new JoystickButton(m_operatorController, Button.kY.value).onTrue(
+    //   new ToggleClimberTargetCommand()
+    // );
+
 
     // // Toggle Intake: operator left dpad
     m_controlsSubsystem.getOperatePOVTrigger(270).onTrue(
@@ -247,6 +298,14 @@ SmartDashboard.putNumber("Shot Friction", 0);
     // // Toggle Intake WHILE SHOOTING: operator right dpad
     m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
       new RaiseIntakeForShootinCommand()
+    );
+
+    // Adjust middle intake setpoint
+    new JoystickButton(m_operatorController, Button.kStart.value).onTrue(
+      new RunCommand(() -> IntakeSubsystem.offset += 0.1)
+    );
+    new JoystickButton(m_operatorController, Button.kBack.value).onTrue(
+      new RunCommand(() -> IntakeSubsystem.offset -= 0.1)
     );
 
     // // Rumble controllers if camera can see tag
@@ -267,7 +326,7 @@ SmartDashboard.putNumber("Shot Friction", 0);
     );
 
     // Precision mode: driver right bumper
-    new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(
+    new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
       new PrecisionModeCommand()
     );
 
@@ -276,8 +335,8 @@ SmartDashboard.putNumber("Shot Friction", 0);
       new RunCommand(() -> m_robotDrive.setX())
     );
 
-    // Zero heading: driver start
-    new JoystickButton(m_driverController, Button.kRightBumper.value).onTrue(
+    // Zero heading: driver y
+    new JoystickButton(m_driverController, Button.kY.value).onTrue(
       new ZeroHeading()
     );
 
@@ -365,9 +424,27 @@ SmartDashboard.putNumber("Shot Friction", 0);
 
   public static Alliance currentAlliance = Alliance.Red;
 
-  public Alliance getCurrentAlliance() {
+  public static Alliance getCurrentAlliance() {
     Optional<Alliance> alliance = DriverStation.getAlliance();
     currentAlliance = alliance.get();
     return alliance.get();
+  }
+
+  public static Pose2d shuttlePose = new Pose2d();
+  private Pose2d getShuttlePose() {
+    if (getCurrentAlliance() == Alliance.Blue) {
+      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+        shuttlePose = Constants.TurretConstants.shuttlePoseBlueLeft;
+      } else {
+        shuttlePose = Constants.TurretConstants.shuttlePoseBlueRight;
+      }
+    } else if (getCurrentAlliance() == Alliance.Red) {
+      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+        shuttlePose = Constants.TurretConstants.shuttlePoseRedLeft;
+      } else {
+        shuttlePose = Constants.TurretConstants.shuttlePoseRedRight;
+      }
+    }
+    return shuttlePose;
   }
 }

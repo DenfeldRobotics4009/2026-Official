@@ -1,0 +1,141 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.5991440798858774,
+        "y": 7.405520684736091
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.944764621968615,
+        "y": 7.366704707560627
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 1 C"
+    },
+    {
+      "anchor": {
+        "x": 5.902225392296718,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 5.423625324672733,
+        "y": 7.38842782517809
+      },
+      "nextControl": {
+        "x": 6.264507845934379,
+        "y": 7.41845934379458
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 8.244122681883024,
+        "y": 6.603323823109844
+      },
+      "prevControl": {
+        "x": 8.166490727532098,
+        "y": 7.250256776034238
+      },
+      "nextControl": {
+        "x": 8.348244929735213,
+        "y": 5.735638424341588
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 8.244122681883024,
+        "y": 5.270641940085593
+      },
+      "prevControl": {
+        "x": 8.218245363766048,
+        "y": 6.059900142653355
+      },
+      "nextControl": {
+        "x": 8.27,
+        "y": 4.481383737517831
+      },
+      "isLocked": false,
+      "linkedName": "Left Trench 1 end"
+    },
+    {
+      "anchor": {
+        "x": 8.2,
+        "y": 5.270641940085593
+      },
+      "prevControl": {
+        "x": 8.225877318116973,
+        "y": 4.520199714693296
+      },
+      "nextControl": {
+        "x": 8.129096985113883,
+        "y": 7.32682937178312
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.349586305278173,
+        "y": 7.405520684736091
+      },
+      "prevControl": {
+        "x": 4.815378031383736,
+        "y": 7.444336661911555
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.9,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.5026362038664383,
+      "rotationDegrees": 93.20790321530643
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 4.334600760456221,
+      "maxWaypointRelativePos": 4.649646931015728,
+      "constraints": {
+        "maxVelocity": 3.0,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 159.44395478041648
+  },
+  "reversed": false,
+  "folder": "Left Trench Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

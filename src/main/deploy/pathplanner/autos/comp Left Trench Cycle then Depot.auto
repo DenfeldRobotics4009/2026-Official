@@ -5,32 +5,13 @@
     "data": {
       "commands": [
         {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "ToggleIntakePositionCommand"
-                }
-              },
-              {
-                "type": "wait",
-                "data": {
-                  "waitTime": 1.5
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "race",
+          "type": "deadline",
           "data": {
             "commands": [
               {
                 "type": "path",
                 "data": {
-                  "pathName": "Left Trench 1"
+                  "pathName": "Copy of Left Trench 1C"
                 }
               },
               {
@@ -38,14 +19,14 @@
                 "data": {
                   "name": "IntakeCommand"
                 }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "ToggleIntakePositionCommand"
+                }
               }
             ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "Left Trench 2"
           }
         },
         {
@@ -69,6 +50,12 @@
                 "data": {
                   "waitTime": 2.0
                 }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
               }
             ]
           }
@@ -81,6 +68,12 @@
                 "type": "named",
                 "data": {
                   "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TurretAutoAimOdometryCommand"
                 }
               },
               {
@@ -105,9 +98,40 @@
           }
         },
         {
-          "type": "named",
+          "type": "race",
           "data": {
-            "name": "RaiseIntakeForShootinCommand"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Left Trench 3a Depot"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "ProfileShootCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TurretAutoAimOdometryCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "FeedShooterCommand"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeCommand"
+                }
+              }
+            ]
           }
         },
         {
@@ -131,14 +155,14 @@
                 "data": {
                   "waitTime": 7.0
                 }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TurretAutoAimOdometryCommand"
+                }
               }
             ]
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "ToggleIntakePositionCommand"
           }
         }
       ]

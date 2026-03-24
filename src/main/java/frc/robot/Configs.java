@@ -13,11 +13,12 @@ public final class Configs {
         public static final class Turret {
                 public static final SparkFlexConfig shooterFlywheelConfig = new SparkFlexConfig();
                 public static final SparkMaxConfig turretRotationConfig = new SparkMaxConfig();
+                public static final SparkMaxConfig hoodConfig = new SparkMaxConfig();
                 static {
                         // Flywheel configs
                         shooterFlywheelConfig.closedLoop
                         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                        .pid(0.0005, 0, 0.00001)
+                        .pid(0.001, 0, 0.03)
                         .feedForward
                                 .kV(0.00185);
                                 // Set MAXMotion parameters
@@ -44,6 +45,18 @@ public final class Configs {
                                 .velocityConversionFactor((360 / 10) / 60.0) // degrees per second
                                 // This applies to REV Through Bore Encoder V2 (use REV_ThroughBoreEncoder for V1):
                                 .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+
+                        hoodConfig.closedLoop
+                        .pid(0, 0, 0)
+                        .feedForward
+                                .kV(0.000);
+                        hoodConfig.alternateEncoder
+                                .countsPerRevolution(8192)
+                                .inverted(false)
+                                .positionConversionFactor(360)
+                                .velocityConversionFactor(360 /60)
+                                .apply(AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+
                 }
         }
         public static final class Agitator {
@@ -123,6 +136,10 @@ public final class Configs {
                 static {
                         climberConfig.closedLoop
                         .pid(0, 0, 0); // TODO: tune and foid
+                        climberConfig.absoluteEncoder
+                        .positionConversionFactor(1)
+                        .inverted(false)
+                        .apply(AbsoluteEncoderConfig.Presets.REV_ThroughBoreEncoderV2);
                 }
         }
 
