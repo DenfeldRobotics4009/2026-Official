@@ -30,12 +30,6 @@
           }
         },
         {
-          "type": "path",
-          "data": {
-            "pathName": "Old Left Trench 2"
-          }
-        },
-        {
           "type": "race",
           "data": {
             "commands": [

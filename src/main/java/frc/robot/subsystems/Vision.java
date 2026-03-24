@@ -165,8 +165,8 @@ public class Vision extends SubsystemBase {
                     });
         }
 
-        SmartDashboard.putBoolean("Cam1 Has Tag", !leftCamResults.isEmpty());
-        SmartDashboard.putBoolean("Cam2 Has Tag", !rightCamResults.isEmpty());
+        // SmartDashboard.putBoolean("Cam1 Has Tag", !leftCamResults.isEmpty());
+        // SmartDashboard.putBoolean("Cam2 Has Tag", !rightCamResults.isEmpty());
         return;
     }
 

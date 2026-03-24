@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.336982025677602,
-        "y": 6.630936455856713
+        "x": 1.38663338088445,
+        "y": 7.547845934379458
       },
       "isLocked": false,
       "linkedName": "left trench 2 end"
@@ -20,8 +20,8 @@
         "y": 5.954655555555555
       },
       "prevControl": {
-        "x": 1.7751086827703129,
-        "y": 5.954655555555555
+        "x": 3.2368616262482153,
+        "y": 6.0081455064194005
       },
       "nextControl": null,
       "isLocked": false,
@@ -34,11 +34,25 @@
       "rotationDegrees": 0.0
     }
   ],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.8365019011406866,
+      "maxWaypointRelativePos": 1.0,
+      "constraints": {
+        "maxVelocity": 1.0,
+        "maxAcceleration": 5.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 0.75,
+    "maxVelocity": 4.0,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -55,5 +69,5 @@
     "velocity": 0,
     "rotation": 163.61045966596515
   },
-  "useDefaultConstraints": false
+  "useDefaultConstraints": true
 }

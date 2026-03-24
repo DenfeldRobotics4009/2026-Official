@@ -180,6 +180,7 @@ public final class Constants {
     public static final int turretFlywheelID = 15;
     public static final double flywheelTargetSpeed = 3000;
     public static final double autoFlywheelSpeed =  3000;
+    public static final double shuttleFlywheelSpeed =  3600;
     public static final double turretOffsetX = 0.1707;
     public static final double turretOffsety = -0.168;
 
@@ -192,7 +193,7 @@ public final class Constants {
     public static final double yPos = 1.82;
     public static final double startAngle = 0;
 
-    public static final double maxTurretSpeed = 0.45; // TODO: tune
+    public static final double maxTurretSpeed = 0.60; // TODO: tune
     public static final double maxTurretAngleDegrees = 79;
     public static final double minTurretAngleDegrees = -256;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
@@ -227,8 +228,8 @@ public final class Constants {
 
 
     public static final double kickerSpeed = 3500;
-    public static final double agitatorSpeed = -0.98;
-    public static final double assistorSpeed = 0.5;
+    public static final double agitatorSpeed = -1;
+    public static final double assistorSpeed = 1;
   }
 
 }

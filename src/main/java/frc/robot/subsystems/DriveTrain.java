@@ -144,9 +144,9 @@ public class DriveTrain extends SubsystemBase {
       /** Log various drivetrain values to the dashboard. */
      String table = "Drive/";
       Pose2d pose = getPose();
-      SmartDashboard.putNumber(table + "X", pose.getX());
-      SmartDashboard.putNumber(table + "Y", pose.getY());
-      SmartDashboard.putNumber(table + "Heading", getHeading());
+      SmartDashboard.putNumber(table + "Robot X", pose.getX());
+      SmartDashboard.putNumber(table + "Robot Y", pose.getY());
+      SmartDashboard.putNumber(table + "Robot Heading", getHeading());
   }
 
 public void driveRobotRelative(ChassisSpeeds speed) {

@@ -123,7 +123,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     // set flywheel velocity setpoint using closed loop controller
     public void setFlywheelSpeed(double targetSpeed){
-        flywheelClosedLoopController.setSetpoint(Math.min(targetSpeed, 3400), ControlType.kMAXMotionVelocityControl);
+        flywheelClosedLoopController.setSetpoint(targetSpeed, ControlType.kMAXMotionVelocityControl);
     }
     
 
@@ -134,7 +134,7 @@ public class TurretSubsystem extends SubsystemBase{
     
 
     private void pushToSmartDashboard() {
-        SmartDashboard.putNumber("Current Flywheel Output", flywheelMotor.getAppliedOutput());
+        SmartDashboard.putNumber("Current Flywheel Applied Output", flywheelMotor.getAppliedOutput());
         SmartDashboard.putNumber("Flywheel Setpoint", flywheelSetpoint);
         
         SmartDashboard.putNumber("Flywheel Speed", flywheelMotor.getEncoder().getVelocity());
@@ -257,7 +257,7 @@ public class TurretSubsystem extends SubsystemBase{
         }
         
         
-        SmartDashboard.putNumber("Turret Power", turretPower);
+        SmartDashboard.putNumber("Turret Power Calculation", turretPower);
         setTurretSpeed(turretPower);
     }
 

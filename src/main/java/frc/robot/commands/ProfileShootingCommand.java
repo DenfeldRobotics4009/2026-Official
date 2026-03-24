@@ -61,16 +61,16 @@ public class ProfileShootingCommand extends Command {
 
         boolean canHitHub = true;
 
-        SmartDashboard.putNumber("Distance to Hub", DistanceToHub);
         String table = "ProfileShooting/";
-        SmartDashboard.putNumber(table + "X", targetPose.getX());
-        SmartDashboard.putNumber(table + "Y", targetPose.getY());
+        SmartDashboard.putNumber(table + "Distance to Hub", DistanceToHub);
+        SmartDashboard.putNumber(table + "TargetX", targetPose.getX());
+        SmartDashboard.putNumber(table + "TargetY", targetPose.getY());
         SmartDashboard.putNumber(table + "TurretPosX", robotX);
         SmartDashboard.putNumber(table + "TurretPosY", robotY);
         SmartDashboard.putBoolean("Can reach hub", canHitHub);
 
         m_turretSubsystem.setFlywheelSpeed((shotProfileMap.get(Math.sqrt(xDisSqr+yDisSqr))) * modifier);
-        SmartDashboard.putNumber( table + "final flywheel speed", (shotProfileMap.get(Math.sqrt(xDisSqr+yDisSqr))) * modifier);
+        SmartDashboard.putNumber(table + "Final flywheel speed", (shotProfileMap.get(Math.sqrt(xDisSqr+yDisSqr))) * modifier);
 
         double gxsqr = Constants.TurretConstants.gravity * Math.pow(DistanceToHub, 2);
         double yvsqr = 2 * Constants.TurretConstants.yPos * Math.pow(DistanceToHub, 2);
