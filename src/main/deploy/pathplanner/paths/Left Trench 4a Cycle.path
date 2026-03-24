@@ -45,7 +45,7 @@
     "rotation": -177.95459151111294
   },
   "reversed": false,
-  "folder": "Left Trench Paths",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

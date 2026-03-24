@@ -50,7 +50,7 @@
     "rotation": -45.65412455673927
   },
   "reversed": false,
-  "folder": "Depot Paths",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

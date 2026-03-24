@@ -5,8 +5,9 @@
   "pathFolders": [
     "Auto Align Paths",
     "Depot Paths",
-    "Nasir Bolden paths",
     "Left Trench Paths",
+    "Nasir Bolden paths",
+    "Ben work in progress paths",
     "Outpost Paths",
     "Right Trench Paths",
     "Robot Tuning"
@@ -15,6 +16,7 @@
     "Depot Autos",
     "Nasir Bolden autos",
     "NeutralZoneAutos",
+    "Ben work in progress autos",
     "Outpost Autos",
     "Simple Autos from LSR",
     "Trench Autos"

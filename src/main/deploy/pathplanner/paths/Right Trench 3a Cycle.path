@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6250213980028523,
-        "y": 0.858559201141228
+        "x": 4.453095577746077,
+        "y": 0.5868473609129818
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.074151212553495,
-        "y": 0.8844365192582018
+        "x": 5.90222539229672,
+        "y": 0.6127246790299556
       },
       "isLocked": false,
       "linkedName": "Right Trench 1 end"
@@ -36,28 +36,28 @@
         "y": 1.8936519258202575
       },
       "prevControl": {
-        "x": 7.214007800699732,
-        "y": 0.7779504981073428
+        "x": 7.1960912981455065,
+        "y": 0.7809272467902997
       },
       "nextControl": {
-        "x": 7.66188302425107,
-        "y": 3.6144935805991443
+        "x": 7.847876297334999,
+        "y": 4.5178279088100695
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 6.083366619115549,
-        "y": 2.7734807417974334
+        "x": 5.953980028530669,
+        "y": 3.0840085592011417
       },
       "prevControl": {
-        "x": 6.1480599144079875,
-        "y": 3.4074750356633388
+        "x": 6.057489300998572,
+        "y": 3.834450784593439
       },
       "nextControl": {
-        "x": 6.005573055296341,
-        "y": 2.0111038163691877
+        "x": 5.849269912266666,
+        "y": 2.324860216287125
       },
       "isLocked": false,
       "linkedName": null
@@ -80,11 +80,11 @@
     },
     {
       "anchor": {
-        "x": 3.5862054208273886,
+        "x": 3.8320399429386587,
         "y": 0.5868473609129818
       },
       "prevControl": {
-        "x": 4.569543509272466,
+        "x": 4.815378031383736,
         "y": 0.5350927246790309
       },
       "nextControl": null,
@@ -128,7 +128,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 4.8,
+    "maxVelocity": 4.0,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
@@ -140,10 +140,10 @@
     "rotation": -178.09084756700386
   },
   "reversed": false,
-  "folder": "Right Trench Paths",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": -178.26429541107134
   },
-  "useDefaultConstraints": false
+  "useDefaultConstraints": true
 }

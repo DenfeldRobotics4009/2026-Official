@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.668233333333334,
+        "y": 3.3041666666666663
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.707730958610003,
+        "y": 3.5510268246458425
+      },
+      "isLocked": false,
+      "linkedName": "End of second intake 1"
+    },
+    {
+      "anchor": {
+        "x": 4.177333333333333,
+        "y": 7.445555555555555
+      },
+      "prevControl": {
+        "x": 8.143322222222222,
+        "y": 8.234855555555555
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -177.95459151111268
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 92.45403167452713
+  },
+  "useDefaultConstraints": true
+}

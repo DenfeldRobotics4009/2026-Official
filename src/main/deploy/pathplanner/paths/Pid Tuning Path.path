@@ -45,7 +45,7 @@
     "rotation": 178.68811221749587
   },
   "reversed": false,
-  "folder": "Robot Tuning",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 179.50432426384583

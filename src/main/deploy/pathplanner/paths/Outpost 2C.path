@@ -45,7 +45,7 @@
     "rotation": 17.447188423282352
   },
   "reversed": false,
-  "folder": "Outpost Paths",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 180.0

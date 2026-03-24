@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.4826961483594863,
+        "y": 5.76231098430813
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.771069900142653,
+        "y": 5.775249643366619
+      },
+      "isLocked": false,
+      "linkedName": "End of B5A"
+    },
+    {
+      "anchor": {
+        "x": 0.933780313837375,
+        "y": 5.930513552068473
+      },
+      "prevControl": {
+        "x": 1.8006704707560623,
+        "y": 5.82700427960057
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}
