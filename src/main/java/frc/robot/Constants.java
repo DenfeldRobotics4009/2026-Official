@@ -194,7 +194,7 @@ public final class Constants {
     public static final double startAngle = 0;
 
     public static final double maxTurretSpeed = 0.60; // TODO: tune
-    public static final double maxTurretAngleDegrees = 79;
+    public static final double maxTurretAngleDegrees = 75;
     public static final double minTurretAngleDegrees = -256;
     public static double turretDeadzone = 360 - (maxTurretAngleDegrees - minTurretAngleDegrees);
 
@@ -227,9 +227,9 @@ public final class Constants {
     public static final int assistorID = 19;
 
 
-    public static final double kickerSpeed = 3500;
+    public static final double kickerSpeed = 3000;
     public static final double agitatorSpeed = -1;
-    public static final double assistorSpeed = 1;
+    public static final double assistorSpeed = .5;
   }
 
 }

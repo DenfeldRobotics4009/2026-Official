@@ -44,11 +44,15 @@ public class AgitatorSubsystem extends SubsystemBase{
     }
 
     public void setAgitatorSpeed(double agitatorSpeed){
-        agitatorMotor.set(agitatorSpeed);
+        if (TurretSubsystem.getInstance().getFlywheelSpeed() > 1000) {
+            agitatorMotor.set(agitatorSpeed);
+        }
     }
 
     public void setAssistorSpeed(double assistorSpeed){
-        assistorMotor.set(assistorSpeed);
+        if (TurretSubsystem.getInstance().getFlywheelSpeed() > 1000) {
+            assistorMotor.set(assistorSpeed);
+        }
     }
 
     public void periodic() {

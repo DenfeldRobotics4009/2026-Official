@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.831967319413823,
-        "y": 5.845921410971339
+        "x": 5.669329529243937,
+        "y": 5.814065620542083
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.857844637530798,
-        "y": 7.618517701984178
+        "x": 5.695206847360912,
+        "y": 7.586661911554922
       },
       "isLocked": false,
       "linkedName": "Left Trench 3C end"
@@ -68,7 +68,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 4.0,
+    "maxVelocity": 4.8,
     "maxAcceleration": 5.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,

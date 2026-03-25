@@ -7,6 +7,8 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants;
+import frc.robot.Configs.Agitator;
+import frc.robot.subsystems.AgitatorSubsystem;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.TurretSubsystem;
 
@@ -35,6 +37,7 @@ public class ProfileShootingCommand extends Command {
     public void end(boolean interrupted) {
         m_turretSubsystem.setFlywheelSpeed(0);
         // m_turretSubsystem.setHoodSetpoint(0);
+        AgitatorSubsystem.getInstance().setKickerSpeed(0);
     }
 
 
@@ -88,7 +91,7 @@ public class ProfileShootingCommand extends Command {
             finalHoodAngle = Math.toDegrees(Math.atan(insideArcTan));
             // m_turretSubsystem.setHoodSetpoint(finalHoodAngle);
         }
-    
+        AgitatorSubsystem.getInstance().setKickerSpeed(Constants.AgitatorConstants.kickerSpeed);
     }
 
     @Override

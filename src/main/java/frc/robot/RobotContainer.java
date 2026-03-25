@@ -121,9 +121,9 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     // NamedCommands.registerCommand("ToggleClimberCommand",new ToggleClimberTargetCommand());
     // NamedCommands.registerCommand("RaiseClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedUp));
     // NamedCommands.registerCommand("LowerClimber", new SetClimberSpeedCommand(m_climberSubsystem, Constants.ClimberConstants.climberSpeedDown));
-    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    NamedCommands.registerCommand("FeedShooterCommand",new FeedShooterCommand(m_agitatorSubsystem,
     Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
-    NamedCommands.registerCommand("ReverseFeeder",new FeedShooterCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed,
+    NamedCommands.registerCommand("ReverseFeeder",new FeedShooterCommand(m_agitatorSubsystem,
     Constants.AgitatorConstants.agitatorSpeed, Constants.AgitatorConstants.assistorSpeed));
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
@@ -131,7 +131,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
     NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
-    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new AimTurretCommand(m_turretSubsystem));
+    NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
@@ -233,15 +233,13 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     // Feed Shooter: operator right trigger
     new Trigger(() -> {return m_operatorController.getRightTriggerAxis() >= 0.1;})
       .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
-        Constants.AgitatorConstants.kickerSpeed,
         Constants.AgitatorConstants.agitatorSpeed,
         Constants.AgitatorConstants.assistorSpeed
       ));
 
     // Reverse Agitator: operator right bumper
     new JoystickButton(m_operatorController, Button.kRightBumper.value)
-      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
-        -Constants.AgitatorConstants.kickerSpeed,
+      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem,
         -Constants.AgitatorConstants.agitatorSpeed,
         -Constants.AgitatorConstants.assistorSpeed
       ));
@@ -260,7 +258,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
   
     // Aim Turret and rev flywheel: operator left trigger
     new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
-      new AimTurretCommand(m_turretSubsystem)
+      new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
     );
 
     // Rev Flywheel with constant shot
@@ -273,7 +271,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
       new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, getShuttlePose())
     );
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new ShootCommand(m_turretSubsystem, Constants.TurretConstants.shuttleFlywheelSpeed)
+      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, shuttlePose, profileModifier)
     );
 
     // Spin Turret CCW: operator x
