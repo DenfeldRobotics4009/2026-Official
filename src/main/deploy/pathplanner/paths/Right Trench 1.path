@@ -96,12 +96,12 @@
     },
     {
       "anchor": {
-        "x": 4.226055555555556,
+        "x": 3.9434666666666667,
         "y": 0.5868473609129818
       },
       "prevControl": {
-        "x": 5.067068394357268,
-        "y": 0.5868473609129818
+        "x": 7.246833333333334,
+        "y": 0.7316333333333318
       },
       "nextControl": null,
       "isLocked": false,
@@ -116,6 +116,14 @@
     {
       "waypointRelativePos": 1.4490161001788964,
       "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 5.098947368421035,
+      "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 5.7894736842104955,
+      "rotationDegrees": 180.0
     }
   ],
   "constraintZones": [

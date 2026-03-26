@@ -80,16 +80,16 @@
     },
     {
       "anchor": {
-        "x": 4.255288888888889,
+        "x": 4.0896333333333335,
         "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 4.721080614994452,
-        "y": 7.444336661911555
+        "x": 8.445400000000003,
+        "y": 7.338366666666666
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Left Trench 1 C end"
     }
   ],
   "rotationTargets": [
@@ -100,6 +100,10 @@
     {
       "waypointRelativePos": 1.5026362038664383,
       "rotationDegrees": 93.20790321530643
+    },
+    {
+      "waypointRelativePos": 4.431578947368437,
+      "rotationDegrees": 90.0
     },
     {
       "waypointRelativePos": 4.892116182572565,
@@ -133,7 +137,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 159.44395478041648
+    "rotation": 177.7639674070495
   },
   "reversed": false,
   "folder": "Left Trench Paths",
