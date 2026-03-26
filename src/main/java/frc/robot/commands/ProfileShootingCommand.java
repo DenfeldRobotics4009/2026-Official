@@ -16,13 +16,11 @@ public class ProfileShootingCommand extends Command {
     private TurretSubsystem m_turretSubsystem;
     private InterpolatingDoubleTreeMap shotProfileMap = new InterpolatingDoubleTreeMap();
     private DriveTrain m_driveTrain;
-    private Pose2d targetPose;
     private double modifier;
 
-    public ProfileShootingCommand(TurretSubsystem turretSubsystem, DriveTrain driveTrain, Pose2d targetPose, double modifier) {
+    public ProfileShootingCommand(TurretSubsystem turretSubsystem, DriveTrain driveTrain,  double modifier) {
         this.m_turretSubsystem = turretSubsystem;
         this.m_driveTrain = driveTrain;
-        this.targetPose = targetPose;
         this.modifier = modifier;
         shotProfileMap.put(2.8194, 3200.0);
         shotProfileMap.put(2.4638, 2890.0);
@@ -43,7 +41,7 @@ public class ProfileShootingCommand extends Command {
 
     @Override
     public void execute() {
-        
+        Pose2d targetPose = SetTurretAngleOdometryRelative.getShuttlePose();
         double turretXOffset = ((Constants.DriveConstants.kWheelBase / 2) - Constants.TurretConstants.turretOffsetX);
         double turretYOffset = ((Constants.DriveConstants.kTrackWidth / -2) - Constants.TurretConstants.turretOffsety);
         double rTheta = DriveTrain.getInstance().getPose().getRotation().getRadians();

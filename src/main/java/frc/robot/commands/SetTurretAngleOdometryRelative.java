@@ -3,6 +3,8 @@ package frc.robot.commands;
 
 import frc.robot.subsystems.TurretSubsystem;
 import frc.robot.Constants;
+import frc.robot.FieldConstants;
+import frc.robot.RobotContainer;
 import frc.robot.Configs.Turret;
 import frc.robot.subsystems.DriveTrain;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -10,18 +12,17 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class SetTurretAngleOdometryRelative extends Command {
     private TurretSubsystem m_turretSubsystem;
     private DriveTrain m_driveTrain;
-    private Pose2d targetPose;
 
-    public SetTurretAngleOdometryRelative(TurretSubsystem turretSubsystem, DriveTrain driveTrain, Pose2d targetPose) {
+    public SetTurretAngleOdometryRelative(TurretSubsystem turretSubsystem, DriveTrain driveTrain) {
         this.m_turretSubsystem = turretSubsystem;
         this.m_driveTrain = driveTrain;
-        this.targetPose = targetPose;
     }
 
     @Override
@@ -30,8 +31,23 @@ public class SetTurretAngleOdometryRelative extends Command {
         SmartDashboard.putNumber("Turret Power", 0);
     }
 
+    public static Pose2d getShuttlePose() {
+        if (RobotContainer.getCurrentAlliance() == Alliance.Blue) {
+            if (DriveTrain.getInstance().getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+                return Constants.TurretConstants.shuttlePoseBlueLeft;
+            }
+            return Constants.TurretConstants.shuttlePoseBlueRight;
+        }
+
+        if (DriveTrain.getInstance().getPose().getY() <= FieldConstants.LinesHorizontal.center) {
+            return Constants.TurretConstants.shuttlePoseRedLeft;
+        } 
+        return Constants.TurretConstants.shuttlePoseRedRight;
+    }
     @Override
     public void execute() {
+        
+        Pose2d targetPose = getShuttlePose();
         // Calculate desired angle by subtracting robot theta from target theta.
         Pose2d currentRobotPose2d = DriveTrain.getInstance().getPose();
         double rTheta = currentRobotPose2d.getRotation().getDegrees();

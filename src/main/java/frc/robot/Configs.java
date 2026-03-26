@@ -61,7 +61,6 @@ public final class Configs {
         }
         public static final class Agitator {
                 public static final SparkMaxConfig kickerConfig = new SparkMaxConfig();
-                
                 static {
                         //TODO: slime out owen
                         kickerConfig.closedLoop
@@ -76,6 +75,7 @@ public final class Configs {
                                 .cruiseVelocity(6784)
                                 .maxAcceleration(5000)
                                 .allowedProfileError(10);
+
                 }
         }
         public static final class MAXSwerveModule {

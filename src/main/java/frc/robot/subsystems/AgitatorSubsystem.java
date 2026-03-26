@@ -44,13 +44,13 @@ public class AgitatorSubsystem extends SubsystemBase{
     }
 
     public void setAgitatorSpeed(double agitatorSpeed){
-        if (TurretSubsystem.getInstance().getFlywheelSpeed() > 1000) {
+        if (TurretSubsystem.getInstance().getFlywheelSpeed() > TurretSubsystem.getInstance().flywheelClosedLoopController.getSetpoint() - 500 && TurretSubsystem.getInstance().flywheelClosedLoopController.getSetpoint() > 0) {
             agitatorMotor.set(agitatorSpeed);
         }
     }
 
     public void setAssistorSpeed(double assistorSpeed){
-        if (TurretSubsystem.getInstance().getFlywheelSpeed() > 1000) {
+        if (TurretSubsystem.getInstance().getFlywheelSpeed() > TurretSubsystem.getInstance().flywheelClosedLoopController.getSetpoint() - 500 && TurretSubsystem.getInstance().flywheelClosedLoopController.getSetpoint() > 0) {
             assistorMotor.set(assistorSpeed);
         }
     }

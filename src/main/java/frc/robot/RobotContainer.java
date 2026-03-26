@@ -46,6 +46,7 @@ import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
 import frc.robot.commands.SetTurretForAutoCommand;
 import frc.robot.commands.ShootCommand;
+import frc.robot.commands.SimProfileShootingTableCommand;
 import frc.robot.commands.SpinAgitatorCommand;
 import frc.robot.commands.SpinKickerCommand;
 // import frc.robot.commands.ToggleClimberTargetCommand;
@@ -135,8 +136,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
     NamedCommands.registerCommand("StopShooting",new ShootCommand(m_turretSubsystem, 0));
-    NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive,
-    getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed, 1));
+    NamedCommands.registerCommand("ProfileShootCommand",new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, 1));
     NamedCommands.registerCommand("AimTurretLeft", new SetTurretForAutoCommand(m_turretSubsystem, -250, 3000));
     NamedCommands.registerCommand("AimTurretRight", new SetTurretForAutoCommand(m_turretSubsystem, -90, 3000));
     // SmartDashboard.putNumber("Distance to Hub", 0);
@@ -262,16 +262,21 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     );
 
     // Rev Flywheel with constant shot
+    // new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+    //  new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    // );
+
+    // Profile shot no turret aim
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-     new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+     new SimProfileShootingTableCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
     );
 
     // AutoAim Turret and rev flywheel for shuttling: Operator A
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive, getShuttlePose())
+      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive)
     );
     new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, shuttlePose, profileModifier)
+      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, profileModifier)
     );
 
     // Spin Turret CCW: operator x
@@ -428,21 +433,4 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     return alliance.get();
   }
 
-  public static Pose2d shuttlePose = new Pose2d();
-  private Pose2d getShuttlePose() {
-    if (getCurrentAlliance() == Alliance.Blue) {
-      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
-        shuttlePose = Constants.TurretConstants.shuttlePoseBlueLeft;
-      } else {
-        shuttlePose = Constants.TurretConstants.shuttlePoseBlueRight;
-      }
-    } else if (getCurrentAlliance() == Alliance.Red) {
-      if (m_robotDrive.getPose().getY() <= FieldConstants.LinesHorizontal.center) {
-        shuttlePose = Constants.TurretConstants.shuttlePoseRedLeft;
-      } else {
-        shuttlePose = Constants.TurretConstants.shuttlePoseRedRight;
-      }
-    }
-    return shuttlePose;
-  }
 }

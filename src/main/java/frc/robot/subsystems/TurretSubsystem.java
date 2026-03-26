@@ -139,7 +139,7 @@ public class TurretSubsystem extends SubsystemBase{
 
     private void pushToSmartDashboard() {
         SmartDashboard.putNumber("Current Flywheel Applied Output", flywheelMotor.getAppliedOutput());
-        SmartDashboard.putNumber("Flywheel Setpoint", flywheelSetpoint);
+        SmartDashboard.putNumber("Flywheel Setpoint", flywheelClosedLoopController.getSetpoint());
         
         SmartDashboard.putNumber("Flywheel Speed", flywheelMotor.getEncoder().getVelocity());
 

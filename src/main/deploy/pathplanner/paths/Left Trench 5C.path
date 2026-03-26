@@ -16,11 +16,11 @@
     },
     {
       "anchor": {
-        "x": 4.336647646219685,
+        "x": 4.079888888888889,
         "y": 7.405520684736091
       },
       "prevControl": {
-        "x": 4.088578177041269,
+        "x": 3.831819419710473,
         "y": 7.436529368383396
       },
       "nextControl": null,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 149.1428580012211
+    "rotation": 156.84302116343434
   },
   "reversed": false,
   "folder": "Left Trench Paths",
