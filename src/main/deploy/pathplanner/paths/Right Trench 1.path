@@ -49,31 +49,15 @@
     {
       "anchor": {
         "x": 8.244122681883024,
-        "y": 3.368659058487874
-      },
-      "prevControl": {
-        "x": 8.308815977175463,
-        "y": 2.450014265335236
-      },
-      "nextControl": {
-        "x": 8.22656054247395,
-        "y": 3.6180414380967316
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 8.244122681883024,
-        "y": 3.368659058487874
+        "y": 3.0410666666666657
       },
       "prevControl": {
         "x": 8.260215020214213,
-        "y": 3.6658127961585527
+        "y": 3.3382204043373442
       },
       "nextControl": {
         "x": 8.172555555555556,
-        "y": 2.0471333333333326
+        "y": 1.719540941512124
       },
       "isLocked": false,
       "linkedName": null
@@ -97,11 +81,11 @@
     {
       "anchor": {
         "x": 3.9434666666666667,
-        "y": 0.5868473609129818
+        "y": 0.45878888888888814
       },
       "prevControl": {
         "x": 7.246833333333334,
-        "y": 0.7316333333333318
+        "y": 0.6035748613092381
       },
       "nextControl": null,
       "isLocked": false,
@@ -118,19 +102,19 @@
       "rotationDegrees": -90.0
     },
     {
-      "waypointRelativePos": 5.098947368421035,
+      "waypointRelativePos": 4.098947368421035,
       "rotationDegrees": -90.0
     },
     {
-      "waypointRelativePos": 5.7894736842104955,
+      "waypointRelativePos": 4.7894736842104955,
       "rotationDegrees": 180.0
     }
   ],
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 4.979902227050477,
-      "maxWaypointRelativePos": 5.827267789244923,
+      "minWaypointRelativePos": 3.979902227050477,
+      "maxWaypointRelativePos": 4.827267789244923,
       "constraints": {
         "maxVelocity": 2.0,
         "maxAcceleration": 5.0,

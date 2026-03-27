@@ -103,7 +103,7 @@ public class RobotContainer {
             0.47803,    // exit height from floor, measure from CAD
             0.1016,  // wheel diameter, measure with calipers
             1.83,    // target height, from game manual
-            0.586,     // slip factor (0=no grip, 1=perfect), tune on robot
+            0.5835,     // slip factor (0=no grip, 1=perfect), tune on robot
             79,  // launch angle degrees from horizontal
             0.001,   // sim timestep
             1500, 6500,

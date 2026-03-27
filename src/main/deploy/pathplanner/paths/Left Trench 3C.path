@@ -3,16 +3,16 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.0896333333333335,
-        "y": 7.405520684736091
+        "x": 4.026,
+        "y": 7.613
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.189419353304804,
-        "y": 7.431398002853067
+        "x": 4.802439372325249,
+        "y": 7.625477888730385
       },
       "isLocked": false,
-      "linkedName": "Left Trench 1 C end"
+      "linkedName": null
     },
     {
       "anchor": {
@@ -52,12 +52,12 @@
         "y": 5.814065620542083
       },
       "prevControl": {
-        "x": 5.433865580039323,
-        "y": 4.9677135959840255
+        "x": 5.4392069771124865,
+        "y": 4.9662456916367415
       },
       "nextControl": {
-        "x": 5.960566666666666,
-        "y": 6.860888888888889
+        "x": 5.892815458436001,
+        "y": 6.637434833354948
       },
       "isLocked": false,
       "linkedName": "Left Trench 3C end"
@@ -80,12 +80,12 @@
     },
     {
       "anchor": {
-        "x": 3.8708559201141224,
-        "y": 7.405520684736091
+        "x": 3.826533333333333,
+        "y": 7.728144444444444
       },
       "prevControl": {
-        "x": 6.087244444444444,
-        "y": 7.474788888888888
+        "x": 4.908166666666667,
+        "y": 7.776866666666667
       },
       "nextControl": null,
       "isLocked": false,
@@ -133,13 +133,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 179.8604773110824
+    "rotation": 161.56505117707798
   },
   "reversed": false,
   "folder": "Left Trench Paths",
   "idealStartingState": {
-    "velocity": 0,
-    "rotation": 177.7639674070495
+    "velocity": 0.0,
+    "rotation": 159.444
   },
   "useDefaultConstraints": false
 }
