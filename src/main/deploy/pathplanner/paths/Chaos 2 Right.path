@@ -1,0 +1,95 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 8.33821111111111,
+        "y": 3.625733333333333
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.597633333333333,
+        "y": 3.6549666666666667
+      },
+      "isLocked": false,
+      "linkedName": "Chaos 1 Right end"
+    },
+    {
+      "anchor": {
+        "x": 6.2821333333333325,
+        "y": 3.625733333333333
+      },
+      "prevControl": {
+        "x": 6.983733333333333,
+        "y": 3.635477777777777
+      },
+      "nextControl": {
+        "x": 5.330955654240995,
+        "y": 3.6125225322348284
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.935011111111111,
+        "y": 0.5075111111111108
+      },
+      "prevControl": {
+        "x": 7.714566666666666,
+        "y": 0.6049555555555549
+      },
+      "nextControl": {
+        "x": 6.524132468394265,
+        "y": 0.45615128077150535
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.9629555555555553,
+        "y": 0.35
+      },
+      "prevControl": {
+        "x": 5.7364444444444445,
+        "y": 0.3402555555555574
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Chaos 2 right end"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.05,
+      "rotationDegrees": 90.0
+    },
+    {
+      "waypointRelativePos": 1.974273858921154,
+      "rotationDegrees": 180.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 179.363
+  },
+  "reversed": false,
+  "folder": "Chaos Auto Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

@@ -1,0 +1,63 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 4.050655555555556,
+        "y": 0.5367444444444436
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.8315,
+        "y": 0.3905777777777769
+      },
+      "isLocked": false,
+      "linkedName": "End of B2G"
+    },
+    {
+      "anchor": {
+        "x": 5.697466666666667,
+        "y": 3.3041666666666663
+      },
+      "prevControl": {
+        "x": 5.064077777777778,
+        "y": 2.086111111111111
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End of B3G"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.3078838174273827,
+      "rotationDegrees": -97.141010228393
+    },
+    {
+      "waypointRelativePos": 0.40912863070540456,
+      "rotationDegrees": -75.07468919978076
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -88.91907581333933
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 175.84871473357833
+  },
+  "useDefaultConstraints": true
+}

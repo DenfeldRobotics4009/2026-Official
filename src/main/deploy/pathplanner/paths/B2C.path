@@ -1,0 +1,59 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 8.221277777777779,
+        "y": 3.0118333333333327
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.305300000000001,
+        "y": 3.4016111111111096
+      },
+      "isLocked": false,
+      "linkedName": "End of B1C"
+    },
+    {
+      "anchor": {
+        "x": 2.8228555555555555,
+        "y": 2.4174222222222226
+      },
+      "prevControl": {
+        "x": 4.9471444444444455,
+        "y": 1.8619888888888885
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End of B2C"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.919999999999998,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 131.53177074108285
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -68.74949449286669
+  },
+  "useDefaultConstraints": true
+}

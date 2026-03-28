@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.9629555555555553,
+        "y": 0.35
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.226055555555556,
+        "y": 0.34185555555555425
+      },
+      "isLocked": false,
+      "linkedName": "Chaos 2 right end"
+    },
+    {
+      "anchor": {
+        "x": 4.2358,
+        "y": 0.35
+      },
+      "prevControl": {
+        "x": 3.9858000000000002,
+        "y": 0.35
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Chaos 3 Right End"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 179.363
+  },
+  "reversed": false,
+  "folder": "Chaos Auto Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 179.363
+  },
+  "useDefaultConstraints": true
+}

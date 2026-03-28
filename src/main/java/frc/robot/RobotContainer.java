@@ -90,6 +90,8 @@ public class RobotContainer {
   private double profileModifier = 1;
   private double intakeMiddleSetpoint = Constants.IntakeConstants.enumIntakeMiddleFromUp;
 
+  public static boolean isAuto = false;
+
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
@@ -140,6 +142,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("AimTurretLeft", new SetTurretForAutoCommand(m_turretSubsystem, -250, 3000));
     NamedCommands.registerCommand("AimTurretRight", new SetTurretForAutoCommand(m_turretSubsystem, -90, 3000));
     // SmartDashboard.putNumber("Distance to Hub", 0);
+
     
 
     // Configure the button bindings
@@ -246,12 +249,16 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
 
     // Bump down shot profile: Operator left stick
     new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
-      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(50))
+      Commands.runOnce(() -> {
+        m_turretSubsystem.calc.adjustOffset(50);
+      })
     );
 
     // Bump up shot profile: Operator right stick
     new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
-      Commands.runOnce(() -> m_turretSubsystem.calc.adjustOffset(-50))
+      Commands.runOnce(() -> {
+        m_turretSubsystem.calc.adjustOffset(-50);    
+      })
     );
 
     

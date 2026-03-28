@@ -1,0 +1,70 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.580533333333334,
+        "y": 2.8461777777777773
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.135966666666666,
+        "y": 2.125088888888889
+      },
+      "isLocked": false,
+      "linkedName": "End of B3C"
+    },
+    {
+      "anchor": {
+        "x": 5.580533333333334,
+        "y": 0.6244444444444435
+      },
+      "prevControl": {
+        "x": 6.827822222222225,
+        "y": 0.702399999999999
+      },
+      "nextControl": {
+        "x": 4.711313688565805,
+        "y": 0.570118216646473
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.3393111111111113,
+        "y": 0.6244444444444435
+      },
+      "prevControl": {
+        "x": 3.980605555555556,
+        "y": 0.6098277777777765
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End of B4C"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 171.25383773744477
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -91.50743575877509
+  },
+  "useDefaultConstraints": true
+}

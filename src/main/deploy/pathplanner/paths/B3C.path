@@ -1,0 +1,95 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.8228555555555555,
+        "y": 2.4174222222222226
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.163911111111111,
+        "y": 1.7548
+      },
+      "isLocked": false,
+      "linkedName": "End of B2C"
+    },
+    {
+      "anchor": {
+        "x": 2.9690222222222222,
+        "y": 0.6049555555555548
+      },
+      "prevControl": {
+        "x": 1.5464384440147672,
+        "y": 0.6248055617631004
+      },
+      "nextControl": {
+        "x": 5.064077777777778,
+        "y": 0.575722222222222
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.671911111111111,
+        "y": 0.7511222222222216
+      },
+      "prevControl": {
+        "x": 5.541555555555556,
+        "y": 0.5367444444444436
+      },
+      "nextControl": {
+        "x": 7.422400627387977,
+        "y": 0.8934564408264549
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.580533333333334,
+        "y": 2.8461777777777773
+      },
+      "prevControl": {
+        "x": 5.405133333333334,
+        "y": 1.160388888888889
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End of B3C"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.5,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.6126315789473646,
+      "rotationDegrees": 2.168877614571598
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -91.50743575877509
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 131.53177074108285
+  },
+  "useDefaultConstraints": true
+}

@@ -27,6 +27,8 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Twist2d;
 import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.subsystems.DriveTrain;
 
 /**
  * Shoot-on-the-move fire control solver. Figures out what RPM and heading your robot needs
@@ -66,6 +68,16 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
  * </pre>
  */
 public class ShotCalculator {
+
+
+    private static ShotCalculator instance;
+
+    public static  ShotCalculator getInstance() {
+        if (instance == null) {
+          instance = new ShotCalculator();
+        }
+        return instance;
+  }
 
   /** The result of calculate(). RPM to spin up, time of flight, heading to aim at, and a 0-100 confidence score. */
   public record LaunchParameters(
@@ -550,6 +562,12 @@ public class ShotCalculator {
   /** Bump the RPM offset by delta. Clamped to +/- 200. Bind this to copilot D-pad. */
   public void adjustOffset(double delta) {
     rpmOffset = MathUtil.clamp(rpmOffset + delta, -200, 200);
+    SmartDashboard.putNumber("RPM OFFSET", rpmOffset);
+  }
+
+  public void setOffset(double delta) {
+    rpmOffset = MathUtil.clamp(delta, -500, 500);
+    SmartDashboard.putNumber("RPM OFFSET", rpmOffset);
   }
 
   /** Reset the RPM offset to zero. Call this on mode transitions so trim doesn't carry over. */

@@ -1,0 +1,79 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.582922222222222,
+        "y": 4.015511111111111
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.027488888888889,
+        "y": 4.707366666666667
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.7096,
+        "y": 7.387088888888888
+      },
+      "prevControl": {
+        "x": 2.5315705628721226,
+        "y": 7.028558190632577
+      },
+      "nextControl": {
+        "x": 4.830211111111112,
+        "y": 7.728144444444444
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.714566666666666,
+        "y": 5.145866666666666
+      },
+      "prevControl": {
+        "x": 7.168877777777778,
+        "y": 7.69891111111111
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End of B1H"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.243153526970955,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 1.5784232365145199,
+      "rotationDegrees": 160.39708788803637
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.8,
+    "maxAcceleration": 5.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 103.44861505168647
+  },
+  "reversed": false,
+  "folder": "Ben work in progress paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

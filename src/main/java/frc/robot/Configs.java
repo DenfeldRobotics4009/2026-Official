@@ -20,12 +20,13 @@ public final class Configs {
                         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                         .pid(0.001, 0, 0.03)
                         .feedForward
-                                .kV(0.00185);
+                                .kV(0.00185)
+                                .kA(0.001);
                                 // Set MAXMotion parameters
                         shooterFlywheelConfig.closedLoop.maxMotion
                                 .cruiseVelocity(6784)
-                                .maxAcceleration(5000)
-                                .allowedProfileError(10);
+                                .maxAcceleration(6000)
+                                .allowedProfileError(5);
                                 
                         shooterFlywheelConfig.inverted(true);
                         shooterFlywheelConfig.encoder.velocityConversionFactor(1);

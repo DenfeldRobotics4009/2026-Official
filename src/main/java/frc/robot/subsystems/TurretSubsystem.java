@@ -216,35 +216,38 @@ public class TurretSubsystem extends SubsystemBase{
 
     public void calculateShotProfile() {
         ShotCalculator.ShotInputs inputs = new ShotCalculator.ShotInputs(
-        getTurretPose2d(), DriveTrain.getInstance().getFieldRelativeSpeeds(), DriveTrain.getInstance().getRobotRelativeSpeeds(),
-        (onBlueAlliance()? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed).getTranslation(),
-        onBlueAlliance()? new Translation2d(1, 0) : new Translation2d(-1,0),
-        0.9,
-        DriveTrain.getInstance().m_gyro.getPitch(),
-        DriveTrain.getInstance().m_gyro.getRoll()
-    );
-    ShotCalculator.LaunchParameters result = calc.calculate(inputs);
-    if (result.isValid() && result.confidence() > 50) {
-        setFlywheelSpeed(result.rpm());
-        setFieldRelativeSetpoint(result.driveAngle().getDegrees());
-    }
-
-    // account for flywheel/ramp position
-    if (DriveTrain.getInstance().getPose().getRotation().getDegrees() <= 80 &&
-        DriveTrain.getInstance().getPose().getRotation().getDegrees() >= -80 &&
-        adjusted == false) {
-            calc.adjustOffset(185);
-            adjusted = true;
-        } else if ((DriveTrain.getInstance().getPose().getRotation().getDegrees() > 80 ||
-        DriveTrain.getInstance().getPose().getRotation().getDegrees() < -80) &&
-        adjusted == true) {
-            calc.adjustOffset(-185);
-            adjusted = false;
+            getTurretPose2d(), DriveTrain.getInstance().getFieldRelativeSpeeds(), DriveTrain.getInstance().getRobotRelativeSpeeds(),
+            (onBlueAlliance()? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed).getTranslation(),
+            onBlueAlliance()? new Translation2d(1, 0) : new Translation2d(-1,0),
+            0.9,
+            DriveTrain.getInstance().m_gyro.getPitch(),
+            DriveTrain.getInstance().m_gyro.getRoll()
+        );
+        ShotCalculator.LaunchParameters result = calc.calculate(inputs);
+        if (result.isValid() && result.confidence() > 50) {
+            setFlywheelSpeed(result.rpm());
+            setFieldRelativeSetpoint(result.driveAngle().getDegrees());
+        }
+        if (RobotContainer.isAuto) {
+            calc.setOffset(-25);
+        } else  {
+            // account for flywheel/ramp position
+            if (TurretSubsystem.getInstance().getTurretEncoderValue() <= 80 &&
+                TurretSubsystem.getInstance().getTurretEncoderValue() >= -80 &&
+                adjusted == false) {
+                calc.setOffset(50);
+                adjusted = true;
+            } else if ((TurretSubsystem.getInstance().getTurretEncoderValue() > 80 ||
+                TurretSubsystem.getInstance().getTurretEncoderValue() < -80) &&
+                adjusted == true) {
+                calc.setOffset(100);
+                adjusted = false;
+            }
         }
 
-    SmartDashboard.putNumber("Target turret angle", result.driveAngle().getDegrees());
-    SmartDashboard.putNumber("Target flywheel rpm", result.rpm());
-    SmartDashboard.putBoolean("Result is valid", result.isValid());
+        SmartDashboard.putNumber("Target turret angle", result.driveAngle().getDegrees());
+        SmartDashboard.putNumber("Target flywheel rpm", result.rpm());
+        SmartDashboard.putBoolean("Result is valid", result.isValid());
     }
 
     public void calculateTurretMotion(){

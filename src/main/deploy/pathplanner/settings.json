@@ -4,19 +4,21 @@
   "holonomicMode": true,
   "pathFolders": [
     "Auto Align Paths",
+    "Ben work in progress paths",
     "Depot Paths",
     "Left Trench Paths",
     "Nasir Bolden paths",
-    "Ben work in progress paths",
+    "Chaos Auto Paths",
     "Outpost Paths",
     "Right Trench Paths",
     "Robot Tuning"
   ],
   "autoFolders": [
+    "Ben work in progress autos",
     "Depot Autos",
     "Nasir Bolden autos",
     "NeutralZoneAutos",
-    "Ben work in progress autos",
+    "Chaos Autos",
     "Outpost Autos",
     "Simple Autos from LSR",
     "Trench Autos"
