@@ -23,8 +23,6 @@ import frc.robot.ProjectileSimulator.LUTEntry;
 import frc.robot.ProjectileSimulator.SimParameters;
 import frc.robot.commands.PrecisionModeCommand;
 import frc.robot.commands.ProfileShootingCommand;
-import frc.robot.commands.RaiseIntakeForShootinCommand;
-import frc.robot.commands.ToggleIntakePosition;
 import frc.robot.commands.ZeroHeading;
 import frc.robot.subsystems.Controls;
 import frc.robot.subsystems.DriveTrain;
@@ -40,7 +38,6 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.AimTurretCommand;
 import frc.robot.commands.FeedShooterCommand;
 import frc.robot.commands.IntakeCommand;
-import frc.robot.commands.ManualIntakeCommand;
 import frc.robot.commands.ManualTurretCommand;
 import frc.robot.commands.SetTurretAngleOdometryRelative;
 import frc.robot.commands.SetTurretAngleTurretRelative;
@@ -91,6 +88,7 @@ public class RobotContainer {
   private double intakeMiddleSetpoint = Constants.IntakeConstants.enumIntakeMiddleFromUp;
 
   public static boolean isAuto = false;
+  public static double flywheelOffset = 0;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -131,9 +129,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     NamedCommands.registerCommand("IntakeCommand",new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed));
     NamedCommands.registerCommand("ManualTurretCommandLeft",new ManualTurretCommand(m_turretSubsystem, 0.1));
     NamedCommands.registerCommand("ManualTurretCommandRight",new ManualTurretCommand(m_turretSubsystem, -0.1));
-    NamedCommands.registerCommand("ManualIntakeCommand",new ManualIntakeCommand(m_intake));
     NamedCommands.registerCommand("PrecisionModeCommand",new PrecisionModeCommand());
-    NamedCommands.registerCommand("ToggleIntakePositionCommand",new ToggleIntakePosition());
     NamedCommands.registerCommand("TurretAutoAimOdometryCommand",new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed));
     NamedCommands.registerCommand("TurretAutoAimCameraCommand",new SetTurretAngleTurretRelative(m_turretSubsystem));
     NamedCommands.registerCommand("ShootCommand",new ShootCommand(m_turretSubsystem, Constants.TurretConstants.autoFlywheelSpeed));
@@ -247,44 +243,44 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
         -Constants.AgitatorConstants.assistorSpeed
       ));
 
-    // Bump down shot profile: Operator left stick
-    new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(
+    // Bump down shot profile: Operator a
+    new JoystickButton(m_operatorController, Button.kA.value).onTrue(
       Commands.runOnce(() -> {
-        m_turretSubsystem.calc.adjustOffset(50);
+        flywheelOffset -= 50;
       })
     );
 
-    // Bump up shot profile: Operator right stick
-    new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(
+    // Bump up shot profile: Operator y
+    new JoystickButton(m_operatorController, Button.kY.value).onTrue(
       Commands.runOnce(() -> {
-        m_turretSubsystem.calc.adjustOffset(-50);    
+        flywheelOffset += 50;
       })
     );
 
     
   
-    // Aim Turret and rev flywheel: operator left trigger
-    new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
-      new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
-    );
-
-    // Rev Flywheel with constant shot
-    // new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-    //  new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    // // Aim Turret and rev flywheel: operator left trigger
+    // new Trigger(() -> {return m_operatorController.getLeftTriggerAxis() >= 0.1;}).whileTrue(
+    //   new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
     // );
 
-    // Profile shot no turret aim
+    // Rev Flywheel with constant shot: operator left bumper
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-     new SimProfileShootingTableCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
+     new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed + flywheelOffset)
     );
 
-    // AutoAim Turret and rev flywheel for shuttling: Operator A
-    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive)
-    );
-    new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
-      new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, profileModifier)
-    );
+    // // Profile shot no turret aim
+    // new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+    //  new SimProfileShootingTableCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
+    // );
+
+    // // AutoAim Turret and rev flywheel for shuttling: Operator A
+    // new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive)
+    // );
+    // new JoystickButton(m_operatorController, Button.kA.value).whileTrue(
+    //   new ProfileShootingCommand(m_turretSubsystem, m_robotDrive, profileModifier)
+    // );
 
     // Spin Turret CCW: operator x
     new JoystickButton(m_operatorController, Button.kX.value).whileTrue(
@@ -301,22 +297,22 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     // );
 
 
-    // // Toggle Intake: operator left dpad
-    m_controlsSubsystem.getOperatePOVTrigger(270).onTrue(
-      new ToggleIntakePosition()
-    );
-    // // Toggle Intake WHILE SHOOTING: operator right dpad
-    m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
-      new RaiseIntakeForShootinCommand()
-    );
+    // // // Toggle Intake: operator left dpad
+    // m_controlsSubsystem.getOperatePOVTrigger(270).onTrue(
+    //   new ToggleIntakePosition()
+    // );
+    // // // Toggle Intake WHILE SHOOTING: operator right dpad
+    // m_controlsSubsystem.getOperatePOVTrigger(90).onTrue(
+    //   new RaiseIntakeForShootinCommand()
+    // );
 
-    // Adjust middle intake setpoint
-    new JoystickButton(m_operatorController, Button.kStart.value).onTrue(
-      new RunCommand(() -> IntakeSubsystem.offset += 0.1)
-    );
-    new JoystickButton(m_operatorController, Button.kBack.value).onTrue(
-      new RunCommand(() -> IntakeSubsystem.offset -= 0.1)
-    );
+    // // Adjust middle intake setpoint
+    // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(
+    //   new RunCommand(() -> IntakeSubsystem.offset += 0.1)
+    // );
+    // new JoystickButton(m_operatorController, Button.kBack.value).onTrue(
+    //   new RunCommand(() -> IntakeSubsystem.offset -= 0.1)
+    // );
 
     // // Rumble controllers if camera can see tag
     // if (m_vision.camera1.getAllUnreadResults().isEmpty() || m_vision.camera2.getAllUnreadResults().isEmpty()) {
@@ -335,15 +331,15 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
       .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
     );
 
-    // Precision mode: driver right bumper
-    new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
-      new PrecisionModeCommand()
-    );
+    // // Precision mode: driver right bumper
+    // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
+    //   new PrecisionModeCommand()
+    // );
 
-    // Lock swerve in X shape: driver X
-    new JoystickButton(m_driverController, Button.kX.value).whileTrue(
-      new RunCommand(() -> m_robotDrive.setX())
-    );
+    // // Lock swerve in X shape: driver X
+    // new JoystickButton(m_driverController, Button.kX.value).whileTrue(
+    //   new RunCommand(() -> m_robotDrive.setX())
+    // );
 
     // Zero heading: driver y
     new JoystickButton(m_driverController, Button.kY.value).onTrue(
@@ -429,7 +425,7 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return autoChooser.getSelected();
+    return null;
   }
 
   public static Alliance currentAlliance = Alliance.Red;

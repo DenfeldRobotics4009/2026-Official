@@ -7,7 +7,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.TurretSubsystem;
-import frc.robot.subsystems.IntakeSubsystem.IntakeAngle;
 
 public class ShootCommand extends Command {
     private TurretSubsystem m_turretSubsystem;

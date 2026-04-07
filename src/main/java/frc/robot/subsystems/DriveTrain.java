@@ -217,10 +217,8 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
 
-   if (precisionMode) {
-      xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
-      ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;
-    }
+    xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
+    ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;
 
     // Convert the commanded speeds into the correct units for the drivetrain
     double xSpeedDelivered = xSpeed * DriveConstants.kMaxSpeedMetersPerSecond;
