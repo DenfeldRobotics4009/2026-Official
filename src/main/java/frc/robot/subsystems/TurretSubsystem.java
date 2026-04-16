@@ -93,8 +93,8 @@ public class TurretSubsystem extends SubsystemBase{
         // hoodClosedLoopController.setSetpoint(Constants.TurretConstants.minHoodAngleDegrees, ControlType.kPosition);
         
         ShotCalculator.Config config = new ShotCalculator.Config();
-        config.launcherOffsetX = 0;  // meters forward of robot center
-        config.launcherOffsetY = 0;   // meters left of center
+        config.launcherOffsetX = Constants.TurretConstants.turretOffsetX;  // meters forward of robot center
+        config.launcherOffsetY = Constants.TurretConstants.turretOffsety;   // meters left of center
         config.phaseDelayMs = 25;
         config.mechLatencyMs = 25;
         config.maxTiltDeg = 5;
