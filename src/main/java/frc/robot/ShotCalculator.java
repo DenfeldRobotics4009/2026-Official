@@ -566,7 +566,7 @@ public class ShotCalculator {
   }
 
   public void setOffset(double delta) {
-    rpmOffset = MathUtil.clamp(delta, -500, 500);
+    rpmOffset = MathUtil.clamp(delta, -1000, 1000);
     SmartDashboard.putNumber("RPM OFFSET", rpmOffset);
   }
 

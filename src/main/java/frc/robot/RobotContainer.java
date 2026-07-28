@@ -82,7 +82,7 @@ public class RobotContainer {
   // The driver's controller
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
   XboxController m_operatorController = m_controlsSubsystem.operateController;
-  // XboxController m_testController = m_controlsSubsystem.testController;
+  XboxController m_soloController = m_controlsSubsystem.soloController;
   
   private final SendableChooser<Command> autoChooser;
   private boolean isCompetition = true;
@@ -105,7 +105,7 @@ public class RobotContainer {
             0.47803,    // exit height from floor, measure from CAD
             0.1016,  // wheel diameter, measure with calipers
             1.83,    // target height, from game manual
-            0.545,     // slip factor (0=no grip, 1=perfect), tune on robot
+            0.53,     // slip factor (0=no grip, 1=perfect), tune on robot
             79,  // launch angle degrees from horizontal
             0.001,   // sim timestep
             1500, 6500,
@@ -159,6 +159,14 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
                 -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
                 true),
             m_robotDrive));
+        new RunCommand(
+            () -> m_robotDrive.drive(
+                -MathUtil.applyDeadband(m_soloController.getLeftY(), OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_soloController.getLeftX(), OIConstants.kDriveDeadband),
+                -MathUtil.applyDeadband(m_soloController.getRightX(), OIConstants.kDriveDeadband),
+                true),
+            m_robotDrive);            
+            
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooserWithOptionsModifier(
@@ -275,7 +283,10 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
 
     // Profile shot no turret aim
     new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
-     new SimProfileShootingTableCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
+     new ShootCommand(m_turretSubsystem, Constants.TurretConstants.flywheelTargetSpeed)
+    );
+    new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+     new SpinKickerCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed)
     );
 
     // AutoAim Turret and rev flywheel for shuttling: Operator A
@@ -334,6 +345,10 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     new Trigger(() -> {return m_driverController.getLeftTriggerAxis() >= 0.1;})
       .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
     );
+        // Reverse Intake: driver right trigger
+    new Trigger(() -> {return m_driverController.getRightTriggerAxis() >= 0.1;})
+      .whileTrue((new IntakeCommand(m_intake, -Constants.IntakeConstants.intakeSpeed))
+    );
 
     // Precision mode: driver right bumper
     new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(
@@ -350,76 +365,56 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
       new ZeroHeading()
     );
 
-    // Auto Align
-    // Left: driver x button
-    //   try {
-    //     new JoystickButton(m_driverController, Button.kX.value).onTrue(
-    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Left"),
-    //             Constants.DriveConstants.pathConstraints)
-    //     );
-    //   } catch (FileVersionException | IOException | ParseException e) {
-    //     // TODO Auto-generated catch block
-    //     e.printStackTrace();
-    //   }
 
-    // // Center: driver y button
-    //   try {
-    //     new JoystickButton(m_driverController, Button.kY.value).onTrue(
-    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Center"),
-    //             Constants.DriveConstants.pathConstraints)
-    //     );
-    //   } catch (FileVersionException | IOException | ParseException e) {
-    //     // TODO Auto-generated catch block
-    //     e.printStackTrace();
-    //   }
+  /**
+   * 3RD Controller option 
+   * BOTH DRIVER AND OPERATOR IN ONE
+   */
 
-    // // Right: driver b button
-    //   try {
-    //     new JoystickButton(m_driverController, Button.kB.value).onTrue(
-    //       AutoBuilder.pathfindThenFollowPath(PathPlannerPath.fromPathFile("Right"),
-    //             Constants.DriveConstants.pathConstraints)
-    //     );
-    //   } catch (FileVersionException | IOException | ParseException e) {
-    //     // TODO Auto-generated catch block
-    //     e.printStackTrace();
-    //   }
+    // Aim turret: solo left bumper
+    new JoystickButton(m_soloController, Button.kLeftBumper.value).whileTrue(
+      new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
+    );
+    // Precision mode: solo right bumper
+    new JoystickButton(m_soloController, Button.kRightBumper.value).whileTrue(
+      new PrecisionModeCommand()
+    );
 
-      // Cancel auto align - driver A
-      // new JoystickButton(m_driverController, Button.kA.value).whileTrue(
-      //   new RunCommand(() -> m_robotDrive.getCurrentCommand().cancel())
-      // );
 
-    // Set turret to target blue hub pose using odometry
-    // new JoystickButton(m_controlsSubsystem.operateController, Button.kY.value).whileTrue(
-    //   new SetTurretAngleOdometryRelative(m_turretSubsystem, m_robotDrive,
-    //     getCurrentAlliance() == Alliance.Blue ? Constants.TurretConstants.hubPosBlue : Constants.TurretConstants.hubPosRed)
-    // );
-    // // Set turret to apriltag pose using turret camera
-    // new JoystickButton(m_controlsSubsystem.operateController, Button.kB.value).whileTrue(
-    //   new SetTurretAngleTurretRelative(m_turretSubsystem)
-    // );
+    // Zero heading: solo y
+    new JoystickButton(m_soloController, Button.kY.value).onTrue(
+      new ZeroHeading()
+    );
+    // Intake: solo left trigger
+    new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
+    );
 
-    // new JoystickButton(m_controlsSubsystem.operateController, Button.kA.value)
-    // .whileTrue(
-    //   new SetTurretAngle(m_turretSubsystem, 0)
-    // );
 
-    // manually adjust turret using bumpers
-    // new JoystickButton(m_controlsSubsystem.operateController, Button.kLeftBumper.value).whileTrue(
-    //     new ManualTurretCommand(m_turretSubsystem, 0.07)
-    // );
-    // new JoystickButton(m_controlsSubsystem.operateController, Button.kRightBumper.value).whileTrue(
-    //   new ManualTurretCommand(m_turretSubsystem, -0.07)
-    // );
-    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kY.value).whileTrue(
-    //     (new ToggleHopperTargetCommand())
-    // );
-    //   new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kA.value).whileTrue(
-    //     (new ManualHopperTargetCommand(m_hopperSubsystem, 0.2))
-    // );
-    //       new JoystickButton(m_controlsSubsystem.operateController, XboxController.Button.kB.value).whileTrue(
-    //     (new ManualHopperTargetCommand(m_hopperSubsystem, -0.2))
-    // );
+        // Spin Turret CCW: operator x
+    new JoystickButton(m_soloController, Button.kX.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, -0.07)
+    );
+    // Spin Turret CCW: operator b
+    new JoystickButton(m_soloController, Button.kB.value).whileTrue(
+      new ManualTurretCommand(m_turretSubsystem, 0.07)
+    );
+
+
+        // Feed Shooter: operator right trigger
+    new Trigger(() -> {return m_soloController.getRightTriggerAxis() >= 0.1;})
+      .whileTrue(new FeedShooterCommand(m_agitatorSubsystem, 
+        Constants.AgitatorConstants.agitatorSpeed,
+        Constants.AgitatorConstants.assistorSpeed
+      ));
+
+
+         //shoot solo left trigger
+    new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue((new ShootCommand(m_turretSubsystem, 3000))
+    );
+
+
     
   }
 

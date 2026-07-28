@@ -216,7 +216,10 @@ public void driveRobotRelative(ChassisSpeeds speed) {
    *                      field.
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
-
+    
+    xSpeed = xSpeed * 0.3;
+    ySpeed = ySpeed * 0.3;
+    
    if (precisionMode) {
       xSpeed = xSpeed * Constants.DriveConstants.precisionModeSpeed;
       ySpeed = ySpeed * Constants.DriveConstants.precisionModeSpeed;

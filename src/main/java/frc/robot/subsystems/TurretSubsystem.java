@@ -235,12 +235,12 @@ public class TurretSubsystem extends SubsystemBase{
             if (TurretSubsystem.getInstance().getTurretEncoderValue() <= 80 &&
                 TurretSubsystem.getInstance().getTurretEncoderValue() >= -80 &&
                 adjusted == false) {
-                calc.setOffset(50);
+                calc.setOffset(0);
                 adjusted = true;
             } else if ((TurretSubsystem.getInstance().getTurretEncoderValue() > 80 ||
                 TurretSubsystem.getInstance().getTurretEncoderValue() < -80) &&
                 adjusted == true) {
-                calc.setOffset(100);
+                calc.setOffset(-200);
                 adjusted = false;
             }
         }
