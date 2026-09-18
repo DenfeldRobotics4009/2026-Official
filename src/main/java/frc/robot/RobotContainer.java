@@ -372,11 +372,11 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
    */
 
     // Aim turret: solo left bumper
-    new JoystickButton(m_soloController, Button.kLeftBumper.value).whileTrue(
+    new JoystickButton(m_soloController, Button.kX.value).whileTrue(
       new AimTurretCommand(m_turretSubsystem, Constants.AgitatorConstants.kickerSpeed)
     );
     // Precision mode: solo right bumper
-    new JoystickButton(m_soloController, Button.kRightBumper.value).whileTrue(
+    new JoystickButton(m_soloController, Button.kB.value).whileTrue(
       new PrecisionModeCommand()
     );
 
@@ -385,18 +385,18 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     new JoystickButton(m_soloController, Button.kY.value).onTrue(
       new ZeroHeading()
     );
-    // Intake: solo left trigger
-    new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
-      .whileTrue((new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
+    // Intake: solo A
+    new JoystickButton(m_soloController, Button.kA.value).whileTrue(
+      (new IntakeCommand(m_intake, Constants.IntakeConstants.intakeSpeed))
     );
 
 
         // Spin Turret CCW: operator x
-    new JoystickButton(m_soloController, Button.kX.value).whileTrue(
+    new JoystickButton(m_soloController, Button.kLeftBumper.value).whileTrue(
       new ManualTurretCommand(m_turretSubsystem, -0.07)
     );
     // Spin Turret CCW: operator b
-    new JoystickButton(m_soloController, Button.kB.value).whileTrue(
+    new JoystickButton(m_soloController, Button.kRightBumper.value).whileTrue(
       new ManualTurretCommand(m_turretSubsystem, 0.07)
     );
 
