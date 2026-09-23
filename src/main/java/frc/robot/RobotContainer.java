@@ -152,20 +152,20 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     m_robotDrive.setDefaultCommand(
         // The left stick controls translation of the robot.
         // Turning is controlled by the X axis of the right stick.
-        new RunCommand(
-            () -> m_robotDrive.drive(
-                -MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
-                true),
-            m_robotDrive));
+        // new RunCommand(
+        //     () -> m_robotDrive.drive(
+        //         -MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
+        //         -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
+        //         -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
+        //         true),
+        //     m_robotDrive));
         new RunCommand(
             () -> m_robotDrive.drive(
                 -MathUtil.applyDeadband(m_soloController.getLeftY(), OIConstants.kDriveDeadband),
                 -MathUtil.applyDeadband(m_soloController.getLeftX(), OIConstants.kDriveDeadband),
                 -MathUtil.applyDeadband(m_soloController.getRightX(), OIConstants.kDriveDeadband),
                 true),
-            m_robotDrive);            
+            m_robotDrive));            
             
 
         // Build an auto chooser. This will use Commands.none() as the default option.
@@ -380,6 +380,10 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
       new PrecisionModeCommand()
     );
 
+     // Toggle Intake: operator left dpad
+    m_controlsSubsystem.getsoloPOVTrigger(270).onTrue(
+      new ToggleIntakePosition()
+    );
 
     // Zero heading: solo y
     new JoystickButton(m_soloController, Button.kY.value).onTrue(
@@ -413,7 +417,12 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
     new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
       .whileTrue((new ShootCommand(m_turretSubsystem, 3000))
     );
-
+        new JoystickButton(m_operatorController, Button.kLeftBumper.value).whileTrue(
+     new SpinKickerCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed)
+    );
+    new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
+      .whileTrue((new SpinKickerCommand(m_agitatorSubsystem, Constants.AgitatorConstants.kickerSpeed))
+    );
 
     
   }
