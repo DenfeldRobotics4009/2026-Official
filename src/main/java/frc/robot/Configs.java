@@ -63,7 +63,7 @@ public final class Configs {
         public static final class Agitator {
                 public static final SparkMaxConfig kickerConfig = new SparkMaxConfig();
                 static {
-                        //TODO: slime out owen
+                        
                         kickerConfig.closedLoop
                                 .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                                 .pid(0.0, 0, 0.00001) // TODO: tune these

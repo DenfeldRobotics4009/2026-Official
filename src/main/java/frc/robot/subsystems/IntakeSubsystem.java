@@ -121,7 +121,7 @@ public class IntakeSubsystem extends SubsystemBase{
         intakeTarget = var;
     }
 
-    // Controls the rotation of the intake, it also slimes out Owen
+    // Controls the rotation of the intake
     public void setIntakePositionSpeed(){
 
         double armPower = armPidController.calculate(getArmMotorAbsoluteEncoderValue());

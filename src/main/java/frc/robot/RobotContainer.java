@@ -385,6 +385,11 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
       new ToggleIntakePosition()
     );
 
+    m_controlsSubsystem.getsoloPOVTrigger(90).whileTrue(
+      new IntakeCommand(m_intake, -Constants.IntakeConstants.intakeSpeed)
+    );
+    
+
     // Zero heading: solo y
     new JoystickButton(m_soloController, Button.kY.value).onTrue(
       new ZeroHeading()
@@ -412,6 +417,11 @@ SmartDashboard.putNumber("Shot Friction", 1.3);
         Constants.AgitatorConstants.assistorSpeed
       ));
 
+    m_controlsSubsystem.getsoloPOVTrigger(180).whileTrue(
+      new FeedShooterCommand(m_agitatorSubsystem,
+      -Constants.AgitatorConstants.agitatorSpeed,
+      -Constants.AgitatorConstants.assistorSpeed)
+      );
 
          //shoot solo left trigger
     new Trigger(() -> {return m_soloController.getLeftTriggerAxis() >= 0.1;})
